@@ -1,0 +1,19 @@
+# SAME Windows 桌面客户端
+
+SAME.Client 是异源同质空间数据交叉验证工作台。界面使用本地 WebView2 资源，不依赖在线网页；主窗口包含项目与数据、中央工作台、人工调参和智能体工作流区域。
+
+## 运行
+
+在完整客户端目录中双击 `SAME.Client.exe`。请保留同目录的 `wwwroot`、`client_bridge.py`、`core` 和 `.venv`，不要单独移动 exe。目标电脑需要 Microsoft Edge WebView2 Runtime；Python 环境由 `setup_client.bat` 配置。属性 GWR 需要可用的 R、`jsonlite`、`sf`、`GWmodel` 和 `sp`；R 栅格后端还需要 `terra`。
+
+## 使用
+
+新建或打开项目后，导入 CSV 属性表、TIFF 栅格或 SHP/GPKG 几何数据。创建属性、栅格或几何交叉验证任务，选择数据、字段、指标和输出，再运行任务查看摘要、局部结果与报告。项目数据、任务配置和结果保存在项目目录中。GWR/局部加权指标启用后才显示相应带宽设置；界面语言与主题可在“设置”中调整。
+
+右侧智能体区域展示全流程步骤并提供需求对话界面。目前它是 Agent 服务接入点，尚未连接真实 Agent 后端，不会将演示状态冒充为智能体分析结果。
+
+## 桌面操作与构建
+
+标题栏可新建或打开项目；右上分栏按钮可收起辅助面板，左右侧栏边缘可拖动调整宽度。使用 F5 或 Ctrl+R 刷新界面，按 F11 切换全屏，按 Esc 退出全屏。
+
+开发时先运行 `setup_client.bat` 配置 Python，再运行 `build-client.ps1` 构建并更新客户端。原始单文件程序保存在 `.runtime\SAME.Client.original.exe`；打包工具会保留原运行时配置和单文件清单索引。

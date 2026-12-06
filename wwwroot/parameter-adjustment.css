@@ -1,0 +1,33 @@
+.manual-parameters {
+  text-align: left;
+  padding-left: calc(14px + 1em);
+  padding-right: calc(14px + 1em);
+}
+
+.manual-parameters .field-label {
+  text-align: left;
+}
+
+.manual-parameters .field-label input,
+.manual-parameters .field-label select {
+  text-align: left;
+}
+
+.manual-parameters .field-label select {
+  text-align-last: auto;
+}
+
+.manual-parameters .parameter-tip,
+.manual-parameters .manual-blank {
+  text-align: left;
+}
+
+.manual-parameters .metric-choice {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.manual-parameters .mapping-table th,
+.manual-parameters .mapping-table td {
+  text-align: left;
+}

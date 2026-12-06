@@ -1,0 +1,48 @@
+body,
+body * {
+  font-family: "Times New Roman", "SimSun", serif !important;
+}
+
+body * {
+  font-weight: 600 !important;
+}
+
+.caption-brand,
+.window-control,
+.page-title-row h1,
+.card-heading h2,
+.panel-heading h2,
+.manual-parameters h2,
+.process-detail h2,
+.explorer-heading,
+.tree-heading,
+.metric-group-heading {
+  font-weight: 700 !important;
+}
+
+.page-title-row h1 {
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+
+.card-heading h2,
+.panel-heading h2,
+.manual-parameters h2,
+.process-detail h2 {
+  font-size: 16px;
+}
+
+.explorer-heading,
+.tree-heading,
+.tree-item {
+  font-size: 13px;
+}
+
+.metric-group-heading {
+  font-size: 14px;
+}
+
+.document-page .page-title-row > div > p:not(#report-run-title):not(#data-subtitle),
+.document-page .card-heading p:not(#data-preview-description),
+#page-preprocess #process-detail-text {
+  display: none;
+}

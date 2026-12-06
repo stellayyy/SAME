@@ -1,0 +1,379 @@
+using System.Diagnostics;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+
+namespace SAME.Client;
+
+internal static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new ClientWindow());
+    }
+}
+
+internal sealed class ClientWindow : Form
+{
+    readonly WebView2 browser = new() { Dock = DockStyle.Fill };
+    readonly string root = AppContext.BaseDirectory;
+    readonly Dictionary<string, Process> running = new();
+    string projectPath = "";
+    string rscriptPath = "";
+    bool fullScreen;
+    FormWindowState savedWindowState;
+    Rectangle savedWindowBounds;
+
+    string SettingsFile => Path.Combine(root, ".runtime", "client-host.json");
+
+    public ClientWindow()
+    {
+        Text = "SAME · 空间数据交叉检验平台";
+        Size = new Size(1500, 950);
+        MinimumSize = new Size(960, 640);
+        StartPosition = FormStartPosition.CenterScreen;
+        FormBorderStyle = FormBorderStyle.None;
+        Controls.Add(browser);
+        Load += async (_, _) => await InitializeBrowser();
+        FormClosing += (_, _) =>
+        {
+            foreach (var process in running.Values.ToArray())
+                try { if (!process.HasExited) process.Kill(true); } catch (InvalidOperationException) { }
+        };
+        Resize += (_, _) => SendWindowState();
+    }
+
+    async Task InitializeBrowser()
+    {
+        try
+        {
+            if (File.Exists(SettingsFile))
+            {
+                using var settings = JsonDocument.Parse(File.ReadAllText(SettingsFile));
+                projectPath = StringValue(settings.RootElement, "projectPath");
+                rscriptPath = StringValue(settings.RootElement, "rscriptPath");
+            }
+            var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(root, ".runtime", "webview"));
+            await browser.EnsureCoreWebView2Async(environment);
+            browser.CoreWebView2.SetVirtualHostNameToFolderMapping("same.local", Path.Combine(root, "wwwroot"), CoreWebView2HostResourceAccessKind.DenyCors);
+            browser.CoreWebView2.Settings.AreHostObjectsAllowed = false;
+            browser.CoreWebView2.Settings.IsNonClientRegionSupportEnabled = true;
+            browser.CoreWebView2.NavigationStarting += (_, args) =>
+            {
+                if (!args.Uri.StartsWith("https://same.local/", StringComparison.OrdinalIgnoreCase)) args.Cancel = true;
+            };
+            browser.CoreWebView2.NewWindowRequested += (_, args) => args.Handled = true;
+            browser.CoreWebView2.WebMessageReceived += OnMessage;
+            SetResultsMapping();
+            browser.Source = new Uri("https://same.local/工作台预览.html");
+        }
+        catch (Exception error)
+        {
+            MessageBox.Show(this, error.Message, "SAME 启动失败 / Startup failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    static string StringValue(JsonElement payload, string key) => payload.ValueKind == JsonValueKind.Object && payload.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+
+    void Post(object message)
+    {
+        if (!IsDisposed && browser.CoreWebView2 != null) browser.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(message));
+    }
+
+    void SaveHostSettings()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsFile)!);
+        File.WriteAllText(SettingsFile, JsonSerializer.Serialize(new { projectPath, rscriptPath }), Encoding.UTF8);
+        SetResultsMapping();
+    }
+
+    void SetResultsMapping()
+    {
+        var results = Path.Combine(projectPath, "results");
+        if (browser.CoreWebView2 != null && Directory.Exists(results)) browser.CoreWebView2.SetVirtualHostNameToFolderMapping("same-results.local", results, CoreWebView2HostResourceAccessKind.DenyCors);
+    }
+
+    async void OnMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs args)
+    {
+        if (!args.Source.StartsWith("https://same.local/", StringComparison.OrdinalIgnoreCase)) return;
+        string requestId = "";
+        try
+        {
+            using var document = JsonDocument.Parse(args.WebMessageAsJson);
+            var message = document.RootElement;
+            var type = StringValue(message, "type");
+            if (type == "title") { Text = "SAME · " + StringValue(message, "value"); return; }
+            if (type == "window") { WindowAction(StringValue(message, "action")); return; }
+            if (type != "rpc") return;
+            requestId = StringValue(message, "id");
+            var method = StringValue(message, "method");
+            var payload = message.TryGetProperty("payload", out var input) ? input.Clone() : JsonSerializer.SerializeToElement(new { });
+            object? result = await Dispatch(method, payload, requestId);
+            Post(new { type = "rpcResult", id = requestId, ok = true, result });
+        }
+        catch (Exception error)
+        {
+            Post(new { type = "rpcResult", id = requestId, ok = false, error = error.Message });
+        }
+    }
+
+    async Task<object?> Dispatch(string method, JsonElement payload, string requestId)
+    {
+        if (method == "cancel")
+        {
+            foreach (var process in running.Values.ToArray())
+                if (!process.HasExited) process.Kill(true);
+            return new { cancelled = true };
+        }
+        if (method == "selectRscript")
+        {
+            using var dialog = new OpenFileDialog { Filter = "Rscript.exe|Rscript.exe", Title = "选择 Rscript.exe" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+            rscriptPath = dialog.FileName;
+            SaveHostSettings();
+            return new { path = rscriptPath };
+        }
+        if (method == "openProject")
+        {
+            using var dialog = new OpenFileDialog { Filter = "SAME project|project.same.json", Title = "打开 SAME 项目 / Open project" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+            var nextPath = Path.GetDirectoryName(dialog.FileName)!;
+            object result = File.Exists(PythonPath())
+                ? await Python("load", new { project = nextPath }, requestId)
+                : LoadProjectWithoutPython(nextPath);
+            projectPath = nextPath;
+            SaveHostSettings();
+            return result;
+        }
+        if (method == "createProject")
+        {
+            var name = StringValue(payload, "name").Trim();
+            if (string.IsNullOrEmpty(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || name.IndexOfAny("<>:/\\|?*\"".ToCharArray()) >= 0 || name.EndsWith('.') || name.EndsWith(' ') || name is "." or "..") throw new InvalidOperationException("请输入有效的项目名称 / Enter a valid project name");
+            var deviceName = name.Split('.')[0].ToUpperInvariant();
+            if (deviceName is "CON" or "PRN" or "AUX" or "NUL" || Enumerable.Range(1, 9).Any(number => deviceName == $"COM{number}" || deviceName == $"LPT{number}")) throw new InvalidOperationException("项目名称不能使用 Windows 系统保留名称 / Project name is reserved by Windows");
+            var location = StringValue(payload, "location").Trim();
+            if (string.IsNullOrWhiteSpace(location) || !Directory.Exists(location))
+                throw new DirectoryNotFoundException("请选择一个已经存在的项目父文件夹 / Choose an existing parent folder for the project");
+            var nextPath = Path.GetFullPath(Path.Combine(location, name));
+            if (Directory.Exists(nextPath) || File.Exists(nextPath))
+                throw new IOException("该位置已存在同名项目，请更改项目名称或选择其他文件夹 / A project with this name already exists in the selected folder");
+            var result = CreateProject(nextPath, name);
+            projectPath = nextPath;
+            SaveHostSettings();
+            return result;
+        }
+        if (method == "selectProjectLocation")
+        {
+            var location = StringValue(payload, "location").Trim();
+            var documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            var startPath = Directory.Exists(location) ? Path.GetFullPath(location)
+                : Directory.Exists(documentsPath) ? documentsPath
+                : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            using var dialog = new FolderBrowserDialog
+            {
+                Description = "选择项目保存位置 / Choose a parent folder for the project",
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = true,
+                SelectedPath = startPath
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+            return new { path = Path.GetFullPath(dialog.SelectedPath) };
+        }
+        if (method == "init")
+        {
+            object? project = null;
+            if (File.Exists(Path.Combine(projectPath, "project.same.json")))
+                project = File.Exists(PythonPath())
+                    ? await Python("load", new { project = projectPath }, requestId)
+                    : LoadProjectWithoutPython(projectPath);
+            return new { version = 2, project, rscriptPath, python = File.Exists(PythonPath()) };
+        }
+        if (string.IsNullOrEmpty(projectPath)) throw new InvalidOperationException("请先新建或打开项目 / Create or open a project first");
+        if (method == "import")
+        {
+            using var dialog = new OpenFileDialog { Filter = "Spatial data|*.csv;*.tif;*.tiff;*.shp;*.gpkg;*.geojson", Multiselect = true, Title = "导入项目数据 / Import data" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+            return await Python("import", new { project = projectPath, paths = dialog.FileNames }, requestId);
+        }
+        if (method is "run" or "preprocess" or "categories" or "map")
+        {
+            if (running.Count > 0) throw new InvalidOperationException("已有任务正在运行 / A task is already running");
+            Post(new { type = "progress", message = "正在执行本地算法 / Running local algorithms" });
+            return await Python(method, new { project = projectPath, task = payload, rscript = rscriptPath }, requestId);
+        }
+        if (method == "save")
+        {
+            if (File.Exists(PythonPath())) return await Python("save", new { project = projectPath, state = payload }, requestId);
+            SaveProjectWithoutPython(payload);
+            return new { saved = true };
+        }
+        if (method is "openArtifact" or "exportReport")
+        {
+            var artifact = Path.GetFullPath(StringValue(payload, "path"));
+            var allowed = Path.GetFullPath(Path.Combine(projectPath, "results")) + Path.DirectorySeparatorChar;
+            if (!artifact.StartsWith(allowed, StringComparison.OrdinalIgnoreCase) || !File.Exists(artifact)) throw new InvalidOperationException("结果文件不在当前项目中 / Artifact is outside the active project");
+            if (method == "exportReport")
+            {
+                using var dialog = new SaveFileDialog { Filter = "HTML report|*.html", FileName = Path.GetFileName(artifact) };
+                if (dialog.ShowDialog(this) == DialogResult.OK && Path.GetFullPath(dialog.FileName) != artifact) File.Copy(artifact, dialog.FileName, true);
+            }
+            else Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { "/select,", artifact }, UseShellExecute = true });
+            return new { opened = true };
+        }
+        throw new InvalidOperationException("Unsupported client operation: " + method);
+    }
+
+    string PythonPath() => Path.Combine(root, ".venv", "Scripts", "python.exe");
+
+    static object CreateProject(string projectPath, string name)
+    {
+        var created = false;
+        try
+        {
+            Directory.CreateDirectory(projectPath);
+            created = true;
+            foreach (var relative in new[]
+            {
+                "data/original", "data/attributes", "data/rasters", "data/geometry",
+                "data/derived", "data/metadata", "tasks", "results", "reports"
+            })
+                Directory.CreateDirectory(Path.Combine(projectPath, relative));
+
+            var now = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss+00:00");
+            var manifest = new
+            {
+                schema_version = 1,
+                project_id = Guid.NewGuid().ToString(),
+                name,
+                description = "",
+                created_at = now,
+                updated_at = now,
+                sources = Array.Empty<object>(),
+                tasks = Array.Empty<object>()
+            };
+            var manifestPath = Path.Combine(projectPath, "project.same.json");
+            File.WriteAllText(manifestPath, JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+
+            return new
+            {
+                project = name,
+                projectLocation = projectPath,
+                data = Array.Empty<object>(),
+                tasks = Array.Empty<object>(),
+                runs = Array.Empty<object>(),
+                preprocessHistory = Array.Empty<object>(),
+                activeTaskId = "",
+                currentDataId = "",
+                activeReportId = ""
+            };
+        }
+        catch
+        {
+            if (created && Directory.Exists(projectPath))
+            {
+                try { Directory.Delete(projectPath, true); } catch (IOException) { }
+            }
+            throw;
+        }
+    }
+
+    static JsonObject LoadProjectWithoutPython(string path)
+    {
+        var manifestPath = Path.Combine(path, "project.same.json");
+        var manifest = JsonNode.Parse(File.ReadAllText(manifestPath)) as JsonObject
+            ?? throw new InvalidDataException("SAME 项目清单格式无效 / Invalid SAME project manifest");
+        var project = manifest["client_state"]?.DeepClone() as JsonObject ?? new JsonObject();
+        project["project"] = manifest["name"]?.GetValue<string>() ?? Path.GetFileName(path);
+        project["projectLocation"] = Path.GetFullPath(path);
+        project["data"] = new JsonArray();
+        project["tasks"] ??= new JsonArray();
+        project["runs"] ??= new JsonArray();
+        project["preprocessHistory"] ??= new JsonArray();
+        project["activeTaskId"] ??= "";
+        project["currentDataId"] ??= "";
+        project["activeReportId"] ??= "";
+        return project;
+    }
+
+    void SaveProjectWithoutPython(JsonElement state)
+    {
+        var manifestPath = Path.Combine(projectPath, "project.same.json");
+        var manifest = JsonNode.Parse(File.ReadAllText(manifestPath)) as JsonObject
+            ?? throw new InvalidDataException("SAME 项目清单格式无效 / Invalid SAME project manifest");
+        manifest["client_state"] = JsonNode.Parse(state.GetRawText());
+        manifest["updated_at"] = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss+00:00");
+        var temporaryPath = manifestPath + ".tmp";
+        File.WriteAllText(temporaryPath, manifest.ToJsonString(new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        File.Move(temporaryPath, manifestPath, true);
+    }
+
+    async Task<JsonElement> Python(string operation, object payload, string requestId)
+    {
+        var python = PythonPath();
+        if (!File.Exists(python)) throw new FileNotFoundException("未找到 Python 环境，请运行 setup_client.bat / Run setup_client.bat first", python);
+        var info = new ProcessStartInfo(python) { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
+        info.ArgumentList.Add("-X"); info.ArgumentList.Add("utf8"); info.ArgumentList.Add(Path.Combine(root, "client_bridge.py")); info.ArgumentList.Add(operation);
+        info.Environment["PYTHONUTF8"] = "1";
+        foreach (var name in new[] { "PROJ_LIB", "PROJ_DATA", "GDAL_DATA" }) info.Environment.Remove(name);
+        using var process = new Process { StartInfo = info };
+        process.Start();
+        running[requestId] = process;
+        try
+        {
+            await process.StandardInput.WriteAsync(JsonSerializer.Serialize(payload));
+            process.StandardInput.Close();
+            var outputTask = process.StandardOutput.ReadToEndAsync();
+            var errorTask = process.StandardError.ReadToEndAsync();
+            await process.WaitForExitAsync();
+            var output = await outputTask;
+            var error = await errorTask;
+            if (process.ExitCode != 0) throw new InvalidOperationException(string.IsNullOrWhiteSpace(error) ? "算法进程已取消或退出 / Algorithm process stopped" : error);
+            using var response = JsonDocument.Parse(output);
+            if (response.RootElement.TryGetProperty("error", out var issue)) throw new InvalidOperationException(issue.GetString());
+            return response.RootElement.Clone();
+        }
+        finally { running.Remove(requestId); }
+    }
+
+    void WindowAction(string action)
+    {
+        switch (action)
+        {
+            case "关闭": Close(); break;
+            case "最小化": WindowState = FormWindowState.Minimized; break;
+            case "最大化":
+                if (fullScreen) { ExitFullScreen(); break; }
+                MaximizedBounds = Screen.FromControl(this).WorkingArea;
+                WindowState = WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
+                break;
+            case "全屏":
+                if (!fullScreen)
+                {
+                    savedWindowState = WindowState;
+                    savedWindowBounds = Bounds;
+                    WindowState = FormWindowState.Normal;
+                    Bounds = Screen.FromControl(this).WorkingArea;
+                    fullScreen = true;
+                }
+                else ExitFullScreen();
+                break;
+            case "退出全屏": ExitFullScreen(); break;
+        }
+        SendWindowState();
+    }
+
+    void ExitFullScreen()
+    {
+        if (!fullScreen) return;
+        fullScreen = false;
+        WindowState = FormWindowState.Normal;
+        Bounds = savedWindowBounds;
+        WindowState = savedWindowState;
+    }
+
+    void SendWindowState() => Post(new { type = "windowState", maximized = WindowState == FormWindowState.Maximized, fullScreen });
+}

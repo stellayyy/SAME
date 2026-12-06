@@ -1,0 +1,16 @@
+SAME.Client 最新成果交付包
+整理日期：2026-12-04
+
+内容：当前客户端程序、界面资源、客户端桥接与算法源码、构建文件及使用说明。
+
+运行：
+1. 解压到一个可写目录。
+2. 安装 Python 3，并运行 setup_client.bat 配置客户端算法依赖。
+3. 确认系统已安装 Microsoft Edge WebView2 Runtime。
+4. 双击 SAME.Client.exe 启动客户端。
+
+说明：
+- 本包不包含开发机专用的 .venv、.runtime、WebView2 缓存和构建中间文件。
+- R/GWR 及 R 栅格后端为可选依赖，详情见 SAME.Client开发说明.md。
+- 客户端 EXE 使用同目录 wwwroot 资源；请勿单独移动 EXE。
+- EXE SHA-256：2B80C4BAE5312E53C7A4CBA003D9061D685EE2227A7627458ED2562F77997A6B

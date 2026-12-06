@@ -1,0 +1,12 @@
+.venv/
+.runtime/
+host/bin/
+host/obj/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+SAME.Client.updated.exe
+*.user
+*.suo
+.DS_Store
+Thumbs.db
