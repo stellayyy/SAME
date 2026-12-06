@@ -49,6 +49,7 @@ const state = {
   project:'未命名项目', data, projectLocation:'',tasks:[],
   runs:[], activeTaskId:'',activeSection:'project',activeDoc:'overview',
   currentDataId:'',pane:'agent',visual:{kind:'raster',a:'',b:'',position:50},
+  map:{visibleIds:new Set(),scale:1,offsetX:0,offsetY:0,dragStart:null,previewRequests:new Set()},
   processTool:'栅格对齐',processDataIds:[],processOptions:{referenceId:'',resampling:'bilinear',fields:[],joinKeyA:'',joinKeyB:'',targetCrs:''},preprocessHistory:[],theme:localStorage.getItem('same-theme')||'green',language:localStorage.getItem('same-language')||'zh-CN',
   widths:{explorer:Number(localStorage.getItem('same-explorer-width'))||250,panel:Number(localStorage.getItem('same-panel-width'))||330},
   activeReportId:''
@@ -335,16 +336,90 @@ function renderData(){
   $('#data-title').textContent=item.name;$('#data-preview-heading').textContent=item.name;
   $('#data-subtitle').textContent=taskKinds[item.kind].label+' · '+item.source;
   $('#data-preview-description').textContent=item.format+' · '+(item.records||'')+' · 元数据';
-  $('#data-type-chip').textContent=taskKinds[item.kind].short;
-  $('#data-visual').hidden=true;$('#data-table').hidden=false;
+  $('#data-table').hidden=item.kind!=='attribute';
+  $('.map-workspace').hidden=item.kind==='attribute';
+  $('#map-layer-panel').hidden=item.kind==='attribute';
+  $$('.map-document-toolbar').forEach(toolbar=>toolbar.hidden=item.kind==='attribute');
+  $('.map-document-footer').hidden=item.kind==='attribute';
   const headers=$('#data-columns'),body=$('#data-rows');headers.replaceChildren();body.replaceChildren();
   const row=document.createElement('tr');for(const field of item.fields||[])row.append(makeLiteral('th',field));headers.append(row);
   for(const record of item.preview||[]){const entry=document.createElement('tr');for(const field of item.fields||[])entry.append(makeLiteral('td',String(record[field]??'')));body.append(entry);}
   const values=[['数据格式',item.format],['数据来源',item.source],['空间范围',item.extent||'—'],['记录 / 像元',item.records||'—'],['坐标系 / 单位',item.unit||'—'],['存储路径',item.path||'—']];
   const meta=$('#metadata-grid');meta.replaceChildren();
   for(const [name,value] of values){const cell=makeElement('div','','metadata-item');cell.append(makeElement('small',name),makeLiteral('strong',value));meta.append(cell);}
+  if(item.kind!=='attribute')renderMapWorkspace(item);
 }
-function openData(id){if(!getData(id))return;state.currentDataId=id;renderData();renderExplorer();openDocument('data',getData(id).name,{dataId:id});}
+function renderMapWorkspace(activeItem){
+  const sources=state.data.filter(item=>item.kind==='raster'||item.kind==='geometry');
+  const list=$('#map-layer-list'),scene=$('#map-data-layers');list.replaceChildren();scene.replaceChildren();
+  $('#map-layer-count').textContent='当前地图图层 · '+state.map.visibleIds.size;
+  let hasRasterPreview=false;
+  $('#map-placeholder strong').textContent=activeItem.kind==='geometry'?'几何图层已添加到地图':'正在读取栅格图层';
+  $('#map-placeholder p').textContent=activeItem.kind==='geometry'?'几何图层显示将在矢量渲染接入后启用。地图导航工具可用于地图视图。':'正在生成 GeoTIFF 图像预览，较大的栅格可能需要一些时间。';
+  $('#map-attribution').textContent=activeItem.extent||activeItem.name;
+  for(const source of sources){
+    const selected=state.map.visibleIds.has(source.id);
+    const row=makeElement('label','','map-layer-row'+(source.id===activeItem.id?' selected':''));
+    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=selected;checkbox.dataset.mapLayer=source.id;
+    const swatch=makeElement('span','',source.kind==='raster'?'map-layer-swatch raster':'map-layer-swatch vector');
+    const name=makeLiteral('span',source.name,'map-layer-name');
+    row.append(checkbox,swatch,name,makeElement('small',source.format));list.append(row);
+    if(selected&&source.previewUrl){
+      const image=document.createElement('img');image.className='map-raster-layer';image.src=source.previewUrl;image.alt=source.name;image.dataset.mapLayer=source.id;scene.append(image);
+      hasRasterPreview=true;
+    }
+    if(source.kind==='raster'&&!source.previewUrl)requestRasterPreview(source);
+  }
+  $('#map-placeholder').hidden=hasRasterPreview;
+  if(activeItem.kind==='geometry')$('#map-placeholder').hidden=false;
+  renderMapTransform();
+}
+async function requestRasterPreview(item){
+  if(!window.chrome?.webview||state.map.previewRequests.has(item.id))return;
+  state.map.previewRequests.add(item.id);
+  try{
+    const preview=await desktopRequest('rasterPreview',{path:item.path,id:item.id});
+    if(preview?.url){item.previewUrl=preview.url;renderMapWorkspace(getData(state.currentDataId)||item);}
+  }catch(error){$('#map-status').textContent='栅格预览暂不可用：'+error.message;}
+  finally{state.map.previewRequests.delete(item.id);}
+}
+function renderMapTransform(){
+  $('#map-scene').style.transform=`translate(calc(-50% + ${state.map.offsetX}px), calc(-50% + ${state.map.offsetY}px)) scale(${state.map.scale})`;
+  const percent=Math.round(state.map.scale*100);$('#map-zoom-indicator').textContent=percent+'%';
+  const denominator=Math.max(1,Math.round(100000/state.map.scale));$('#map-scale-indicator').textContent='比例尺 1:'+denominator.toLocaleString('zh-CN');
+}
+function zoomMap(factor){state.map.scale=Math.max(.25,Math.min(8,state.map.scale*factor));renderMapTransform();}
+function fitMap(){state.map.scale=1;state.map.offsetX=0;state.map.offsetY=0;renderMapTransform();}
+function openData(id){
+  const item=getData(id);if(!item)return;
+  state.currentDataId=id;
+  if(item.kind==='raster'||item.kind==='geometry')state.map.visibleIds.add(id);
+  renderData();renderExplorer();openDocument('data',item.name,{dataId:id});
+}
+function showProjectInfo(){activateSection('project',true);openDocument('overview','项目概览');}
+function hideDataContextMenu(){const menu=$('#data-context-menu');menu.hidden=true;delete menu.dataset.dataId;}
+function showDataContextMenu(event,row){
+  event.preventDefault();const menu=$('#data-context-menu');menu.dataset.dataId=row.dataset.dataId;menu.hidden=false;
+  const bounds=menu.getBoundingClientRect();menu.style.left=Math.max(6,Math.min(event.clientX,window.innerWidth-bounds.width-6))+'px';
+  menu.style.top=Math.max(6,Math.min(event.clientY,window.innerHeight-bounds.height-6))+'px';
+}
+async function deleteProjectData(id){
+  const item=getData(id);if(!item)return;
+  if(!window.confirm('删除“'+item.name+'”？该文件将从当前项目中移除。'))return;
+  try{
+    await desktopRequest('removeData',{id});state.data.splice(state.data.findIndex(source=>source.id===id),1);
+    for(const task of state.tasks)task.dataIds=task.dataIds.map(sourceId=>sourceId===id?'':sourceId);
+    state.map.visibleIds.delete(id);if(state.currentDataId===id)state.currentDataId='';
+    hideDataContextMenu();renderAll();await saveProjectState();
+    if(!state.currentDataId)openDocument('overview','项目概览');
+    setStatus('项目数据已删除');
+  }catch(error){setStatus(error.message);}
+}
+function preprocessProjectData(id){
+  const item=getData(id);if(!item)return;
+  state.processTool=item.kind==='raster'?'栅格对齐':item.kind==='geometry'?'坐标系转换':'缺失值筛选';
+  state.processDataIds=[id];activateSection('process',true);renderProcess();hideDataContextMenu();
+}
 function defaultData(kind,index){return state.data.filter(item=>item.kind===kind)[index]?.id||'';}
 function renderTask(){
   const item=activeTask();if(!item)return;
@@ -800,7 +875,9 @@ async function handleImport(){
   try{
     const response=await desktopRequest('import');if(!response)return;
     for(const item of response.data){const existing=state.data.findIndex(source=>source.id===item.id);if(existing>=0)state.data[existing]=item;else state.data.push(item);}
-    renderAll();await saveProjectState();setStatus(response.errors.length?response.errors.join(' · '):'数据已导入并按类型归档');
+    renderAll();await saveProjectState();
+    if(response.data.length)openData(response.data[0].id);
+    setStatus(response.errors.length?('已导入 '+response.data.length+' 项；部分文件失败：'+response.errors.join(' · ')):'数据已导入并按类型归档');
   }catch(error){setStatus(error.message);}
 }
 function switchPanelTab(name){
@@ -811,6 +888,7 @@ function makeMapPolygons(){$$('.map-polygons').forEach(root=>{root.replaceChildr
 function bindEvents(){
   $('#caption-new-project').addEventListener('click',openProjectDialog);
   $('#caption-open-project').addEventListener('click',openProject);
+  $('#project-selector').addEventListener('click',showProjectInfo);
   $('#overview-new-task').addEventListener('click',openTaskDialog);$('#overview-add-task').addEventListener('click',openTaskDialog);$('#empty-create-task').addEventListener('click',openTaskDialog);$('#new-task').addEventListener('click',openTaskDialog);$('#settings-new-project').addEventListener('click',openProjectDialog);
   $('#task-form').addEventListener('submit',event=>{event.preventDefault();const name=$('#task-name-input').value.trim();if(name)createTask($('#task-kind-select').value,name);$('#task-dialog').close();});
   $('#project-form').addEventListener('submit',async event=>{event.preventDefault();const name=$('#project-input').value.trim();if(name)await createProject(name,$('#project-location').value.trim());});
@@ -825,6 +903,10 @@ function bindEvents(){
   $('#explorer-resize').addEventListener('pointerdown',event=>beginResize(event,'explorer'));$('#panel-resize').addEventListener('pointerdown',event=>beginResize(event,'panel'));
   window.addEventListener('pointermove',moveResize);window.addEventListener('pointerup',endResize);window.addEventListener('pointercancel',endResize);
   $('#document-tabs').addEventListener('click',event=>{const button=event.target.closest('.document-tab');if(!button)return;const doc=documents[Number(button.dataset.docIndex)];if(!doc)return;if(event.target.closest('.tab-close')){closeDocument(doc);return;}activateDocument(doc);});
+  $('#data-tree').addEventListener('contextmenu',event=>{const row=event.target.closest('.tree-row[data-data-id]');if(row)showDataContextMenu(event,row);});
+  $('#data-context-menu').addEventListener('click',event=>{const action=event.target.closest('[data-data-action]');if(!action)return;const id=$('#data-context-menu').dataset.dataId;if(action.dataset.dataAction==='preprocess')preprocessProjectData(id);else deleteProjectData(id);});
+  document.addEventListener('click',event=>{if(!event.target.closest('#data-context-menu'))hideDataContextMenu();});
+  window.addEventListener('blur',hideDataContextMenu);
   document.addEventListener('click',event=>{
     const dataButton=event.target.closest('[data-data-id]');if(dataButton){openData(dataButton.dataset.dataId);return;}
     const taskButton=event.target.closest('[data-task-id]');if(taskButton){openTask(taskButton.dataset.taskId);return;}
@@ -835,6 +917,32 @@ function bindEvents(){
   $('#swipe-position').addEventListener('input',event=>{state.visual.position=Number(event.target.value);drawSwipe();});
   $('#swipe-reset').addEventListener('click',()=>{state.visual.position=50;$('#swipe-position').value=50;drawSwipe();});
   $('#swipe-extent').addEventListener('click',()=>setStatus('拉帘视图已复位到示例共同范围'));
+  $('#map-layer-list').addEventListener('change',event=>{
+    const checkbox=event.target.closest('[data-map-layer]');if(!checkbox)return;
+    if(checkbox.checked)state.map.visibleIds.add(checkbox.dataset.mapLayer);else state.map.visibleIds.delete(checkbox.dataset.mapLayer);
+    const item=getData(state.currentDataId);if(item)renderMapWorkspace(item);
+  });
+  document.querySelectorAll('[data-map-zoom]').forEach(button=>button.addEventListener('click',()=>zoomMap(button.dataset.mapZoom==='in'?1.25:.8)));
+  document.querySelectorAll('[data-map-fit]').forEach(button=>button.addEventListener('click',fitMap));
+  $('#map-layer-toggle').addEventListener('click',()=>{
+    const panel=$('#map-layer-panel');panel.hidden=!panel.hidden;
+    $('#map-layer-toggle').textContent=panel.hidden?'显示图层':'隐藏图层';
+  });
+  for(const button of [$('#map-add-layer'),$('#map-add-first-layer')])button.addEventListener('click',()=>{
+    const panel=$('#map-layer-panel');panel.hidden=false;panel.scrollIntoView({block:'nearest'});$('#map-layer-toggle').textContent='隐藏图层';
+    $('#map-status').textContent='勾选项目图层即可添加到当前地图。';
+  });
+  const mapViewport=$('#map-viewport');
+  mapViewport.addEventListener('pointerdown',event=>{
+    if(event.target.closest('button'))return;
+    state.map.dragStart={x:event.clientX-state.map.offsetX,y:event.clientY-state.map.offsetY};mapViewport.setPointerCapture(event.pointerId);$('#map-scene').classList.add('dragging');
+  });
+  mapViewport.addEventListener('pointermove',event=>{
+    if(!state.map.dragStart)return;state.map.offsetX=event.clientX-state.map.dragStart.x;state.map.offsetY=event.clientY-state.map.dragStart.y;renderMapTransform();
+  });
+  const stopMapDrag=()=>{state.map.dragStart=null;$('#map-scene').classList.remove('dragging');};
+  mapViewport.addEventListener('pointerup',stopMapDrag);mapViewport.addEventListener('pointercancel',stopMapDrag);
+  mapViewport.addEventListener('wheel',event=>{event.preventDefault();zoomMap(event.deltaY<0?1.12:.89);},{passive:false});
   $('#use-data').addEventListener('click',()=>{const item=getData(state.currentDataId);if(item){$('#task-kind-select').value=item.kind;openTaskDialog();}});
   $('#run-task').addEventListener('click',runConfiguration);$('#manual-run').addEventListener('click',runConfiguration);$('#run-process').addEventListener('click',previewProcess);
   $('#export-report').addEventListener('click',()=>{const run=state.runs.find(item=>item.id===state.activeReportId);const report=run?.result?.artifacts?.report;if(report)desktopRequest('exportReport',{path:report}).catch(error=>setStatus(error.message));});
@@ -842,7 +950,6 @@ function bindEvents(){
   $$('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
   $('#agent-advance').addEventListener('click',advanceAgent);
   $('#agent-compose').addEventListener('submit',event=>{event.preventDefault();const text=$('#agent-input').value.trim();if(!text)return;const item=activeTask();if(item){item.chat.push(['user',text],['assistant','已将需求保存到当前工作流。智能体服务尚未配置，请按步骤确认数据、指标和参数。']);updateAgent();scheduleSave();}else setStatus('先创建项目任务，再将需求绑定到完整工作流');$('#agent-input').value='';});
-  $('#project-menu').addEventListener('click',openProjectDialog);
   $$('.window-control').forEach(button=>button.addEventListener('click',()=>{const nativeAction={Minimize:'最小化',Maximize:'最大化',Restore:'最大化',Close:'关闭'}[button.getAttribute('aria-label')];postToDesktop({type:'window',action:button.dataset.windowAction||nativeAction||button.getAttribute('aria-label')});}));
   const breakpoint=window.matchMedia('(max-width:820px)');
   breakpoint.addEventListener('change',event=>{showExplorer(!event.matches);setPanelVisible(!event.matches);});

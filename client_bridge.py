@@ -43,9 +43,17 @@ def source_payload(source):
     preview = metadata.get("preview", [])
     fields = source.fields
     if source.data_type == "栅格数据":
-        import rasterio
-        with rasterio.open(source.path) as dataset:
-            fields = [str(index) for index in range(1, dataset.count + 1)]
+        try:
+            import rasterio
+        except ImportError:
+            band_count = 1
+            match = re.search(r"(\d+)\s*波段", source.records)
+            if match:
+                band_count = max(1, int(match.group(1)))
+            fields = [str(index) for index in range(1, band_count + 1)]
+        else:
+            with rasterio.open(source.path) as dataset:
+                fields = [str(index) for index in range(1, dataset.count + 1)]
     return {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
             "kind": KINDS.get(source.data_type, "geometry"), "format": Path(source.path).suffix[1:].upper(),
             "source": "本地导入", "fields": fields, "extent": source.extent,
@@ -505,6 +513,23 @@ def dispatch(operation, payload):
             except Exception as error:
                 errors.append(Path(path).name + ": " + str(error))
         return {"data": imported, "errors": errors}
+    if operation == "remove":
+        identifier = payload.get("id", "")
+        source = next((item for item in store.sources if source_id(item) == identifier), None)
+        if source is None:
+            raise ValueError("项目中找不到该数据 / Dataset not found in this project")
+        source_path = Path(source.path).resolve()
+        if not source_path.is_relative_to(store.project_dir):
+            raise ValueError("拒绝删除项目目录以外的数据 / Refusing to delete data outside the project")
+        if source.data_type == "几何数据" and source_path.suffix.lower() == ".shp":
+            for sidecar in source_path.parent.glob(source_path.stem + ".*"):
+                if sidecar.is_file():
+                    sidecar.unlink()
+        elif source_path.is_file():
+            source_path.unlink()
+        if not store.remove_source(str(source_path)):
+            raise ValueError("数据已不存在 / Dataset is already removed")
+        return {"removed": identifier}
     if operation == "save":
         current = json.loads(store.manifest_path.read_text(encoding="utf-8"))
         current["client_state"] = {key: value for key, value in payload["state"].items() if key in {"tasks", "runs", "preprocessHistory", "activeTaskId", "currentDataId", "activeReportId"}}

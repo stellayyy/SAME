@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -149,6 +152,8 @@ internal sealed class ClientWindow : Form
             SaveHostSettings();
             return result;
         }
+        if (method == "removeData")
+            return await Python("remove", new { project = projectPath, id = StringValue(payload, "id") }, requestId);
         if (method == "createProject")
         {
             var name = StringValue(payload, "name").Trim();
@@ -193,6 +198,22 @@ internal sealed class ClientWindow : Form
             return new { version = 2, project, rscriptPath, python = File.Exists(PythonPath()) };
         }
         if (string.IsNullOrEmpty(projectPath)) throw new InvalidOperationException("请先新建或打开项目 / Create or open a project first");
+        if (method == "rasterPreview")
+        {
+            var sourcePath = Path.GetFullPath(StringValue(payload, "path"));
+            var projectRoot = Path.GetFullPath(projectPath) + Path.DirectorySeparatorChar;
+            if (!sourcePath.StartsWith(projectRoot, StringComparison.OrdinalIgnoreCase) || Path.GetExtension(sourcePath).ToLowerInvariant() is not (".tif" or ".tiff"))
+                throw new InvalidOperationException("地图预览仅支持当前项目内的 GeoTIFF 数据 / Map preview supports GeoTIFF files inside the active project");
+            var id = StringValue(payload, "id");
+            if (id.Length != 20 || id.Any(character => !Uri.IsHexDigit(character)))
+                throw new InvalidOperationException("栅格图层标识无效 / Invalid raster layer identifier");
+            var previewDirectory = Path.Combine(projectPath, "results", "previews");
+            Directory.CreateDirectory(previewDirectory);
+            var previewPath = Path.Combine(previewDirectory, id + ".png");
+            if (!File.Exists(previewPath)) CreateRasterPreview(sourcePath, previewPath);
+            SetResultsMapping();
+            return new { url = "https://same-results.local/previews/" + id + ".png" };
+        }
         if (method == "import")
         {
             using var dialog = new OpenFileDialog { Filter = "Spatial data|*.csv;*.tif;*.tiff;*.shp;*.gpkg;*.geojson", Multiselect = true, Title = "导入项目数据 / Import data" };
@@ -227,7 +248,72 @@ internal sealed class ClientWindow : Form
         throw new InvalidOperationException("Unsupported client operation: " + method);
     }
 
-    string PythonPath() => Path.Combine(root, ".venv", "Scripts", "python.exe");
+    string PythonPath()
+    {
+        var virtualEnvironmentPython = Path.Combine(root, ".venv", "Scripts", "python.exe");
+        if (File.Exists(virtualEnvironmentPython)) return virtualEnvironmentPython;
+        foreach (var directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var candidate = Path.Combine(directory.Trim('"'), "python.exe");
+            if (File.Exists(candidate)) return candidate;
+        }
+        return virtualEnvironmentPython;
+    }
+
+    static void CreateRasterPreview(string sourcePath, string previewPath)
+    {
+        try
+        {
+            using var source = Image.FromFile(sourcePath);
+            var scale = Math.Min(1d, 1400d / Math.Max(source.Width, source.Height));
+            var width = Math.Max(1, (int)Math.Round(source.Width * scale));
+            var height = Math.Max(1, (int)Math.Round(source.Height * scale));
+            using var thumbnail = new Bitmap(width, height, PixelFormat.Format32bppArgb);
+            using (var graphics = Graphics.FromImage(thumbnail))
+            {
+                graphics.Clear(Color.Transparent);
+                graphics.DrawImage(source, new Rectangle(0, 0, width, height));
+            }
+
+            var minimum = 255;
+            var maximum = 0;
+            for (var y = 0; y < height; y += 2)
+            for (var x = 0; x < width; x += 2)
+            {
+                var pixel = thumbnail.GetPixel(x, y);
+                var value = (pixel.R + pixel.G + pixel.B) / 3;
+                if (value <= 8) continue;
+                minimum = Math.Min(minimum, value);
+                maximum = Math.Max(maximum, value);
+            }
+
+            if (maximum <= minimum) maximum = Math.Min(255, minimum + 1);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++)
+            {
+                var pixel = thumbnail.GetPixel(x, y);
+                var value = (pixel.R + pixel.G + pixel.B) / 3;
+                if (value <= 8)
+                {
+                    thumbnail.SetPixel(x, y, Color.Transparent);
+                    continue;
+                }
+                var normalized = Math.Clamp((value - minimum) / (double)(maximum - minimum), 0d, 1d);
+                var red = (int)(112 + normalized * 135);
+                var green = (int)(195 + normalized * 53);
+                var blue = (int)(99 + normalized * 15);
+                thumbnail.SetPixel(x, y, Color.FromArgb(235, red, green, blue));
+            }
+
+            var temporary = previewPath + ".tmp.png";
+            thumbnail.Save(temporary, ImageFormat.Png);
+            File.Move(temporary, previewPath, true);
+        }
+        catch (Exception error) when (error is ArgumentException or ExternalException or IOException or OutOfMemoryException)
+        {
+            throw new InvalidOperationException("无法读取此 GeoTIFF 的单波段图像预览。请确认文件未损坏，且为 Windows 可解码的 TIFF / Could not render this GeoTIFF preview", error);
+        }
+    }
 
     static object CreateProject(string projectPath, string name)
     {
