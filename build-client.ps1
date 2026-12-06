@@ -20,5 +20,12 @@ if ($LASTEXITCODE -ne 0) { throw "Could not package the SAME.Client application.
 $updated = Join-Path $PSScriptRoot "SAME.Client.updated.exe"
 $client = Join-Path $PSScriptRoot "SAME.Client.exe"
 if (-not (Test-Path -LiteralPath $updated)) { throw "Updated SAME.Client executable was not created." }
-Move-Item -LiteralPath $updated -Destination $client -Force
-Write-Host "SAME.Client.exe updated. Original executable is retained in .runtime\SAME.Client.original.exe."
+try {
+    Move-Item -LiteralPath $updated -Destination $client -Force
+    Write-Host "SAME.Client.exe updated. Original executable is retained in .runtime\SAME.Client.original.exe."
+}
+catch {
+    $next = Join-Path $PSScriptRoot "SAME.Client.next.exe"
+    Move-Item -LiteralPath $updated -Destination $next -Force
+    Write-Host "SAME.Client.exe is in use. The rebuilt client is available as SAME.Client.next.exe."
+}

@@ -42,15 +42,46 @@ def source_payload(source):
     metadata = read_metadata(source.path)
     preview = metadata.get("preview", [])
     fields = source.fields
+    preview_url = ""
     if source.data_type == "栅格数据":
-        import rasterio
-        with rasterio.open(source.path) as dataset:
-            fields = [str(index) for index in range(1, dataset.count + 1)]
-    return {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
+        try:
+            import numpy as np
+            import rasterio
+            from PIL import Image
+
+            with rasterio.open(source.path) as dataset:
+                fields = [str(index) for index in range(1, dataset.count + 1)]
+                scale = min(1, 900 / max(dataset.width, dataset.height))
+                values = dataset.read(
+                    1,
+                    out_shape=(max(1, round(dataset.height * scale)), max(1, round(dataset.width * scale))),
+                    masked=True,
+                )
+            image_values = np.asarray(values.filled(np.nan), dtype=np.float32)
+            valid = np.isfinite(image_values)
+            if valid.any():
+                low, high = np.nanpercentile(image_values, [2, 98])
+                if high <= low:
+                    high = low + 1
+                normalized = np.clip((image_values - low) / (high - low), 0, 1)
+                red = np.clip(30 + normalized * 210, 0, 255).astype(np.uint8)
+                green = np.clip(55 + normalized * 155, 0, 255).astype(np.uint8)
+                blue = np.clip(95 + (1 - normalized) * 130, 0, 255).astype(np.uint8)
+                rgba = np.stack((red, green, blue, valid.astype(np.uint8) * 255), axis=-1)
+                target = Path(source.path).parents[2] / "results" / "previews" / f"{source_id(source)}.png"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(rgba, mode="RGBA").save(target)
+                preview_url = "https://same-results.local/previews/" + target.name
+        except (ImportError, OSError, ValueError, OverflowError):
+            pass
+    payload = {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
             "kind": KINDS.get(source.data_type, "geometry"), "format": Path(source.path).suffix[1:].upper(),
             "source": "本地导入", "fields": fields, "extent": source.extent,
             "unit": source.crs, "crs": source.crs, "records": source.records,
             "preview": preview, "warnings": source.warnings}
+    if preview_url:
+        payload["previewUrl"] = preview_url
+    return payload
 
 
 def load_project(store):
@@ -505,6 +536,23 @@ def dispatch(operation, payload):
             except Exception as error:
                 errors.append(Path(path).name + ": " + str(error))
         return {"data": imported, "errors": errors}
+    if operation == "remove":
+        identifier = payload.get("id", "")
+        source = next((item for item in store.sources if source_id(item) == identifier), None)
+        if source is None:
+            raise ValueError("项目中找不到该数据 / Dataset not found in this project")
+        source_path = Path(source.path).resolve()
+        if not source_path.is_relative_to(store.project_dir):
+            raise ValueError("拒绝删除项目目录以外的数据 / Refusing to delete data outside the project")
+        if source.data_type == "几何数据" and source_path.suffix.lower() == ".shp":
+            for sidecar in source_path.parent.glob(source_path.stem + ".*"):
+                if sidecar.is_file():
+                    sidecar.unlink()
+        elif source_path.is_file():
+            source_path.unlink()
+        if not store.remove_source(str(source_path)):
+            raise ValueError("数据已不存在 / Dataset is already removed")
+        return {"removed": identifier}
     if operation == "save":
         current = json.loads(store.manifest_path.read_text(encoding="utf-8"))
         current["client_state"] = {key: value for key, value in payload["state"].items() if key in {"tasks", "runs", "preprocessHistory", "activeTaskId", "currentDataId", "activeReportId"}}
