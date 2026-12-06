@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -150,8 +149,6 @@ internal sealed class ClientWindow : Form
             SaveHostSettings();
             return result;
         }
-        if (method == "removeData")
-            return await Python("remove", new { project = projectPath, id = StringValue(payload, "id") }, requestId);
         if (method == "createProject")
         {
             var name = StringValue(payload, "name").Trim();
@@ -193,15 +190,14 @@ internal sealed class ClientWindow : Form
                 project = File.Exists(PythonPath())
                     ? await Python("load", new { project = projectPath }, requestId)
                     : LoadProjectWithoutPython(projectPath);
-            return new { version = 2, project, rscriptPath, python = PythonAvailable() };
+            return new { version = 2, project, rscriptPath, python = File.Exists(PythonPath()) };
         }
         if (string.IsNullOrEmpty(projectPath)) throw new InvalidOperationException("请先新建或打开项目 / Create or open a project first");
         if (method == "import")
         {
             using var dialog = new OpenFileDialog { Filter = "Spatial data|*.csv;*.tif;*.tiff;*.shp;*.gpkg;*.geojson", Multiselect = true, Title = "导入项目数据 / Import data" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return null;
-            var imported = await Python("import", new { project = projectPath, paths = dialog.FileNames }, requestId);
-            return AttachRasterPreviews(imported);
+            return await Python("import", new { project = projectPath, paths = dialog.FileNames }, requestId);
         }
         if (method is "run" or "preprocess" or "categories" or "map")
         {
@@ -231,61 +227,7 @@ internal sealed class ClientWindow : Form
         throw new InvalidOperationException("Unsupported client operation: " + method);
     }
 
-    string PythonPath()
-    {
-        var virtualEnvironmentPython = Path.Combine(root, ".venv", "Scripts", "python.exe");
-        if (File.Exists(virtualEnvironmentPython)) return virtualEnvironmentPython;
-        foreach (var directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
-        {
-            var candidate = Path.Combine(directory.Trim('"'), "python.exe");
-            if (File.Exists(candidate)) return candidate;
-        }
-        return virtualEnvironmentPython;
-    }
-
-    bool PythonAvailable() => File.Exists(PythonPath());
-
-    JsonElement AttachRasterPreviews(JsonElement imported)
-    {
-        var response = JsonNode.Parse(imported.GetRawText()) as JsonObject;
-        if (response?["data"] is not JsonArray sources) return imported;
-        foreach (var source in sources.OfType<JsonObject>())
-        {
-            if (source["kind"]?.GetValue<string>() != "raster" || !string.IsNullOrEmpty(source["previewUrl"]?.GetValue<string>())) continue;
-            var path = source["path"]?.GetValue<string>();
-            var id = source["id"]?.GetValue<string>();
-            if (string.IsNullOrEmpty(path) || string.IsNullOrEmpty(id)) continue;
-            var preview = CreateRasterPreview(path, id);
-            if (preview) source["previewUrl"] = "https://same-results.local/previews/" + id + ".png";
-        }
-        return JsonSerializer.SerializeToElement(response);
-    }
-
-    bool CreateRasterPreview(string sourcePath, string id)
-    {
-        try
-        {
-            using var source = Image.FromFile(sourcePath);
-            var scale = Math.Min(1d, 1600d / Math.Max(source.Width, source.Height));
-            var width = Math.Max(1, (int)Math.Round(source.Width * scale));
-            var height = Math.Max(1, (int)Math.Round(source.Height * scale));
-            var directory = Path.Combine(projectPath, "results", "previews");
-            Directory.CreateDirectory(directory);
-            var target = Path.Combine(directory, id + ".png");
-            using var bitmap = new Bitmap(width, height);
-            using (var graphics = Graphics.FromImage(bitmap))
-            {
-                graphics.Clear(Color.Transparent);
-                graphics.DrawImage(source, new Rectangle(0, 0, width, height));
-            }
-            bitmap.Save(target, System.Drawing.Imaging.ImageFormat.Png);
-            return true;
-        }
-        catch (Exception error) when (error is ArgumentException or ExternalException or IOException or OutOfMemoryException)
-        {
-            return false;
-        }
-    }
+    string PythonPath() => Path.Combine(root, ".venv", "Scripts", "python.exe");
 
     static object CreateProject(string projectPath, string name)
     {

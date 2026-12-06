@@ -278,7 +278,6 @@ function renderDataTree(){
     if(!entries.length)group.append(makeElement('div','暂无数据','tree-empty'));
     for(const item of entries){
       const row=makeElement('button','', 'tree-row'+(state.currentDataId===item.id?' selected':''));row.type='button';row.dataset.dataId=item.id;
-      row.title='右键打开预处理或删除操作';
       row.append(makeElement('span',kind==='attribute'?'▤':kind==='raster'?'▦':'◇','tree-file-icon'),makeLiteral('span',item.name),makeElement('small',item.format));group.append(row);
     }
     root.append(group);
@@ -337,18 +336,7 @@ function renderData(){
   $('#data-subtitle').textContent=taskKinds[item.kind].label+' · '+item.source;
   $('#data-preview-description').textContent=item.format+' · '+(item.records||'')+' · 元数据';
   $('#data-type-chip').textContent=taskKinds[item.kind].short;
-  const visual=$('#data-visual'),table=$('#data-table');visual.replaceChildren();table.hidden=item.kind!=='attribute';visual.hidden=item.kind==='attribute';
-  if(item.kind==='raster'){
-    if(item.previewUrl){
-      const figure=makeElement('figure','','raster-preview');
-      const image=document.createElement('img');image.src=item.previewUrl;image.alt=item.name+' 栅格预览';
-      figure.append(image,makeElement('figcaption','波段 1 · 拉伸显示 2%–98% 分位值'));visual.append(figure);
-    }else{
-      visual.append(makeElement('div','当前环境可导入并读取栅格元数据。安装 rasterio 后可生成栅格图像预览。','data-preview-message'));
-    }
-  }else if(item.kind==='geometry'){
-    visual.append(makeElement('div','几何数据已归档。可在预处理或交叉验证任务中使用。','data-preview-message'));
-  }
+  $('#data-visual').hidden=true;$('#data-table').hidden=false;
   const headers=$('#data-columns'),body=$('#data-rows');headers.replaceChildren();body.replaceChildren();
   const row=document.createElement('tr');for(const field of item.fields||[])row.append(makeLiteral('th',field));headers.append(row);
   for(const record of item.preview||[]){const entry=document.createElement('tr');for(const field of item.fields||[])entry.append(makeLiteral('td',String(record[field]??'')));body.append(entry);}
@@ -357,30 +345,6 @@ function renderData(){
   for(const [name,value] of values){const cell=makeElement('div','','metadata-item');cell.append(makeElement('small',name),makeLiteral('strong',value));meta.append(cell);}
 }
 function openData(id){if(!getData(id))return;state.currentDataId=id;renderData();renderExplorer();openDocument('data',getData(id).name,{dataId:id});}
-function showProjectInfo(){activateSection('project');openDocument('overview','项目概览');}
-function hideDataContextMenu(){const menu=$('#data-context-menu');menu.hidden=true;delete menu.dataset.dataId;}
-function showDataContextMenu(event,row){
-  event.preventDefault();const menu=$('#data-context-menu');menu.dataset.dataId=row.dataset.dataId;menu.hidden=false;
-  const bounds=menu.getBoundingClientRect();menu.style.left=Math.max(6,Math.min(event.clientX,window.innerWidth-bounds.width-6))+'px';
-  menu.style.top=Math.max(6,Math.min(event.clientY,window.innerHeight-bounds.height-6))+'px';
-}
-async function deleteProjectData(id){
-  const item=getData(id);if(!item)return;
-  if(!window.confirm('删除“'+item.name+'”？该文件将从当前项目中移除。'))return;
-  try{
-    await desktopRequest('removeData',{id});state.data.splice(state.data.findIndex(source=>source.id===id),1);
-    for(const task of state.tasks){task.dataIds=task.dataIds.map(sourceId=>sourceId===id?'':sourceId);}
-    if(state.currentDataId===id)state.currentDataId='';
-    hideDataContextMenu();renderAll();await saveProjectState();
-    if(!state.currentDataId)openDocument('overview','项目概览');
-    setStatus('项目数据已删除');
-  }catch(error){setStatus(error.message);}
-}
-function preprocessProjectData(id){
-  const item=getData(id);if(!item)return;
-  state.processTool=item.kind==='raster'?'栅格对齐':item.kind==='geometry'?'坐标系转换':'缺失值筛选';
-  state.processDataIds=[id];activateSection('process');renderProcess();hideDataContextMenu();
-}
 function defaultData(kind,index){return state.data.filter(item=>item.kind===kind)[index]?.id||'';}
 function renderTask(){
   const item=activeTask();if(!item)return;
@@ -836,9 +800,7 @@ async function handleImport(){
   try{
     const response=await desktopRequest('import');if(!response)return;
     for(const item of response.data){const existing=state.data.findIndex(source=>source.id===item.id);if(existing>=0)state.data[existing]=item;else state.data.push(item);}
-    renderAll();await saveProjectState();
-    if(response.data.length)openData(response.data[0].id);
-    setStatus(response.errors.length?('已导入 '+response.data.length+' 项；部分文件失败：'+response.errors.join(' · ')):'数据已导入并按类型归档');
+    renderAll();await saveProjectState();setStatus(response.errors.length?response.errors.join(' · '):'数据已导入并按类型归档');
   }catch(error){setStatus(error.message);}
 }
 function switchPanelTab(name){
@@ -849,7 +811,6 @@ function makeMapPolygons(){$$('.map-polygons').forEach(root=>{root.replaceChildr
 function bindEvents(){
   $('#caption-new-project').addEventListener('click',openProjectDialog);
   $('#caption-open-project').addEventListener('click',openProject);
-  $('#project-selector').addEventListener('click',showProjectInfo);
   $('#overview-new-task').addEventListener('click',openTaskDialog);$('#overview-add-task').addEventListener('click',openTaskDialog);$('#empty-create-task').addEventListener('click',openTaskDialog);$('#new-task').addEventListener('click',openTaskDialog);$('#settings-new-project').addEventListener('click',openProjectDialog);
   $('#task-form').addEventListener('submit',event=>{event.preventDefault();const name=$('#task-name-input').value.trim();if(name)createTask($('#task-kind-select').value,name);$('#task-dialog').close();});
   $('#project-form').addEventListener('submit',async event=>{event.preventDefault();const name=$('#project-input').value.trim();if(name)await createProject(name,$('#project-location').value.trim());});
@@ -881,10 +842,7 @@ function bindEvents(){
   $$('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
   $('#agent-advance').addEventListener('click',advanceAgent);
   $('#agent-compose').addEventListener('submit',event=>{event.preventDefault();const text=$('#agent-input').value.trim();if(!text)return;const item=activeTask();if(item){item.chat.push(['user',text],['assistant','已将需求保存到当前工作流。智能体服务尚未配置，请按步骤确认数据、指标和参数。']);updateAgent();scheduleSave();}else setStatus('先创建项目任务，再将需求绑定到完整工作流');$('#agent-input').value='';});
-  $('#data-tree').addEventListener('contextmenu',event=>{const row=event.target.closest('.tree-row[data-data-id]');if(row)showDataContextMenu(event,row);});
-  $('#data-context-menu').addEventListener('click',event=>{const action=event.target.closest('[data-data-action]');if(!action)return;const id=$('#data-context-menu').dataset.dataId;if(action.dataset.dataAction==='preprocess')preprocessProjectData(id);else deleteProjectData(id);});
-  document.addEventListener('click',event=>{if(!event.target.closest('#data-context-menu'))hideDataContextMenu();});
-  window.addEventListener('blur',hideDataContextMenu);
+  $('#project-menu').addEventListener('click',openProjectDialog);
   $$('.window-control').forEach(button=>button.addEventListener('click',()=>{const nativeAction={Minimize:'最小化',Maximize:'最大化',Restore:'最大化',Close:'关闭'}[button.getAttribute('aria-label')];postToDesktop({type:'window',action:button.dataset.windowAction||nativeAction||button.getAttribute('aria-label')});}));
   const breakpoint=window.matchMedia('(max-width:820px)');
   breakpoint.addEventListener('change',event=>{showExplorer(!event.matches);setPanelVisible(!event.matches);});
