@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "57462d8f524506e84215"
+    ],
+    "outputName": "uk_energy_xlsm_2",
+    "fields": [
+      "2007",
+      "2008"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "stdout": "{\"project\": \"raw-excel-diagnosis\", \"projectLocation\": \"E:\\\\gis综合实习\\\\客户端\\\\gisshixi-main\\\\desktop_client\\\\SAME-main\\\\docs\\\\real-data-verification\\\\diagnosis\\\\raw-excel-project\", \"data\": []}\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "stdout": "{\"data\": [{\"id\": \"90161daebdd175e8a6f2\", \"name\": \"energy_2006_2019.xlsm\", \"path\": \"E:\\\\gis综合实习\\\\客户端\\\\gisshixi-main\\\\desktop_client\\\\SAME-main\\\\docs\\\\real-data-verification\\\\diagnosis\\\\raw-excel-project\\\\data\\\\attributes\\\\energy_2006_2019.xlsm\", \"kind\": \"attribute\", \"format\": \"XLSM\", \"source\": \"本地导入\", \"fields\": [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"], \"extent\": \"表格数据\", \"unit\": \"属性数据无 CRS\", \"crs\": \"属性数据无 CRS\", \"records\": \"45 条\", \"preview\": [{\"\": \"\"}, {\"\": \"\"}, {\"\": \"\"}, {\"\": \"\"}, {\"\": \"\"}], \"warnings\": [\"字段「」缺失 925 条\"]}], \"errors\": []}\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "stdout": "{\"error\": \"筛选字段不存在 / Filter fields not found: 2007, 2008\"}\n",
+    "stderr": "",
+    "returncode": 0
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "7d367191dd6848cf46e7"
+    ],
+    "outputName": "wb_urban_population_xls_2",
+    "fields": [
+      "2020",
+      "2021"
+    ]
+  }
+}

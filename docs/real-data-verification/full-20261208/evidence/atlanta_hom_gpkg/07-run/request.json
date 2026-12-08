@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_gpkg_global",
+    "name": "atlanta_hom_gpkg · global",
+    "kind": "attribute",
+    "dataIds": [
+      "d370e0a15d4f3bd7631b",
+      "d370e0a15d4f3bd7631b"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

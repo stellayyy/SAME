@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "cc99a276888f23c78b99"
+    ],
+    "outputName": "houston_hom_geojson_3",
+    "targetCrs": "EPSG:26915"
+  }
+}

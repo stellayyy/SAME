@@ -1,0 +1,39 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project",
+  "task": {
+    "id": "bw_search",
+    "name": "bw · search",
+    "kind": "attribute",
+    "dataIds": [
+      "bf892c58b7e187e27049",
+      "bf892c58b7e187e27049"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "r2",
+      "local_r2",
+      "coefficient",
+      "local_corr",
+      "lrmse"
+    ],
+    "outputs": [
+      "local_r2_hist",
+      "coefficient_hist",
+      "local_maps"
+    ],
+    "bandwidth": {
+      "strategy": "搜索区间",
+      "kernel": "双平方核",
+      "neighborhood": "自适应邻居数",
+      "min": 30,
+      "max": 40,
+      "step": 5,
+      "crs": "EPSG:26916",
+      "p": 2,
+      "theta": 0
+    }
+  }
+}

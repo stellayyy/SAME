@@ -1,0 +1,17 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-complete-20261208\\project",
+  "task": {
+    "tool": "表格结构整理",
+    "dataIds": [
+      "97f98ad64da92fa7deac"
+    ],
+    "outputName": "uk_transport_xlsm_1",
+    "tableLayout": {
+      "sheetName": "A1.3.1",
+      "headerRow": 26,
+      "firstDataRow": 28,
+      "lastDataRow": 42,
+      "usecols": "A,E:F"
+    }
+  }
+}

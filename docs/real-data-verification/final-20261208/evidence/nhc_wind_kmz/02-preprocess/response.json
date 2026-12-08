@@ -1,0 +1,43 @@
+{
+  "message": "缺失值筛选完成：检查 1 个字段，移除 0 条，保留 18 条。",
+  "message_en": "Missing-value filtering complete: checked 1 fields, removed 0 rows, retained 18.",
+  "data": [
+    {
+      "id": "b7a1f0da7e98d85c1c54",
+      "name": "nhc_wind_kmz_1_e6ddcd09.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\nhc_wind_kmz_1_e6ddcd09.gpkg",
+      "kind": "geometry",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "id",
+        "Name",
+        "description",
+        "timestamp",
+        "begin",
+        "end",
+        "altitudeMode",
+        "tessellate",
+        "extrude",
+        "visibility",
+        "drawOrder",
+        "icon"
+      ],
+      "extent": "-69.2725, 14.9364 ~ -50.2134, 22.4282",
+      "unit": "EPSG:4326 · WGS 84 geodetic",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "records": "18 要素",
+      "preview": [],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "input_rows": 18,
+    "removed_rows": 0,
+    "retained_rows": 18,
+    "fields": [
+      "Name"
+    ]
+  }
+}

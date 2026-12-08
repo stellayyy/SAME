@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "id": "uk_energy_xlsm_global",
+    "name": "uk_energy_xlsm · global",
+    "kind": "attribute",
+    "dataIds": [
+      "734d93c09e071056e708",
+      "734d93c09e071056e708"
+    ],
+    "fields": [
+      "2007",
+      "2008"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

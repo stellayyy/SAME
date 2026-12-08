@@ -1,0 +1,16 @@
+﻿threshold,matched_pairs,a_total,b_total,a_match_rate,b_match_rate,balanced_match_rate,mean_rect_iou,median_polygon_iou,mean_polygon_iou,median_centroid_distance_m,median_abs_relative_area_error,median_abs_relative_perimeter_error,tradeoff_score,category,a_value,b_value
+0.1,11,11,11,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Alabama,Alabama,Alabama
+0.5,11,11,11,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Alabama,Alabama,Alabama
+0.9,11,11,11,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Alabama,Alabama,Alabama
+0.1,76,76,76,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Georgia,Georgia,Georgia
+0.5,76,76,76,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Georgia,Georgia,Georgia
+0.9,76,76,76,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Georgia,Georgia,Georgia
+0.1,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,North Carolina,North Carolina,North Carolina
+0.5,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,North Carolina,North Carolina,North Carolina
+0.9,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,North Carolina,North Carolina,North Carolina
+0.1,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,South Carolina,South Carolina,South Carolina
+0.5,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,South Carolina,South Carolina,South Carolina
+0.9,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,South Carolina,South Carolina,South Carolina
+0.1,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Tennessee,Tennessee,Tennessee
+0.5,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Tennessee,Tennessee,Tennessee
+0.9,1,1,1,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,Tennessee,Tennessee,Tennessee

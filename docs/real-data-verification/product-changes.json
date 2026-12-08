@@ -1,0 +1,37 @@
+[
+  {
+    "path": "client_bridge.py",
+    "backup": "docs\\real-data-verification\\diagnosis\\baseline\\client_bridge.py",
+    "baseline_sha256": "82aa75e376cbb1f87bd599a36c2e5bba2ac3ba9513140cff5da8a2aaef6735d5",
+    "current_sha256": "a52154a5ff1d23983eff409eefa1f6dd4c04287515fdcc25291545ded996eacc"
+  },
+  {
+    "path": "wwwroot\\preview.js",
+    "backup": "docs\\real-data-verification\\diagnosis\\baseline\\wwwroot\\preview.js",
+    "baseline_sha256": "478f57780307865004474582d3ddba1656e7d4e50fabb0ad1913a461c92f9a82",
+    "current_sha256": "be901ecb14b25825c90d9c2be784e390bcc27dd3e936da9ab6d82a602e81ae5e"
+  },
+  {
+    "path": "core\\io\\readers.py",
+    "backup": "docs\\real-data-verification\\diagnosis\\baseline\\core\\io\\readers.py",
+    "baseline_sha256": "d2fcbde796810e40bc8d153b4d8200a9c2970b2b2e2370cf8c87d1091253058b",
+    "current_sha256": "d790fa6c7bfb3663b12fbd03c2dcc16f48455e72534afb9684bfd87ce9a48140"
+  },
+  {
+    "path": "core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+    "backup": "docs\\real-data-verification\\diagnosis\\baseline\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+    "baseline_sha256": "977de082d29d22b71845adeb9aae89585ea61ed70d80d29f4dc80950dd4241be",
+    "current_sha256": "c266a8b3ed48c8c11e3ffea914810e7d48c19cb251256b1aeff6bfa1933dd9f5"
+  },
+  {
+    "path": "core\\algorithms\\scripts\\attribute\\gwr_bandwidth.R",
+    "backup": "docs\\real-data-verification\\diagnosis\\baseline\\core\\algorithms\\scripts\\attribute\\gwr_bandwidth.R",
+    "baseline_sha256": "967613a9cf0709b57ab0bf418d8fdb20c412d2460c0e11fa99bd8e03fa92a8b3",
+    "current_sha256": "ee19e55ea75dc278cfce06e80a463bf4a25fbd9082a9ffb9b4eb45054a6d9566"
+  },
+  {
+    "path": "core/io/excel.py",
+    "kind": "added",
+    "current_sha256": "eb5925440c7f822fb954defb2edf59cd1be44e6f92d1c53ab644a591f8c87b50"
+  }
+]

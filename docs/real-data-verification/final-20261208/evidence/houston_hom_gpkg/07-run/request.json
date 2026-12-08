@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "houston_hom_gpkg_global",
+    "name": "houston_hom_gpkg · global",
+    "kind": "attribute",
+    "dataIds": [
+      "e31e560753bb6fa39a80",
+      "e31e560753bb6fa39a80"
+    ],
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "analysis_type": "attribute",
+  "selected_metrics": [
+    "r2",
+    "pearson",
+    "local_r2",
+    "coefficient",
+    "local_corr",
+    "lrmse"
+  ],
+  "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd",
+  "write_scatter_plot": false,
+  "write_figures": true,
+  "write_error_histogram": true,
+  "write_local_r2_histogram": true,
+  "write_coefficient_histogram": true,
+  "write_local_maps": true,
+  "write_difference": false,
+  "write_shp": true,
+  "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\data\\geometry\\atlanta_hom_kml_3_8a13debf.gpkg",
+  "variables": [
+    "HR7983",
+    "HR8995"
+  ],
+  "coordinate_x": "",
+  "coordinate_y": "",
+  "coordinate_crs": "",
+  "gwr_enabled": true,
+  "kernel": "双平方核",
+  "bandwidth_mode": "最近邻个数",
+  "bandwidth": 35.0,
+  "auto_bandwidth": false,
+  "bandwidth_approach": "AICc",
+  "p": 2.0,
+  "theta_degrees": 0.0,
+  "crs": "EPSG:26916"
+}

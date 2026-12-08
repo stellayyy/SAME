@@ -1,0 +1,13 @@
+{
+  "status": "error",
+  "engine": "R 属性 GWR · 带宽探索",
+  "metrics": [],
+  "message": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+  "curve": [],
+  "bandwidths": [],
+  "by_pair": [],
+  "local_r2": [],
+  "coefficient": [],
+  "residual": [],
+  "stud_residual": []
+}

@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "ccfb2345784fdfa4ed40"
+    ],
+    "outputName": "atlanta_hom_xlsx_1",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ]
+  }
+}

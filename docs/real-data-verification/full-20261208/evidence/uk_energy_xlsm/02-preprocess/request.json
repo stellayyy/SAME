@@ -1,0 +1,16 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "表格结构整理",
+    "dataIds": [
+      "61055292c7c00d05c96d"
+    ],
+    "outputName": "uk_energy_xlsm_1",
+    "tableLayout": {
+      "sheetName": "Raw Data",
+      "headerRow": 5,
+      "firstDataRow": 8,
+      "usecols": "A,E,G:H"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "mixed_gwr_attribute.R",
+    "status": "pass",
+    "output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-verified-20261208\\mixed_gwr_attribute.R.json",
+    "details": "2 invalid/nonfinite rows excluded; valid model retained"
+  },
+  {
+    "name": "mixed_gwr_bandwidth.R",
+    "status": "pass",
+    "output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-verified-20261208\\mixed_gwr_bandwidth.R.json",
+    "details": "2 invalid/nonfinite rows excluded; valid model retained"
+  },
+  {
+    "name": "all_invalid_gwr_attribute.R",
+    "status": "pass",
+    "details": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+    "expected_rejection": true
+  },
+  {
+    "name": "all_invalid_gwr_bandwidth.R",
+    "status": "pass",
+    "details": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+    "expected_rejection": true
+  }
+]

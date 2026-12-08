@@ -1,0 +1,41 @@
+{
+  "analysis_type": "attribute",
+  "selected_metrics": [
+    "r2",
+    "pearson",
+    "local_r2",
+    "coefficient",
+    "local_corr",
+    "lrmse"
+  ],
+  "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-20261208\\all_invalid",
+  "write_scatter_plot": false,
+  "write_figures": false,
+  "write_error_histogram": true,
+  "write_local_r2_histogram": true,
+  "write_coefficient_histogram": true,
+  "write_local_maps": true,
+  "write_difference": false,
+  "write_shp": false,
+  "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-20261208\\all_invalid.gpkg",
+  "variables": [
+    "HR7983",
+    "HR8995"
+  ],
+  "coordinate_x": "",
+  "coordinate_y": "",
+  "coordinate_crs": "",
+  "gwr_enabled": true,
+  "kernel": "双平方核",
+  "bandwidth_mode": "最近邻个数",
+  "bandwidth": 35.0,
+  "auto_bandwidth": false,
+  "bandwidth_approach": "AICc",
+  "p": 2.0,
+  "theta_degrees": 0.0,
+  "crs": "EPSG:26916",
+  "bandwidths": [
+    35
+  ],
+  "shp_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-20261208\\all_invalid.gpkg"
+}

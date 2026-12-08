@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "92497ee856b9b5445c46"
+    ],
+    "outputName": "houston_hom_gpkg_1",
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ]
+  }
+}

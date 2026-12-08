@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>SAME Report</title><style>body{font:15px/1.6 "Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:40px auto;color:#172c32}h1,h2{color:#103d42}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c5d2d6;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>paired_atlanta · key_join</h1><p>SAME · 真实数据全流程试验</p><p>已完成 1 组属性配对；未调用 GWR，不涉及带宽。</p><h2>reference_Y__vs__comparison_X</h2><table><tr><th>Metric / 指标</th><th>Value / 数值</th></tr><tr><td>samples</td><td>90</td></tr><tr><td>dropped</td><td>0</td></tr><tr><td>me</td><td>1.5313313666666666</td></tr><tr><td>mae</td><td>3.404257188888889</td></tr><tr><td>mse</td><td>18.80675898038232</td></tr><tr><td>rmse</td><td>4.336676028986062</td></tr><tr><td>mre</td><td>0.4770639790716914</td></tr><tr><td>r2</td><td>0.431318310797369</td></tr><tr><td>slope</td><td>0.6364935185606432</td></tr><tr><td>intercept</td><td>5.048459273884418</td></tr><tr><td>pearson</td><td>0.6567482857209216</td></tr></table><h2>Configuration / 运行参数</h2><pre>{
+  &quot;analysis_type&quot;: &quot;attribute&quot;,
+  &quot;selected_metrics&quot;: [
+    &quot;r2&quot;,
+    &quot;pearson&quot;,
+    &quot;me&quot;,
+    &quot;mae&quot;,
+    &quot;mse&quot;,
+    &quot;rmse&quot;,
+    &quot;mre&quot;,
+    &quot;slope&quot;,
+    &quot;intercept&quot;
+  ],
+  &quot;output_dir&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210303-6f5819&quot;,
+  &quot;write_scatter_plot&quot;: true,
+  &quot;write_figures&quot;: false,
+  &quot;write_error_histogram&quot;: false,
+  &quot;write_local_r2_histogram&quot;: false,
+  &quot;write_coefficient_histogram&quot;: false,
+  &quot;write_local_maps&quot;: false,
+  &quot;write_difference&quot;: false,
+  &quot;write_shp&quot;: true,
+  &quot;data_path&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210303-6f5819\\paired_attributes.csv&quot;,
+  &quot;variables&quot;: [
+    &quot;reference_Y&quot;,
+    &quot;comparison_X&quot;
+  ],
+  &quot;join_summary&quot;: {
+    &quot;reference_rows&quot;: 90,
+    &quot;comparison_rows&quot;: 90,
+    &quot;matched&quot;: 90,
+    &quot;unmatched_reference&quot;: 0,
+    &quot;unmatched_comparison&quot;: 0
+  },
+  &quot;coordinate_x&quot;: &quot;coord_&quot;,
+  &quot;coordinate_y&quot;: &quot;coord_&quot;,
+  &quot;coordinate_crs&quot;: &quot;&quot;,
+  &quot;gwr_enabled&quot;: false
+}</pre>

@@ -1,0 +1,4 @@
+﻿threshold,categories,matched_pairs,a_total,b_total,a_match_rate,b_match_rate,balanced_match_rate,median_polygon_iou,median_centroid_distance_m
+0.1,1,67,67,67,1.0,1.0,1.0,1.0,0.0
+0.5,1,67,67,67,1.0,1.0,1.0,1.0,0.0
+0.9,1,67,67,67,1.0,1.0,1.0,1.0,0.0

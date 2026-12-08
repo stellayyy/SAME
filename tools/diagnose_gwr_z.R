@@ -1,0 +1,13 @@
+suppressPackageStartupMessages(library(sf))
+config <- jsonlite::fromJSON("docs/real-data-verification/diagnosis/z-dimension-input.json")
+p <- st_read(config$data_path, quiet=TRUE)
+p <- st_transform(p, config$crs)
+result <- list(source=config$data_path, rows=nrow(p), geometry_class=class(st_geometry(p)[[1]]),
+               xyz_error=tryCatch({as(p,"Spatial"); NULL}, error=function(e) conditionMessage(e)))
+xy <- st_zm(p,drop=TRUE,what="ZM")
+result$xy_class <- class(st_geometry(xy)[[1]])
+result$xy_conversion_ok <- tryCatch({as(xy,"Spatial"); TRUE},error=function(e) FALSE)
+result$xy_coordinates_unchanged <- isTRUE(all.equal(st_coordinates(p)[,1:2],st_coordinates(xy)[,1:2]))
+result$attributes_unchanged <- identical(st_drop_geometry(p),st_drop_geometry(xy))
+jsonlite::write_json(result,"docs/real-data-verification/diagnosis/z-dimension-control.json",auto_unbox=TRUE,pretty=TRUE)
+print(result)

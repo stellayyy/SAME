@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_xlsx_global",
+    "name": "atlanta_hom_xlsx · global",
+    "kind": "attribute",
+    "dataIds": [
+      "8154f10e0d0f0e2c4c4c",
+      "8154f10e0d0f0e2c4c4c"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

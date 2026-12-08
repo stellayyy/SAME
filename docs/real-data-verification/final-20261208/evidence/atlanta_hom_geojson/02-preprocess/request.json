@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "bad77eb54dbc8564e059"
+    ],
+    "outputName": "atlanta_hom_geojson_1",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ]
+  }
+}

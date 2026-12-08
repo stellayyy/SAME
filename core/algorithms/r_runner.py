@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .base import AlgorithmRunner
+from ..diagnostics import AlgorithmExecutionError, process_diagnostics
 
 
 class RRunner(AlgorithmRunner):
@@ -37,14 +38,19 @@ class RRunner(AlgorithmRunner):
             for name in list(runtime_environment):
                 if (name == "LANG" or name.startswith("LC_")) and runtime_environment[name].lower() in {"c.utf-8", "c.utf8"}:
                     runtime_environment.pop(name)
+        command = self._command() + [str(self.script_path), str(config_path), str(output_path)]
         completed = subprocess.run(
-            self._command() + [str(self.script_path), str(config_path), str(output_path)],
+            command,
             capture_output=True,
             text=True,
             encoding="utf-8",
+            errors="replace",
             env=runtime_environment,
             check=False,
         )
         if completed.returncode != 0:
-            raise RuntimeError(completed.stderr.strip() or "R 算法执行失败")
-        return json.loads(output_path.read_text(encoding="utf-8"))
+            raise AlgorithmExecutionError(completed.stderr.strip() or "R 算法执行失败", process_diagnostics(self.script_path, command, completed))
+        result = json.loads(output_path.read_text(encoding="utf-8"))
+        if result.get("status") == "error":
+            raise AlgorithmExecutionError(result.get("message", "R 算法执行失败"), process_diagnostics(self.script_path, command, completed, result))
+        return result

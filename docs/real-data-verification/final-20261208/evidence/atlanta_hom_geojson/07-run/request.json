@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_geojson_global",
+    "name": "atlanta_hom_geojson · global",
+    "kind": "attribute",
+    "dataIds": [
+      "f6a64f6573b9b71cdaaf",
+      "f6a64f6573b9b71cdaaf"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

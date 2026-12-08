@@ -1,0 +1,78 @@
+{
+  "message": "表格结构整理完成：保留 266 条、4 个字段；公式使用已缓存的值。",
+  "message_en": "Extracted 266 rows and 4 fields using cached formula values.",
+  "data": [
+    {
+      "id": "dbd47ae9a2226e3d3cf5",
+      "name": "wb_urban_population_xls_1_aae0da45.csv",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\wb_urban_population_xls_1_aae0da45.csv",
+      "kind": "attribute",
+      "format": "CSV",
+      "source": "本地导入",
+      "fields": [
+        "Country Name",
+        "Country Code",
+        "2020",
+        "2021"
+      ],
+      "extent": "表格数据",
+      "unit": "属性数据无 CRS",
+      "crs": "属性数据无 CRS",
+      "records": "266 条",
+      "preview": [
+        {
+          "Country Name": "Aruba",
+          "Country Code": "ABW",
+          "2020": "67327.0",
+          "2021": "66696.0"
+        },
+        {
+          "Country Name": "Africa Eastern and Southern",
+          "Country Code": "AFE",
+          "2020": "253391731.0",
+          "2021": "263191471.0"
+        },
+        {
+          "Country Name": "Afghanistan",
+          "Country Code": "AFG",
+          "2020": "9869688.0",
+          "2021": "10139249.0"
+        },
+        {
+          "Country Name": "Africa Western and Central",
+          "Country Code": "AFW",
+          "2020": "239175909.0",
+          "2021": "247772849.0"
+        },
+        {
+          "Country Name": "Angola",
+          "Country Code": "AGO",
+          "2020": "22565072.0",
+          "2021": "23569217.0"
+        }
+      ],
+      "warnings": [
+        "字段「2020」缺失 1 条",
+        "字段「2021」缺失 1 条"
+      ]
+    }
+  ],
+  "details": {
+    "source_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\wb_urban_population.xls",
+    "table_layout": {
+      "sheetName": "Data",
+      "headerRow": 4,
+      "firstDataRow": 5,
+      "usecols": "A:B,BM:BN"
+    },
+    "retained_rows": 266,
+    "fields": [
+      "Country Name",
+      "Country Code",
+      "2020",
+      "2021"
+    ],
+    "macros_executed": false,
+    "formulas_recalculated": false
+  }
+}

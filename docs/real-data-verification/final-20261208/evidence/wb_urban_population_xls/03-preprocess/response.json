@@ -1,0 +1,66 @@
+{
+  "message": "缺失值筛选完成：检查 2 个字段，移除 1 条，保留 265 条。",
+  "message_en": "Missing-value filtering complete: checked 2 fields, removed 1 rows, retained 265.",
+  "data": [
+    {
+      "id": "97a76412d60a99761bb3",
+      "name": "wb_urban_population_xls_2_a38cf7f5.csv",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\wb_urban_population_xls_2_a38cf7f5.csv",
+      "kind": "attribute",
+      "format": "CSV",
+      "source": "本地导入",
+      "fields": [
+        "Country Name",
+        "Country Code",
+        "2020",
+        "2021"
+      ],
+      "extent": "表格数据",
+      "unit": "属性数据无 CRS",
+      "crs": "属性数据无 CRS",
+      "records": "265 条",
+      "preview": [
+        {
+          "Country Name": "Aruba",
+          "Country Code": "ABW",
+          "2020": "67327.0",
+          "2021": "66696.0"
+        },
+        {
+          "Country Name": "Africa Eastern and Southern",
+          "Country Code": "AFE",
+          "2020": "253391731.0",
+          "2021": "263191471.0"
+        },
+        {
+          "Country Name": "Afghanistan",
+          "Country Code": "AFG",
+          "2020": "9869688.0",
+          "2021": "10139249.0"
+        },
+        {
+          "Country Name": "Africa Western and Central",
+          "Country Code": "AFW",
+          "2020": "239175909.0",
+          "2021": "247772849.0"
+        },
+        {
+          "Country Name": "Angola",
+          "Country Code": "AGO",
+          "2020": "22565072.0",
+          "2021": "23569217.0"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "input_rows": 266,
+    "removed_rows": 1,
+    "retained_rows": 265,
+    "fields": [
+      "2020",
+      "2021"
+    ]
+  }
+}

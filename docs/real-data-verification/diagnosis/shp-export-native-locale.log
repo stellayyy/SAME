@@ -1,0 +1,151 @@
+Creating or updating layer original failed.
+$geometry
+[1] "XYZ"     "POLYGON" "sfg"    
+
+$original
+$original$ok
+[1] FALSE
+
+$original$error
+[1] "Write error.\n"
+
+
+$explicit_z
+$explicit_z$ok
+[1] TRUE
+
+$explicit_z$rows
+[1] 90
+
+
+$xy
+$xy$ok
+[1] TRUE
+
+$xy$rows
+[1] 90
+
+
+Warning messages:
+1: In abbreviate_shapefile_names(obj) :
+  Field names abbreviated for ESRI Shapefile driver
+2: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Error 6: Geometry type of `3D Polygon' not supported in shapefiles.  Type can be overridden with a layer creation option of SHPT=POINT/ARC/POLYGON/MULTIPOINT/POINTZ/ARCZ/POLYGONZ/MULTIPOINTZ/MULTIPATCH.
+3: In abbreviate_shapefile_names(obj) :
+  Field names abbreviated for ESRI Shapefile driver
+4: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field timstmp created as String field, though DateTime requested.
+5: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field begin created as String field, though DateTime requested.
+6: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field end created as String field, though DateTime requested.
+7: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 1: Value '<center><table><tr><th colspan='2' align='center'><em>Attributes</em></th></tr><tr bgcolor="#E3E3F3">
+<th>NAME</th>
+<td>Cherokee</td>
+</tr><tr bgcolor="">
+<th>STATE_NAME</th>
+<td>North Carolina</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>STATE_FIPS</th>
+<td>37</td>
+</tr><tr bgcolor="">
+<th>CNTY_FIPS</th>
+<td>039</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>FIPS</th>
+<td>37039</td>
+</tr><tr bgcolor="">
+<th>STFIPS</th>
+<td>37</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>COFIPS</th>
+<td>39</td>
+</tr><tr bgcolor="">
+<th>FIPSNO</th>
+<td>37039</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HR7983</th>
+<td>6.298816</td>
+</tr><tr bgcolor="">
+<th>HR8587</th>
+<td>6.742065</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HR8995</th>
+<td>7.598889</td>
+</tr><tr bgcolor="">
+<th>HC7983</th>
+<td>6</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HC8587</th>
+<td>4</td>
+</tr><tr bgcolor="">
+<th>HC8995</th>
+<td>11</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>PO7983</th>
+<td>95256</td>
+</tr><tr bgcolor="">
+<th>PO8587</th>
+<td>59329</td>
+</tr><tr  [... truncated]
+8: In abbreviate_shapefile_names(obj) :
+  Field names abbreviated for ESRI Shapefile driver
+9: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field timstmp created as String field, though DateTime requested.
+10: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field begin created as String field, though DateTime requested.
+11: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 6: Field end created as String field, though DateTime requested.
+12: In CPL_write_ogr(obj, dsn, layer, driver, as.character(dataset_options),  ... :
+  GDAL Message 1: Value '<center><table><tr><th colspan='2' align='center'><em>Attributes</em></th></tr><tr bgcolor="#E3E3F3">
+<th>NAME</th>
+<td>Cherokee</td>
+</tr><tr bgcolor="">
+<th>STATE_NAME</th>
+<td>North Carolina</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>STATE_FIPS</th>
+<td>37</td>
+</tr><tr bgcolor="">
+<th>CNTY_FIPS</th>
+<td>039</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>FIPS</th>
+<td>37039</td>
+</tr><tr bgcolor="">
+<th>STFIPS</th>
+<td>37</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>COFIPS</th>
+<td>39</td>
+</tr><tr bgcolor="">
+<th>FIPSNO</th>
+<td>37039</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HR7983</th>
+<td>6.298816</td>
+</tr><tr bgcolor="">
+<th>HR8587</th>
+<td>6.742065</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HR8995</th>
+<td>7.598889</td>
+</tr><tr bgcolor="">
+<th>HC7983</th>
+<td>6</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>HC8587</th>
+<td>4</td>
+</tr><tr bgcolor="">
+<th>HC8995</th>
+<td>11</td>
+</tr><tr bgcolor="#E3E3F3">
+<th>PO7983</th>
+<td>95256</td>
+</tr><tr bgcolor="">
+<th>PO8587</th>
+<td>59329</td>
+</tr><tr  [... truncated]
+
+There were 12 warnings (use warnings() to see them)

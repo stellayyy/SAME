@@ -1,0 +1,70 @@
+[
+  {
+    "case": "gpkg_complete",
+    "ok": false,
+    "error": "The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix",
+    "traceback": "Traceback (most recent call last):\n  File \"pyogrio/_io.pyx\", line 2863, in pyogrio._io.create_ogr_dataset_layer\n  File \"pyogrio/_err.pyx\", line 228, in pyogrio._err.check_pointer\npyogrio._err.CPLE_AppDefinedError: The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\client_bridge.py\", line 142, in preprocess_missing_values\n    write_vector_output(cleaned, target)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\client_bridge.py\", line 119, in write_vector_output\n    frame.to_file(target, driver=\"GPKG\", layer=target.stem, index=False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\geodataframe.py\", line 1674, in to_file\n    _to_file(self, filename, driver, schema, index, **kwargs)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 737, in _to_file\n    _to_file_pyogrio(df, filename, driver, schema, crs, mode, metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 799, in _to_file_pyogrio\n    pyogrio.write_dataframe(df, filename, driver=driver, metadata=metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\geopandas.py\", line 948, in write_dataframe\n    write(\n    ~~~~~^\n        path,\n        ^^^^^\n    ...<18 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\raw.py\", line 733, in write\n    ogr_write(\n    ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<16 lines>...\n        gdal_tz_offsets=gdal_tz_offsets,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pyogrio/_io.pyx\", line 2986, in pyogrio._io.ogr_write\n  File \"pyogrio/_io.pyx\", line 2879, in pyogrio._io.create_ogr_dataset_layer\npyogrio.errors.DataLayerError: The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix\n"
+  },
+  {
+    "case": "complete_gpkg",
+    "ok": true,
+    "details": {
+      "input_rows": 8,
+      "removed_rows": 2,
+      "retained_rows": 6,
+      "fields": [
+        "value_a",
+        "label"
+      ]
+    },
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\complete_gpkg_4801ecc3.gpkg"
+  },
+  {
+    "case": "kml_xml_injection",
+    "rows": 8,
+    "invalid": 1,
+    "fields": [
+      "id",
+      "Name",
+      "description",
+      "timestamp",
+      "begin",
+      "end",
+      "altitudeMode",
+      "tessellate",
+      "extrude",
+      "visibility",
+      "drawOrder",
+      "icon",
+      "unit_id",
+      "label",
+      "value_a",
+      "value_b",
+      "geometry"
+    ]
+  },
+  {
+    "case": "kmz_xml_injection",
+    "rows": 8,
+    "invalid": 1,
+    "fields": [
+      "id",
+      "Name",
+      "description",
+      "timestamp",
+      "begin",
+      "end",
+      "altitudeMode",
+      "tessellate",
+      "extrude",
+      "visibility",
+      "drawOrder",
+      "icon",
+      "unit_id",
+      "label",
+      "value_a",
+      "value_b",
+      "geometry"
+    ]
+  }
+]

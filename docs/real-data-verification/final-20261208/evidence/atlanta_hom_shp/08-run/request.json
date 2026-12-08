@@ -1,0 +1,39 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_shp_gwr",
+    "name": "atlanta_hom_shp · gwr",
+    "kind": "attribute",
+    "dataIds": [
+      "befbd91b0ca085b0fc06",
+      "befbd91b0ca085b0fc06"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "r2",
+      "pearson",
+      "local_r2",
+      "coefficient",
+      "local_corr",
+      "lrmse"
+    ],
+    "outputs": [
+      "error_hist",
+      "local_r2_hist",
+      "coefficient_hist",
+      "local_maps"
+    ],
+    "bandwidth": {
+      "strategy": "指定单值",
+      "kernel": "双平方核",
+      "neighborhood": "自适应邻居数",
+      "single": 35,
+      "crs": "EPSG:26916",
+      "p": 2,
+      "theta": 0
+    }
+  }
+}

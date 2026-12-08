@@ -1,0 +1,1436 @@
+{
+  "generated_at": "2026-12-08T21:08:32.525404",
+  "counts": {
+    "pass_count": 317,
+    "fail_count": 0
+  },
+  "artifact_count": 216,
+  "checks": [
+    {
+      "name": "20_cases",
+      "status": "pass"
+    },
+    {
+      "name": "36_successful_runs",
+      "status": "pass"
+    },
+    {
+      "name": "original_hash_atlanta_hom_shp",
+      "status": "pass",
+      "sha256": "11cb5cd6fd8a1a46ea2e97638384ff0ae1713673dfdc63b164f393d321339a9d",
+      "bytes": 47604
+    },
+    {
+      "name": "original_hash_atlanta_hom_gpkg",
+      "status": "pass",
+      "sha256": "042cfbcbb77abc85585734bd8905aad6df6ca7867510b033c3dbb0e0e9760fad",
+      "bytes": 137216
+    },
+    {
+      "name": "original_hash_atlanta_hom_geojson",
+      "status": "pass",
+      "sha256": "6ab28e66eb5e33b6ff30c8c6456f8a3274e4dccfd7e41c221560c0b862710b2c",
+      "bytes": 138282
+    },
+    {
+      "name": "original_hash_atlanta_hom_kml",
+      "status": "pass",
+      "sha256": "e48eefab5bfb9a3e753e554efc0fcc2a8c22b948bea78be11c147b5b072eb284",
+      "bytes": 348720
+    },
+    {
+      "name": "original_hash_atlanta_hom_csv",
+      "status": "pass",
+      "sha256": "ef93c5019bf8d921cfa04c3c6e30029df7a41dad7fc007dbd28ac74ff8fc2da6",
+      "bytes": 13867
+    },
+    {
+      "name": "original_hash_atlanta_hom_xlsx",
+      "status": "pass",
+      "sha256": "84080c1bdc3ad832a3ad926a248556283294c2bb85bdfaeaf68713f6138953e6",
+      "bytes": 17395
+    },
+    {
+      "name": "original_hash_houston_hom_shp",
+      "status": "pass",
+      "sha256": "af4a83c85e19e3822f3bbf06946360c18275379fe2f575f1036239ccf85cfb39",
+      "bytes": 35180
+    },
+    {
+      "name": "original_hash_houston_hom_gpkg",
+      "status": "pass",
+      "sha256": "ef1c349adf4b2afc93c4c52c824e56018d36addc835a79f5edd8d6a3cc6289f8",
+      "bytes": 104448
+    },
+    {
+      "name": "original_hash_houston_hom_geojson",
+      "status": "pass",
+      "sha256": "1a3d9223d51a21ff0194255140aee32f4ec81fcfb95eaf79ceaad60c5548c4dc",
+      "bytes": 97451
+    },
+    {
+      "name": "original_hash_houston_hom_kml",
+      "status": "pass",
+      "sha256": "b263e937ddfc4c33e29401d606b899b9b4ba2d8c45926560e2689616fddb8631",
+      "bytes": 220785
+    },
+    {
+      "name": "original_hash_houston_hom_csv",
+      "status": "pass",
+      "sha256": "c5139ae043e5e27ac3e62f56dc5622f918e7ace6efc11a3382f83a32a9886656",
+      "bytes": 8076
+    },
+    {
+      "name": "original_hash_houston_hom_xlsx",
+      "status": "pass",
+      "sha256": "1101976e20660370da4d6783fdeb44d0165940e8b23e6893c527439f0b770ae5",
+      "bytes": 11382
+    },
+    {
+      "name": "original_hash_os_HW_gml",
+      "status": "pass",
+      "sha256": "3680266358488582aaa4bad76845ab1e6ec689eb3f273acd9a41a00b59fd5fae",
+      "bytes": 291714
+    },
+    {
+      "name": "original_hash_os_HT_gml",
+      "status": "pass",
+      "sha256": "7ba6019506164b6a083b9877e6e31e18b2cd106b5b3f54ddeb875270bca96634",
+      "bytes": 547440
+    },
+    {
+      "name": "original_hash_nhc_cone_kmz",
+      "status": "pass",
+      "sha256": "fd559675009b514b7d793f2ce3cb9cde3a381d6c0fa0e0ad3789e7aa8016fd80",
+      "bytes": 18923
+    },
+    {
+      "name": "original_hash_nhc_wind_kmz",
+      "status": "pass",
+      "sha256": "d9a8cff85460c501a676182b432725bf299d1df5db08717d5198c66efa8e9985",
+      "bytes": 61690
+    },
+    {
+      "name": "original_hash_wb_population_xls",
+      "status": "pass",
+      "sha256": "b87de81bdcf433294090f8d55d25e08271fd23f98d09abe1522b652bc13e3c71",
+      "bytes": 264704
+    },
+    {
+      "name": "original_hash_wb_urban_population_xls",
+      "status": "pass",
+      "sha256": "1755e8ee9bab3f3fdc716b38fb3cee2aa8e9424fae5c3137b8cdf046431a0027",
+      "bytes": 253440
+    },
+    {
+      "name": "original_hash_uk_energy_xlsm",
+      "status": "pass",
+      "sha256": "24de6e22020cf34a4fd4a5feac689aa44003584a96e0871353b4f66029cbae7d",
+      "bytes": 1884355
+    },
+    {
+      "name": "original_hash_uk_transport_xlsm",
+      "status": "pass",
+      "sha256": "d5a24066dd11bff9effb173e9a1d3fba0fbc174831b5a29a7c84141e75556108",
+      "bytes": 6025933
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210148-5d045a_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210154-d55e8d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210154-d55e8d_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210154-d55e8d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210154-d55e8d_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210154-d55e8d",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_gwr_HR7983_vs_HR8995.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_fig_HR7983_vs_HR8995_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_fig_HR7983_vs_HR8995_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_fig_HR7983_vs_HR8995_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210156-09ef42_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210156-09ef42",
+      "status": "pass",
+      "rows": 90
+    },
+    {
+      "name": "gwr_local_columns_20261208-210156-09ef42",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210156-09ef42.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210156-09ef42.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210156-09ef42.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210205-89cda4_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210211-8a5b0d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210211-8a5b0d_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210211-8a5b0d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210211-8a5b0d_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210211-8a5b0d",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_gwr_HR7983_vs_HR8995.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_fig_HR7983_vs_HR8995_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_fig_HR7983_vs_HR8995_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_fig_HR7983_vs_HR8995_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210213-fb1490_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210213-fb1490",
+      "status": "pass",
+      "rows": 90
+    },
+    {
+      "name": "gwr_local_columns_20261208-210213-fb1490",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210213-fb1490.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210213-fb1490.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210213-fb1490.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210223-822b87_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210228-acb2fb_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210228-acb2fb_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210228-acb2fb_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210228-acb2fb_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210228-acb2fb",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210230-249567_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210230-249567_gwr_HR7983_vs_HR8995.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210230-249567_fig_HR7983_vs_HR8995_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210230-249567_fig_HR7983_vs_HR8995_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210230-249567_fig_HR7983_vs_HR8995_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210230-249567_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210230-249567",
+      "status": "pass",
+      "rows": 90
+    },
+    {
+      "name": "gwr_local_columns_20261208-210230-249567",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210230-249567.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210230-249567.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210230-249567.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210241-7960b4_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210246-92ea1f_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210246-92ea1f_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210246-92ea1f_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210246-92ea1f_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210246-92ea1f",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_gwr_HR7983_vs_HR8995.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_fig_HR7983_vs_HR8995_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_fig_HR7983_vs_HR8995_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_fig_HR7983_vs_HR8995_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210249-28d82c_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210249-28d82c",
+      "status": "pass",
+      "rows": 90
+    },
+    {
+      "name": "gwr_local_columns_20261208-210249-28d82c",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210249-28d82c.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210249-28d82c.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210249-28d82c.prj",
+      "status": "pass"
+    },
+    {
+      "name": "kml_export_xyz_20261208-210249-28d82c",
+      "status": "pass",
+      "xy_hausdorff_max": 0.0,
+      "z_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "artifact_20261208-210255-408c08_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210255-408c08_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210255-408c08_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210255-408c08_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210255-408c08",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210259-a6026d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210259-a6026d_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210259-a6026d_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210259-a6026d_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210259-a6026d",
+      "status": "pass",
+      "expected": 0.5926410667983701,
+      "actual": 0.5926410667983701
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210307-599c77_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210313-7e87b8_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210313-7e87b8_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210313-7e87b8_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210313-7e87b8_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210313-7e87b8",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_gwr_HR8187_vs_HR9195.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_fig_HR8187_vs_HR9195_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_fig_HR8187_vs_HR9195_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_fig_HR8187_vs_HR9195_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210316-f8c4b1_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210316-f8c4b1",
+      "status": "pass",
+      "rows": 52
+    },
+    {
+      "name": "gwr_local_columns_20261208-210316-f8c4b1",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210316-f8c4b1.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210316-f8c4b1.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210316-f8c4b1.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210327-8dff30_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210333-850324_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210333-850324_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210333-850324_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210333-850324_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210333-850324",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_gwr_HR8187_vs_HR9195.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_fig_HR8187_vs_HR9195_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_fig_HR8187_vs_HR9195_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_fig_HR8187_vs_HR9195_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210336-c27e68_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210336-c27e68",
+      "status": "pass",
+      "rows": 52
+    },
+    {
+      "name": "gwr_local_columns_20261208-210336-c27e68",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210336-c27e68.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210336-c27e68.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210336-c27e68.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210349-0be861_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210355-fb4bb5_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210355-fb4bb5_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210355-fb4bb5_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210355-fb4bb5_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210355-fb4bb5",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210358-715834_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210358-715834_gwr_HR8187_vs_HR9195.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210358-715834_fig_HR8187_vs_HR9195_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210358-715834_fig_HR8187_vs_HR9195_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210358-715834_fig_HR8187_vs_HR9195_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210358-715834_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210358-715834",
+      "status": "pass",
+      "rows": 52
+    },
+    {
+      "name": "gwr_local_columns_20261208-210358-715834",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210358-715834.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210358-715834.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210358-715834.prj",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210409-6f2b21_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210414-16dd98_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210414-16dd98_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210414-16dd98_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210414-16dd98_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210414-16dd98",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_gwr_HR8187_vs_HR9195.shp",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_fig_HR8187_vs_HR9195_local_r2_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_fig_HR8187_vs_HR9195_map_r2.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_fig_HR8187_vs_HR9195_coef_hist.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210417-be8407_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "gwr_rows_20261208-210417-be8407",
+      "status": "pass",
+      "rows": 52
+    },
+    {
+      "name": "gwr_local_columns_20261208-210417-be8407",
+      "status": "pass",
+      "columns": [
+        "local_r2",
+        "coefficient",
+        "local_corr",
+        "lrmse"
+      ]
+    },
+    {
+      "name": "shp_companion_20261208-210417-be8407.dbf",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210417-be8407.shx",
+      "status": "pass"
+    },
+    {
+      "name": "shp_companion_20261208-210417-be8407.prj",
+      "status": "pass"
+    },
+    {
+      "name": "kml_export_xyz_20261208-210417-be8407",
+      "status": "pass",
+      "xy_hausdorff_max": 0.0,
+      "z_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "artifact_20261208-210423-f41036_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210423-f41036_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210423-f41036_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210423-f41036_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210423-f41036",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210427-c426a9_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210427-c426a9_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210427-c426a9_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210427-c426a9_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210427-c426a9",
+      "status": "pass",
+      "expected": 0.4544523179373346,
+      "actual": 0.4544523179373346
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210434-a704a1_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210443-7791c0_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210452-244ab3_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_overall_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_category_threshold_summary.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_all_categories_matches.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_run_metadata.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_best_threshold_gw_metrics.csv",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_overall_3x3_polygon_iou.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_overall_3x3_centroid_distance_m.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_overall_3x3_absolute_relative_area_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210503-a03a4a_overall_3x3_absolute_relative_perimeter_error.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210512-47b398_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210512-47b398_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210512-47b398_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210512-47b398_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210512-47b398",
+      "status": "pass",
+      "expected": 0.9999561510698818,
+      "actual": 0.9999561510698818
+    },
+    {
+      "name": "artifact_20261208-210518-eb3aea_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210518-eb3aea_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210518-eb3aea_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210518-eb3aea_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210518-eb3aea",
+      "status": "pass",
+      "expected": 0.9999129469769709,
+      "actual": 0.9999129469769709
+    },
+    {
+      "name": "artifact_20261208-210525-9c5ad8_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210525-9c5ad8_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210525-9c5ad8_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210525-9c5ad8_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210525-9c5ad8",
+      "status": "pass",
+      "expected": 0.9963072753286936,
+      "actual": 0.9963072753286937
+    },
+    {
+      "name": "artifact_20261208-210549-09dd37_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210549-09dd37_global_metrics.json",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210549-09dd37_scatter_1.png",
+      "status": "pass"
+    },
+    {
+      "name": "artifact_20261208-210549-09dd37_report.html",
+      "status": "pass"
+    },
+    {
+      "name": "spearman_20261208-210549-09dd37",
+      "status": "pass",
+      "expected": 1.0,
+      "actual": 1.0
+    },
+    {
+      "name": "cross_format_global_atlanta",
+      "status": "pass",
+      "rmse_spread": 1.0345392631450068e-07
+    },
+    {
+      "name": "cross_format_gwr_atlanta",
+      "status": "pass",
+      "median_spread": 0.0
+    },
+    {
+      "name": "cross_format_global_houston",
+      "status": "pass",
+      "rmse_spread": 7.188306572203373e-08
+    },
+    {
+      "name": "cross_format_gwr_houston",
+      "status": "pass",
+      "median_spread": 0.0
+    },
+    {
+      "name": "client_host_unchanged",
+      "status": "pass"
+    }
+  ],
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyogrio": "0.13.0",
+    "gdal": [
+      3,
+      12,
+      4
+    ],
+    "pyproj": "3.8.0"
+  },
+  "executable_sha256": "795c461b9d5c09c334381256dcb777fe559819251c39ef033a671fb5da008172"
+}

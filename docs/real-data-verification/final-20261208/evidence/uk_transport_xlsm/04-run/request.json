@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "uk_transport_xlsm_global",
+    "name": "uk_transport_xlsm · global",
+    "kind": "attribute",
+    "dataIds": [
+      "703ab5c6caf22f81c9c5",
+      "703ab5c6caf22f81c9c5"
+    ],
+    "fields": [
+      "Perceived",
+      "Market"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

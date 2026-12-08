@@ -1,0 +1,245 @@
+--- before/client_bridge.py
++++ after/client_bridge.py
+@@ -90,7 +90,8 @@
+     suffix = Path(source).suffix.lower()
+     if suffix in {".csv", ".xlsx", ".xls", ".xlsm"}:
+         if suffix in {".xlsx", ".xls", ".xlsm"}:
+-            return pd.read_excel(source)
++            from core.io.excel import read_excel_frame
++            return read_excel_frame(source)
+         result = read_attributes(source)
+         return pd.DataFrame(result["rows"], columns=result["fields"])
+     return read_vector_frame(source)
+@@ -121,6 +122,29 @@
+     if layer_name.casefold().startswith("gpkg"):
+         layer_name = "processed_" + layer_name
+     frame.to_file(target, driver="GPKG", layer=layer_name, index=False)
++
++
++def preprocess_excel_table(store, source, task):
++    from core.io.excel import read_excel_frame
++
++    if Path(source.path).suffix.lower() not in {".xlsx", ".xls", ".xlsm"}:
++        raise ValueError("表格结构整理需要 Excel 工作簿 / Select an Excel workbook")
++    layout = task.get("tableLayout", {})
++    sheet = str(layout.get("sheetName") or "").strip() or 0
++    frame = read_excel_frame(source.path, sheet=sheet, header_row=layout.get("headerRow") or 1,
++                             first_data_row=layout.get("firstDataRow") or None,
++                             last_data_row=layout.get("lastDataRow") or None,
++                             usecols=layout.get("usecols", ""))
++    if frame.empty or not len(frame.columns):
++        raise ValueError("所选工作表范围没有数据 / No data in selected worksheet range")
++    target = preprocess_output_path(store, task.get("outputName") or "normalized_table", ".csv")
++    frame.to_csv(target, index=False, encoding="utf-8-sig")
++    imported = store.import_source(str(target))
++    return {"message": f"表格结构整理完成：保留 {len(frame)} 条、{len(frame.columns)} 个字段；公式使用已缓存的值。",
++            "message_en": f"Extracted {len(frame)} rows and {len(frame.columns)} fields using cached formula values.",
++            "data": [source_payload(imported)],
++            "details": {"source_path": source.path, "table_layout": layout, "retained_rows": len(frame),
++                        "fields": frame.columns.tolist(), "macros_executed": False, "formulas_recalculated": False}}
+ 
+ 
+ def preprocess_missing_values(store, source, task):
+@@ -640,6 +664,10 @@
+             return {"message": result.message, "message_en": f"Raster alignment complete: {len(derived)} datasets resampled to the reference grid.", "data": derived, "details": result.to_dict()}
+         if tool == "字段与空间单元匹配":
+             return preprocess_attribute_match(store, sources, task)
++        if tool == "表格结构整理":
++            if len(sources) != 1:
++                raise ValueError("请选择一份 Excel 工作簿 / Select one Excel workbook")
++            return preprocess_excel_table(store, sources[0], task)
+         if tool == "缺失值筛选":
+             if len(sources) != 1 or sources[0].data_type == "栅格数据":
+                 raise ValueError("请选择一份属性表或矢量属性数据 / Select one attribute table or vector attribute dataset")
+--- before/wwwroot/preview.js
++++ after/wwwroot/preview.js
+@@ -632,6 +632,7 @@
+ }
+ const processToolDefinitions=[
+   {category:'raster',name:'栅格对齐',description:'统一栅格坐标系、分辨率与研究范围。',accepts:['raster'],multiple:true},
++  {category:'attribute',name:'表格结构整理',description:'从 Excel 指定工作表、表头和行列范围提取属性表；公式使用已缓存值。',accepts:['attribute']},
+   {category:'attribute',name:'缺失值筛选',description:'按选定字段移除含空值记录。',accepts:['attribute']},
+   {category:'attribute',name:'字段与空间单元匹配',description:'按唯一连接键合并属性表或矢量数据，仅保留匹配记录。',accepts:['attribute','geometry']},
+   {category:'geometry',name:'缺失值筛选',description:'按选定字段移除含空值记录。',accepts:['geometry']},
+@@ -698,6 +699,13 @@
+       method.onchange=()=>{options.resampling=method.value;};
+     }
+   }
++  if(state.processTool==='表格结构整理'&&item){
++    for(const [title,key,fallback] of [['工作表名称（留空为第一张）','sheetName',''],['表头行号（从 1 开始）','headerRow','1'],['数据起始行（留空为表头下一行）','firstDataRow',''],['数据结束行（可选）','lastDataRow',''],['Excel 列范围（如 A,C:F；留空为全部）','usecols','']]){
++      options[key]??=fallback;const label=makeElement('label',title,'field-label'),input=document.createElement('input');input.type='text';input.value=options[key];
++      input.addEventListener('input',()=>{options[key]=input.value;});label.append(input);root.append(label);
++    }
++    root.append(makeElement('p','保留原文件，输出 CSV 后可继续缺失值筛选、字段匹配及交叉验证。不会执行宏或重新计算公式。','parameter-tip'));
++  }
+   if(state.processTool==='缺失值筛选'&&item){
+     const heading=makeElement('div','选择要检查缺失值的字段','process-field-heading');root.append(heading);
+     const fields=makeElement('div','','process-field-list');
+@@ -745,6 +753,7 @@
+ function processValidation(ids){
+   if(state.processTool==='栅格对齐'&&ids.length<2)return '请至少选择两份栅格数据';
+   if(!ids.length)return '请选择一份数据';
++  if(state.processTool==='表格结构整理'&&!/\.(xlsx|xls|xlsm)$/i.test(getData(ids[0])?.path||getData(ids[0])?.name||''))return '请选择 Excel 工作簿';
+   if(state.processTool==='缺失值筛选'&&!state.processOptions.fields.length)return '请至少勾选一个字段';
+   if(state.processTool==='字段与空间单元匹配'){
+     if(!state.processOptions.secondId)return '请选择第二份数据';
+@@ -760,6 +769,7 @@
+   const issue=processValidation(ids);if(issue){$('#process-status').textContent=translateValue(issue);setStatus(issue);return;}
+   const inputNames=ids.map(id=>getData(id)?.name||id),task={tool:state.processTool,dataIds:ids,outputName:state.processOptions.outputName||$('#process-output').value.trim()};
+   if(state.processTool==='栅格对齐')Object.assign(task,{referenceId:state.processOptions.referenceId,resampling:state.processOptions.resampling});
++  if(state.processTool==='表格结构整理')task.tableLayout=Object.fromEntries(['sheetName','headerRow','firstDataRow','lastDataRow','usecols'].map(key=>[key,state.processOptions[key]||'']));
+   if(state.processTool==='缺失值筛选')task.fields=[...state.processOptions.fields];
+   if(state.processTool==='字段与空间单元匹配')task.joinKeys=[state.processOptions.joinKeyA,state.processOptions.joinKeyB];
+   if(state.processTool==='坐标系转换')task.targetCrs=state.processOptions.targetCrs.trim();
+--- before/core/io/readers.py
++++ after/core/io/readers.py
+@@ -358,24 +358,18 @@
+ # --------------------------------------------------------------------------- #
+ def _read_excel(path: Path) -> dict[str, Any]:
+     try:
+-        import openpyxl  # noqa: F401
++        from .excel import read_excel_frame
++        frame = read_excel_frame(path)
++        fields = frame.columns.tolist()
++        normalized = frame.astype(object).where(frame.notna(), None)
++        rows, missing, preview = _collect_rows(normalized.itertuples(index=False, name=None), fields)
++        warnings = _missing_warnings(missing, rows)
++        warnings.append("默认读取第一工作表、首行表头；复杂工作簿请先使用「表格结构整理」。")
++        return _base("表格数据", "属性数据无 CRS", f"{rows:,} 条", "excel",
++                     fields=fields, row_count=rows, preview=preview, warnings=warnings)
+     except ImportError:
+         return _read_xlsx_zip(path)
+-    try:
+-        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+-        ws = wb.active
+-        iterator = ws.iter_rows(values_only=True)
+-        header = next(iterator, None)
+-        if header is None:
+-            wb.close()
+-            return _base("空工作表", "属性数据无 CRS", "0 条", "excel")
+-        fields = [str(h) if h is not None else "" for h in header]
+-        rows, missing, preview = _collect_rows(iterator, fields)
+-        wb.close()
+-        return _base("表格数据", "属性数据无 CRS", f"{rows:,} 条", "excel",
+-                     fields=fields, row_count=rows, preview=preview,
+-                     warnings=_missing_warnings(missing, rows))
+-    except Exception as exc:  # noqa: BLE001
++    except Exception as exc:
+         return _read_xlsx_zip(path, fallback_reason=str(exc))
+ 
+ 
+@@ -1018,36 +1012,13 @@
+ 
+ 
+ def _read_excel_attributes(path: Path, limit: int) -> dict[str, Any]:
+-    if path.suffix.lower() == ".xls":
+-        import pandas as pd
+-        frame = pd.read_excel(path)
+-        take = len(frame) if limit == 0 else min(len(frame), limit)
+-        selected = frame.iloc[:take].astype(object).where(frame.iloc[:take].notna(), None)
+-        rows = selected.values.tolist()
+-        return {"fields": [str(name) for name in frame.columns], "rows": rows,
+-                "row_count": len(rows), "truncated": limit > 0 and len(frame) > take}
+-    try:
+-        import openpyxl  # noqa: F401
+-    except ImportError:
+-        return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
+-    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+-    ws = wb.active
+-    iterator = ws.iter_rows(values_only=True)
+-    header = next(iterator, None)
+-    if header is None:
+-        wb.close()
+-        return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
+-    fields = [str(h) if h is not None else "" for h in header]
+-    rows: list[list] = []
+-    truncated = False
+-    for row in iterator:
+-        if limit and len(rows) >= limit:
+-            truncated = True
+-            break
+-        if row:
+-            rows.append(list(row))
+-    wb.close()
+-    return {"fields": fields, "rows": rows, "row_count": len(rows), "truncated": truncated}
++    from .excel import read_excel_frame
++    frame = read_excel_frame(path)
++    take = len(frame) if limit == 0 else min(len(frame), limit)
++    selected = frame.iloc[:take].astype(object).where(frame.iloc[:take].notna(), None)
++    rows = selected.values.tolist()
++    return {"fields": frame.columns.tolist(), "rows": rows,
++            "row_count": len(rows), "truncated": limit > 0 and len(frame) > take}
+ 
+ 
+ def _read_shp_attributes(shp_path: Path, limit: int) -> dict[str, Any]:
+--- before/core/algorithms/scripts/attribute/gwr_attribute.R
++++ after/core/algorithms/scripts/attribute/gwr_attribute.R
+@@ -288,6 +288,11 @@
+ 
+   # 有效样本取「全部参与字段都非空」的交集：所有配对共用同一份样本，
+   # 配对之间的指标才可直接比较（与 #testcommand.r 的 complete.cases 口径一致）。
++  for (field in vars_r) {
++    values <- suppressWarnings(as.numeric(as.character(pop[[field]])))
++    values[!is.finite(values)] <- NA_real_
++    pop[[field]] <- values
++  }
+   attr_df <- st_drop_geometry(pop)[, vars_r, drop = FALSE]
+   valid <- complete.cases(attr_df)
+   n0 <- nrow(pop)
+@@ -296,6 +301,7 @@
+   if (nrow(pop_valid) < 2) stop("清洗缺失值后有效样本不足，无法计算")
+ 
+   pop_valid <- st_transform(pop_valid, PROJ_CRS)
++  pop_valid <- st_zm(pop_valid, drop = TRUE, what = "ZM")
+   pop_valid_sp <- as(pop_valid, "Spatial")
+ 
+   nvar <- length(vars_r)
+@@ -421,11 +427,22 @@
+       if (requested("lmre")) out$LMRE <- columns$lmre
+       if (requested("lrmse")) out$LRMSE <- columns$lrmse
+       shp_target <- file.path(OUT_DIR, paste0("gwr_", pair$tag, ".shp"))
+-      ok <- tryCatch({
+-        st_write(out, shp_target, append = FALSE, quiet = TRUE, layer_options = "ENCODING=UTF-8")
+-        TRUE
+-      }, error = function(e) FALSE)
+-      if (ok) output_shp <- shp_target
++      layer_options <- "ENCODING=UTF-8"
++      has_z <- any(vapply(st_geometry(out), function(g) {
++        inherits(g, "XYZ") || inherits(g, "XYZM")
++      }, logical(1)))
++      if (has_z) {
++        shape_types <- c(POINT = "POINT", MULTIPOINT = "MULTIPOINT",
++                         LINESTRING = "ARC", MULTILINESTRING = "ARC",
++                         POLYGON = "POLYGON", MULTIPOLYGON = "POLYGON")
++        types <- unique(unname(shape_types[as.character(st_geometry_type(out))]))
++        if (length(types) == 1L && !is.na(types))
++          layer_options <- c(layer_options, paste0("SHPT=", types, "Z"))
++      }
++      tryCatch({
++        st_write(out, shp_target, append = FALSE, quiet = TRUE, layer_options = layer_options)
++      }, error = function(e) stop(sprintf("结果 SHP 导出失败 [%s]: %s", shp_target, conditionMessage(e))))
++      output_shp <- shp_target
+     }
+ 
+     metrics <- list(
+--- before/core/algorithms/scripts/attribute/gwr_bandwidth.R
++++ after/core/algorithms/scripts/attribute/gwr_bandwidth.R
+@@ -148,12 +148,18 @@
+   if (length(vars_r) < 2) stop("去重后参与分析的字段不足两个")
+ 
+   # 与主算法一致：全部参与字段都非空才纳入，所有配对共用同一份样本
++  for (field in vars_r) {
++    values <- suppressWarnings(as.numeric(as.character(pop[[field]])))
++    values[!is.finite(values)] <- NA_real_
++    pop[[field]] <- values
++  }
+   attr_df <- st_drop_geometry(pop)[, vars_r, drop = FALSE]
+   valid <- complete.cases(attr_df)
+   n0 <- nrow(pop)
+   if (sum(valid) < 2) stop("清洗缺失值后有效样本不足，无法计算")
+ 
+   pop_valid <- st_transform(pop[valid, ], PROJ_CRS)
++  pop_valid <- st_zm(pop_valid, drop = TRUE, what = "ZM")
+   pop_valid_sp <- as(pop_valid, "Spatial")
+ 
+   nvar <- length(vars_r)

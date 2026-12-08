@@ -1,0 +1,7 @@
+﻿case,format,title,status,raw_rows,normalized_rows,final_rows,seconds,global_run,geometry_run,gwr_run,error
+atlanta_hom_kml,kml,atlanta_hom,fail,90,,,13.253,20261208-204749-1d9c16,20261208-204744-ccd581,,AssertionError('Independent numerical check failed for n: None versus 90')
+os_HW_gml,gml,OS OpenMap Local HW,pass,3,,3,10.015,,20261208-204757-30e6da,,
+nhc_wind_kmz,kmz,nhc_wind,pass,18,,18,11.267,,20261208-204808-f2fb12,,
+wb_population_xls,xls,World Bank SP.POP.TOTL,fail,269,266,,4.399,20261208-204815-543592,,,AssertionError('Independent numerical check failed for n: None versus 265')
+uk_energy_xlsm,xlsm,UK sub-national energy,fail,464,458,,6.162,20261208-204822-f27edb,,,AssertionError('Independent numerical check failed for n: None versus 437')
+uk_transport_xlsm,xlsm,UK DfT TAG data book,fail,15,15,,20.997,20261208-204842-d918fd,,,AssertionError('Independent numerical check failed for n: None versus 15')

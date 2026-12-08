@@ -1,0 +1,79 @@
+{
+  "message": "表格结构整理完成：保留 458 条、4 个字段；公式使用已缓存的值。",
+  "message_en": "Extracted 458 rows and 4 fields using cached formula values.",
+  "data": [
+    {
+      "id": "a72c461f7500d9cd7c6c",
+      "name": "uk_energy_xlsm_1_6810aba2.csv",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\uk_energy_xlsm_1_6810aba2.csv",
+      "kind": "attribute",
+      "format": "CSV",
+      "source": "本地导入",
+      "fields": [
+        "NUTS4 (found in 2005 data)",
+        "LA",
+        "2007",
+        "2008"
+      ],
+      "extent": "表格数据",
+      "unit": "属性数据无 CRS",
+      "crs": "属性数据无 CRS",
+      "records": "458 条",
+      "preview": [
+        {
+          "NUTS4 (found in 2005 data)": "UKL1605",
+          "LA": "Blaenau Gwent",
+          "2007": "29.889",
+          "2008": "31.434"
+        },
+        {
+          "NUTS4 (found in 2005 data)": "UKL1705",
+          "LA": "Bridgend",
+          "2007": "57.663",
+          "2008": "60.097"
+        },
+        {
+          "NUTS4 (found in 2005 data)": "UKL1604",
+          "LA": "Caerphilly",
+          "2007": "72.239",
+          "2008": "75.884"
+        },
+        {
+          "NUTS4 (found in 2005 data)": "UKL2207",
+          "LA": "Cardiff",
+          "2007": "138.918",
+          "2008": "146.078"
+        },
+        {
+          "NUTS4 (found in 2005 data)": "UKL1409",
+          "LA": "Carmarthenshire",
+          "2007": "76.419",
+          "2008": "80.346"
+        }
+      ],
+      "warnings": [
+        "字段「NUTS4 (found in 2005 data)」缺失 25 条",
+        "字段「LA」缺失 21 条",
+        "字段「2007」缺失 21 条"
+      ]
+    }
+  ],
+  "details": {
+    "source_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\energy_2006_2019.xlsm",
+    "table_layout": {
+      "sheetName": "Raw Data",
+      "headerRow": 5,
+      "firstDataRow": 8,
+      "usecols": "A,E,G:H"
+    },
+    "retained_rows": 458,
+    "fields": [
+      "NUTS4 (found in 2005 data)",
+      "LA",
+      "2007",
+      "2008"
+    ],
+    "macros_executed": false,
+    "formulas_recalculated": false
+  }
+}

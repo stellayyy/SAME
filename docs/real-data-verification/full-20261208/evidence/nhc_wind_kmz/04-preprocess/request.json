@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "e18285eea66e62f59650"
+    ],
+    "outputName": "nhc_wind_kmz_3",
+    "targetCrs": "EPSG:32620"
+  }
+}

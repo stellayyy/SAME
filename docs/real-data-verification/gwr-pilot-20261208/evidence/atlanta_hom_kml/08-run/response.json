@@ -1,0 +1,95 @@
+{
+  "id": "20261208-204946-1119bd",
+  "taskId": "atlanta_hom_kml_gwr",
+  "taskName": "atlanta_hom_kml · gwr",
+  "kind": "attribute",
+  "dataNames": [],
+  "selected": [
+    "r2",
+    "pearson",
+    "local_r2",
+    "coefficient",
+    "local_corr",
+    "lrmse"
+  ],
+  "createdAt": "2026-12-08T20:49:50",
+  "preview": false,
+  "status": "failed",
+  "error": "算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions",
+  "diagnostics": {
+    "stage": "执行分析算法",
+    "exception_type": "AlgorithmExecutionError",
+    "message": "算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\engine.py\", line 60, in run\n    self._run_selected_attribute(parameters, output_path)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\engine.py\", line 147, in _run_selected_attribute\n    local_result = self.r_gwr_runner.run(config, output_path)\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\r_runner.py\", line 55, in run\n    raise AlgorithmExecutionError(result.get(\"message\", \"R 算法执行失败\"), process_diagnostics(self.script_path, command, completed, result))\ncore.diagnostics.AlgorithmExecutionError: 算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions\n",
+    "file": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+    "script": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+    "command": [
+      "C:\\Program Files\\R\\R-4.5.3\\bin\\Rscript.exe",
+      "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+      "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd\\.runtime\\r_task.json",
+      "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd\\.runtime\\analysis_result.json"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Spherical geometry (s2) switched off\n"
+  },
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "r2",
+      "pearson",
+      "local_r2",
+      "coefficient",
+      "local_corr",
+      "lrmse"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd",
+    "write_scatter_plot": false,
+    "write_figures": true,
+    "write_error_histogram": true,
+    "write_local_r2_histogram": true,
+    "write_coefficient_histogram": true,
+    "write_local_maps": true,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\data\\geometry\\atlanta_hom_kml_3_8a13debf.gpkg",
+    "variables": [
+      "HR7983",
+      "HR8995"
+    ],
+    "coordinate_x": "",
+    "coordinate_y": "",
+    "coordinate_crs": "",
+    "gwr_enabled": true,
+    "kernel": "双平方核",
+    "bandwidth_mode": "最近邻个数",
+    "bandwidth": 35.0,
+    "auto_bandwidth": false,
+    "bandwidth_approach": "AICc",
+    "p": 2.0,
+    "theta_degrees": 0.0,
+    "crs": "EPSG:26916"
+  },
+  "result": {
+    "status": "error",
+    "engine": "分析算法",
+    "message": "算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions",
+    "diagnostics": {
+      "stage": "执行分析算法",
+      "exception_type": "AlgorithmExecutionError",
+      "message": "算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\engine.py\", line 60, in run\n    self._run_selected_attribute(parameters, output_path)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\engine.py\", line 147, in _run_selected_attribute\n    local_result = self.r_gwr_runner.run(config, output_path)\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\r_runner.py\", line 55, in run\n    raise AlgorithmExecutionError(result.get(\"message\", \"R 算法执行失败\"), process_diagnostics(self.script_path, command, completed, result))\ncore.diagnostics.AlgorithmExecutionError: 算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions\n",
+      "file": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+      "script": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+      "command": [
+        "C:\\Program Files\\R\\R-4.5.3\\bin\\Rscript.exe",
+        "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\core\\algorithms\\scripts\\attribute\\gwr_attribute.R",
+        "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd\\.runtime\\r_task.json",
+        "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\results\\20261208-204946-1119bd\\.runtime\\analysis_result.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Spherical geometry (s2) switched off\n"
+    }
+  }
+}

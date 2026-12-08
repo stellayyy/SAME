@@ -1,0 +1,39 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "houston_hom_geojson_gwr",
+    "name": "houston_hom_geojson · gwr",
+    "kind": "attribute",
+    "dataIds": [
+      "0c01b630c302e7df4824",
+      "0c01b630c302e7df4824"
+    ],
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ],
+    "selected": [
+      "r2",
+      "pearson",
+      "local_r2",
+      "coefficient",
+      "local_corr",
+      "lrmse"
+    ],
+    "outputs": [
+      "error_hist",
+      "local_r2_hist",
+      "coefficient_hist",
+      "local_maps"
+    ],
+    "bandwidth": {
+      "strategy": "指定单值",
+      "kernel": "双平方核",
+      "neighborhood": "自适应邻居数",
+      "single": 35,
+      "crs": "EPSG:26915",
+      "p": 2,
+      "theta": 0
+    }
+  }
+}

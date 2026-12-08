@@ -1,0 +1,53 @@
+{
+  "classes": {
+    "id": "character",
+    "Name": "character",
+    "description": "character",
+    "timestamp": ["POSIXct", "POSIXt"],
+    "begin": ["POSIXct", "POSIXt"],
+    "end": ["POSIXct", "POSIXt"],
+    "altitudeMode": "character",
+    "tessellate": "integer",
+    "extrude": "integer",
+    "visibility": "integer",
+    "drawOrder": "numeric",
+    "icon": "character",
+    "NAME2": "character",
+    "STATE_NAME": "character",
+    "STATE_FIPS": "character",
+    "CNTY_FIPS": "character",
+    "FIPS": "character",
+    "STFIPS": "character",
+    "COFIPS": "character",
+    "FIPSNO": "character",
+    "HR7983": "character",
+    "HR8587": "character",
+    "HR8995": "character",
+    "HC7983": "character",
+    "HC8587": "character",
+    "HC8995": "character",
+    "PO7983": "character",
+    "PO8587": "character",
+    "PO8995": "character",
+    "PE77": "character",
+    "PE82": "character",
+    "PE87": "character",
+    "RDAC80": "character",
+    "RDAC85": "character",
+    "RDAC90": "character",
+    "snippet": "character"
+  },
+  "geometry": ["XYZ", "POLYGON", "sfg"],
+  "original": {
+    "ok": false,
+    "error": "Write error.\n"
+  },
+  "explicit_z": {
+    "ok": false,
+    "error": "Cannot open \"E:\\gisg;<e\u0010\be.\u001ed9 \\e.\"f\b7g+/\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\diagnosis\\shp-export-control\\explicit_z.shp\"; The source could be corrupt or not supported. See `st_drivers()` for a list of supported formats."
+  },
+  "xy": {
+    "ok": false,
+    "error": "Cannot open \"E:\\gisg;<e\u0010\be.\u001ed9 \\e.\"f\b7g+/\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\diagnosis\\shp-export-control\\xy.shp\"; The source could be corrupt or not supported. See `st_drivers()` for a list of supported formats."
+  }
+}

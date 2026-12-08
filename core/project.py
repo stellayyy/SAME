@@ -16,7 +16,7 @@ def _classify(suffix: str) -> tuple[str, str]:
         return "属性数据", "▤"
     if suffix in {".tif", ".tiff", ".img", ".asc"}:
         return "栅格数据", "▦"
-    if suffix in {".gpkg", ".shp", ".geojson", ".json"}:
+    if suffix in {".gpkg", ".shp", ".geojson", ".json", ".kml", ".kmz", ".gml"}:
         return "几何数据", "◫"
     return "其他数据", "•"
 
@@ -224,6 +224,7 @@ class ProjectStore:
             ".csv": "attributes", ".xlsx": "attributes", ".xls": "attributes", ".xlsm": "attributes",
             ".tif": "rasters", ".tiff": "rasters", ".img": "rasters", ".asc": "rasters",
             ".shp": "geometry", ".gpkg": "geometry", ".geojson": "geometry", ".json": "geometry",
+            ".kml": "geometry", ".kmz": "geometry", ".gml": "geometry",
         }
         category = categories.get(source_path.suffix.lower())
         if category is None:
@@ -238,7 +239,13 @@ class ProjectStore:
         sidecars = [
             path for path in source_path.parent.glob(f"{source_path.stem}.*")
             if path.is_file() and path.name[len(source_path.stem):].lower() in sidecar_extensions
-        ] if source_path.suffix.lower() == ".shp" else [source_path]
+        ] if source_path.suffix.lower() == ".shp" else (
+            [source_path, *[
+                related for extension in (".xsd", ".gfs")
+                if (related := source_path.with_suffix(extension)).is_file()
+            ]]
+            if source_path.suffix.lower() == ".gml" else [source_path]
+        )
 
         def same_dataset(candidate):
             return all(
@@ -251,7 +258,7 @@ class ProjectStore:
             target = target_dir / f"{source_path.stem}_{suffix_number}{source_path.suffix}"
             suffix_number += 1
         if not target.exists():
-            if source_path.suffix.lower() == ".shp":
+            if source_path.suffix.lower() in {".shp", ".gml"}:
                 for sidecar in sidecars:
                     related = target.parent / (target.stem + sidecar.name[len(source_path.stem):])
                     if not related.exists():

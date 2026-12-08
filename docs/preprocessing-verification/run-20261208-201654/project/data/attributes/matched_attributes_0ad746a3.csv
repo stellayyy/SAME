@@ -1,0 +1,4 @@
+﻿join_key,reference_label,reference_value_a,reference_value_b,comparison_external
+U001,单元甲,10.0,12,100
+U002,单元乙,20.0,22,200
+U008,单元辛,80.0,82,800

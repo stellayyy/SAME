@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .base import AlgorithmRunner
+from ..diagnostics import AlgorithmExecutionError, process_diagnostics
 
 
 class RasterTerraRunner(AlgorithmRunner):
@@ -75,18 +76,19 @@ class RasterTerraRunner(AlgorithmRunner):
                 for name in list(runtime_environment):
                     if (name == "LANG" or name.startswith("LC_")) and runtime_environment[name].lower() in {"c.utf-8", "c.utf8"}:
                         runtime_environment.pop(name)
+            command = [*self._command(), str(self.script_path), str(config_path), str(result_file)]
             completed = subprocess.run(
-                [*self._command(), str(self.script_path), str(config_path), str(result_file)],
+                command,
                 capture_output=True, text=True, encoding="utf-8", errors="replace",
                 env=runtime_environment, check=False,
             )
             if completed.returncode != 0:
-                raise RuntimeError(completed.stderr.strip() or completed.stdout.strip() or "栅格 R 算法执行失败")
+                raise AlgorithmExecutionError(completed.stderr.strip() or completed.stdout.strip() or "栅格 R 算法执行失败", process_diagnostics(self.script_path, command, completed))
             if not result_file.is_file():
-                raise RuntimeError("栅格 R 算法未生成 result.json")
+                raise AlgorithmExecutionError("栅格 R 算法未生成 result.json", process_diagnostics(self.script_path, command, completed))
             result = json.loads(result_file.read_text(encoding="utf-8"))
             if result.get("status") == "error":
-                raise RuntimeError(result.get("message", "栅格 R 算法执行失败"))
+                raise AlgorithmExecutionError(result.get("message", "栅格 R 算法执行失败"), process_diagnostics(self.script_path, command, completed, result))
             if config.get("write_scatter_plot"):
                 scatter_data = temp_dir / "raster_scatter_data.csv"
                 if scatter_data.is_file():

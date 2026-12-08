@@ -46,3 +46,7 @@ body * {
 #page-preprocess #process-detail-text {
   display: none;
 }
+
+.status-chip[hidden] {
+  display: none;
+}

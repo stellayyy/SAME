@@ -1,0 +1,1787 @@
+{
+  "schema_version": 1,
+  "project_id": "a21892ab-8448-421e-9154-949bb78f03bf",
+  "name": "多格式预处理验证",
+  "description": "",
+  "created_at": "2026-12-08T12:15:02+00:00",
+  "updated_at": "2026-12-08T12:16:08+00:00",
+  "sources": [
+    {
+      "name": "comparison",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\comparison.xlsx",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "4 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units.shp",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "GCS_WGS_1984",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "面",
+      "warnings": [
+        "存在无效几何 1 个"
+      ],
+      "reader": "shapefile",
+      "geometry_checks": {
+        "sidecars": {
+          ".shp": true,
+          ".shx": true,
+          ".dbf": true,
+          ".prj": true,
+          ".cpg": true
+        },
+        "is_polygon": true,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "empty_count": 0,
+        "invalid_count": 1,
+        "has_crs": true,
+        "category_fields": {},
+        "warnings": [
+          "存在无效几何 1 个"
+        ],
+        "inspected_count": 8,
+        "total_features": 8,
+        "sampled": false,
+        "null_geometry_count": 0
+      }
+    },
+    {
+      "name": "shp_complete_3b6ae7d0",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\shp_complete_3b6ae7d0.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_981b8ca3",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_981b8ca3.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_dc0dc11e",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_dc0dc11e.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_shp",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_shp.shp",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "GCS_WGS_1984",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "面",
+      "warnings": [
+        "存在空几何 0 个、缺失几何 2 个",
+        "存在无效几何 1 个"
+      ],
+      "reader": "shapefile",
+      "geometry_checks": {
+        "sidecars": {
+          ".shp": true,
+          ".shx": true,
+          ".dbf": true,
+          ".prj": true,
+          ".cpg": true
+        },
+        "is_polygon": true,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "empty_count": 0,
+        "invalid_count": 1,
+        "has_crs": true,
+        "category_fields": {},
+        "warnings": [
+          "存在空几何 0 个、缺失几何 2 个",
+          "存在无效几何 1 个"
+        ],
+        "inspected_count": 8,
+        "total_features": 8,
+        "sampled": false,
+        "null_geometry_count": 2
+      }
+    },
+    {
+      "name": "empty_shp_repaired_c517f9a3",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_shp_repaired_c517f9a3.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_reprojected_6c0e4804",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_reprojected_6c0e4804.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_shp",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\duplicate_key_shp.shp",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "GCS_WGS_1984",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "面",
+      "warnings": [
+        "存在无效几何 1 个"
+      ],
+      "reader": "shapefile",
+      "geometry_checks": {
+        "sidecars": {
+          ".shp": true,
+          ".shx": true,
+          ".dbf": true,
+          ".prj": true,
+          ".cpg": true
+        },
+        "is_polygon": true,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "empty_count": 0,
+        "invalid_count": 1,
+        "has_crs": true,
+        "category_fields": {},
+        "warnings": [
+          "存在无效几何 1 个"
+        ],
+        "inspected_count": 8,
+        "total_features": 8,
+        "sampled": false,
+        "null_geometry_count": 0
+      }
+    },
+    {
+      "name": "missing_key_shp",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\missing_key_shp.shp",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "GCS_WGS_1984",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "面",
+      "warnings": [
+        "存在无效几何 1 个"
+      ],
+      "reader": "shapefile",
+      "geometry_checks": {
+        "sidecars": {
+          ".shp": true,
+          ".shx": true,
+          ".dbf": true,
+          ".prj": true,
+          ".cpg": true
+        },
+        "is_polygon": true,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "empty_count": 0,
+        "invalid_count": 1,
+        "has_crs": true,
+        "category_fields": {},
+        "warnings": [
+          "存在无效几何 1 个"
+        ],
+        "inspected_count": 8,
+        "total_features": 8,
+        "sampled": false,
+        "null_geometry_count": 0
+      }
+    },
+    {
+      "name": "units_repaired_aa51a452",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_aa51a452.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_aa51a452_reprojected_eaf34a88",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_aa51a452_reprojected_eaf34a88.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "shp_complete_414adfb1",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\shp_complete_414adfb1.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_bb3f0f5f",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_bb3f0f5f.gpkg",
+      "extent": "413407.3220, 4317246.4744 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_7dea7b09",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_7dea7b09.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_98793b57",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_98793b57.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_gpkg",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_gpkg.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_gpkg_repaired_6c2b8d1c",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_gpkg_repaired_6c2b8d1c.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_reprojected_a711539b",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_reprojected_a711539b.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_gpkg",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\duplicate_key_gpkg.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_gpkg",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\missing_key_gpkg.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_d3169336",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_d3169336.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_d3169336_reprojected_7ce63818",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_d3169336_reprojected_7ce63818.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units.geojson",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "geojson",
+      "geometry_checks": {}
+    },
+    {
+      "name": "geojson_complete_8574862d",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\geojson_complete_8574862d.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_e0e50942",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_e0e50942.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_6e284713",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_6e284713.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_geojson",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_geojson.geojson",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "geojson",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_geojson_repaired_084e90f0",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_geojson_repaired_084e90f0.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_reprojected_f08a0ffb",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_reprojected_f08a0ffb.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_geojson",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\duplicate_key_geojson.geojson",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "geojson",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_geojson",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\missing_key_geojson.geojson",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "geojson",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_41ab1e22",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_41ab1e22.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_41ab1e22_reprojected_fc1b1bab",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_41ab1e22_reprojected_fc1b1bab.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "geojson_complete_3a90f46f",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\geojson_complete_3a90f46f.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_ca006d88",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_ca006d88.gpkg",
+      "extent": "413407.3220, 4317246.4744 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units.gml",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "gml",
+      "geometry_checks": {}
+    },
+    {
+      "name": "gml_complete_aabc93b0",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\gml_complete_aabc93b0.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_a4b7e399",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_a4b7e399.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_gml_id",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_80852cc7",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_80852cc7.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_gml",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_gml.gml",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "gml",
+      "geometry_checks": {}
+    },
+    {
+      "name": "empty_gml_repaired_a9bd6d61",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\empty_gml_repaired_a9bd6d61.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_reprojected_d5fce22c",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_reprojected_d5fce22c.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_gml",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\duplicate_key_gml.gml",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "gml",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_gml",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\missing_key_gml.gml",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "Polygon",
+      "warnings": [],
+      "reader": "gml",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_5e9fe747",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_5e9fe747.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units_repaired_5e9fe747_reprojected_3ec13335",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\units_repaired_5e9fe747_reprojected_3ec13335.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "8 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "gml_complete_74fd283c",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\gml_complete_74fd283c.gpkg",
+      "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "gml_id",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_units_6e2efa6b",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\matched_units_6e2efa6b.gpkg",
+      "extent": "413407.3220, 4317246.4744 ~ 420006.5155, 4319018.2952",
+      "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+      "status": "已读取",
+      "records": "3 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_gml_id",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "MULTIPOLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\units.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "csv_complete_e6d24a62",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\csv_complete_e6d24a62.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_0bd7681d",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_0bd7681d.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_csv",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\duplicate_key_csv.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_csv",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\missing_key_csv.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「unit_id」缺失 1 条",
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "csv_complete_2e260132",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\csv_complete_2e260132.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_4ead6f08",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_4ead6f08.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\units.xlsx",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xlsx_complete_f34fb3c2",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xlsx_complete_f34fb3c2.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_a5debfbf",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_a5debfbf.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_xlsx",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\duplicate_key_xlsx.xlsx",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_xlsx",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\missing_key_xlsx.xlsx",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「unit_id」缺失 1 条",
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xlsx_complete_3bc8ce26",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xlsx_complete_3bc8ce26.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_2f36275f",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_2f36275f.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\units.xlsm",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xlsm_complete_3c78b7a0",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xlsm_complete_3c78b7a0.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_d9c44c53",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_d9c44c53.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_xlsm",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\duplicate_key_xlsm.xlsm",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_xlsm",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\missing_key_xlsm.xlsm",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「unit_id」缺失 1 条",
+        "字段「label」缺失 1 条",
+        "字段「value_a」缺失 1 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xlsm_complete_182cea1d",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xlsm_complete_182cea1d.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_92f27bc0",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_92f27bc0.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "units",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\units.xls",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "xls",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xls_complete_71a39fb8",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xls_complete_71a39fb8.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_bf9edd42",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_bf9edd42.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "duplicate_key_xls",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\duplicate_key_xls.xls",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "xls",
+      "geometry_checks": {}
+    },
+    {
+      "name": "missing_key_xls",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\missing_key_xls.xls",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "8 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "xls",
+      "geometry_checks": {}
+    },
+    {
+      "name": "xls_complete_ea1221ff",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\xls_complete_ea1221ff.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "6 条",
+      "icon": "▤",
+      "fields": [
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "matched_attributes_46e748fd",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\matched_attributes_46e748fd.csv",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "3 条",
+      "icon": "▤",
+      "fields": [
+        "join_key",
+        "reference_label",
+        "reference_value_a",
+        "reference_value_b",
+        "comparison_external"
+      ],
+      "geometry_type": "",
+      "warnings": [],
+      "reader": "csv",
+      "geometry_checks": {}
+    },
+    {
+      "name": "complete_gpkg_4801ecc3",
+      "data_type": "几何数据",
+      "path": "data\\geometry\\complete_gpkg_4801ecc3.gpkg",
+      "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+      "crs": "EPSG:4326 · WGS 84 geodetic",
+      "status": "已读取",
+      "records": "6 要素",
+      "icon": "◫",
+      "fields": [
+        "fid",
+        "unit_id",
+        "label",
+        "value_a",
+        "value_b"
+      ],
+      "geometry_type": "POLYGON",
+      "warnings": [],
+      "reader": "geopackage",
+      "geometry_checks": {}
+    }
+  ],
+  "tasks": []
+}

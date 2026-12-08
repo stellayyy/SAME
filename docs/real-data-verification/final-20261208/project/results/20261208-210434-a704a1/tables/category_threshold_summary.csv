@@ -1,0 +1,4 @@
+﻿threshold,matched_pairs,a_total,b_total,a_match_rate,b_match_rate,balanced_match_rate,mean_rect_iou,median_polygon_iou,mean_polygon_iou,median_centroid_distance_m,median_abs_relative_area_error,median_abs_relative_perimeter_error,tradeoff_score,category,a_value,b_value
+0.1,3,3,3,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,15014,15014,15014
+0.5,3,3,3,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,15014,15014,15014
+0.9,3,3,3,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,15014,15014,15014

@@ -1,0 +1,10 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "c6faebff097472d8505a"
+    ],
+    "outputName": "nhc_wind_kmz_2"
+  }
+}

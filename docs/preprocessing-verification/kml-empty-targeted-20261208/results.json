@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-08T20:19:21.591622+08:00",
+  "root": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main",
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\project",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0
+  },
+  "environment": {
+    "geopandas": "1.2.1",
+    "pyogrio": "0.13.0",
+    "shapely": "2.2.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyproj": "3.8.0",
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2",
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Scripts\\python.exe",
+    "gdal": "3.12.4",
+    "vector_drivers": {
+      "GPKG": "raw",
+      "ESRI Shapefile": "raw",
+      "LIBKML": "raw",
+      "GeoJSON": "raw",
+      "GML": "rw"
+    }
+  },
+  "production_code_sha256": {
+    "client_bridge.py": "82aa75e376cbb1f87bd599a36c2e5bba2ac3ba9513140cff5da8a2aaef6735d5",
+    "core/project.py": "a7a0b2f499c79edd9e2d0d84ef685aeaf3e928e9de7b84c2a7654dd4e7458a65",
+    "core/io/readers.py": "d2fcbde796810e40bc8d153b4d8200a9c2970b2b2e2370cf8c87d1091253058b",
+    "wwwroot/preview.js": "478f57780307865004474582d3ddba1656e7d4e50fabb0ad1913a461c92f9a82"
+  },
+  "checks": [
+    {
+      "format": "kml",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\fixtures\\units.kml",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\project\\data\\geometry\\units.kml",
+        "rows": 8,
+        "fields": [
+          "id",
+          "Name",
+          "description",
+          "timestamp",
+          "begin",
+          "end",
+          "altitudeMode",
+          "tessellate",
+          "extrude",
+          "visibility",
+          "drawOrder",
+          "icon",
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.kml"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.876
+    },
+    {
+      "format": "kml",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 2,
+          "empty_geometries_removed": 0,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "25c909f8e2ddd949ea60",
+          "name": "empty_kml_repaired_f7433b3e.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\project\\data\\geometry\\empty_kml_repaired_f7433b3e.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "id",
+            "Name",
+            "description",
+            "timestamp",
+            "begin",
+            "end",
+            "altitudeMode",
+            "tessellate",
+            "extrude",
+            "visibility",
+            "drawOrder",
+            "icon",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.144
+    },
+    {
+      "format": "kmz",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\fixtures\\units.kmz",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\project\\data\\geometry\\units.kmz",
+        "rows": 8,
+        "fields": [
+          "id",
+          "Name",
+          "description",
+          "timestamp",
+          "begin",
+          "end",
+          "altitudeMode",
+          "tessellate",
+          "extrude",
+          "visibility",
+          "drawOrder",
+          "icon",
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.kmz"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.879
+    },
+    {
+      "format": "kmz",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 2,
+          "empty_geometries_removed": 0,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "ebbccf36a77118b499de",
+          "name": "empty_kmz_repaired_738dcbfd.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\kml-empty-targeted-20261208\\project\\data\\geometry\\empty_kmz_repaired_738dcbfd.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "id",
+            "Name",
+            "description",
+            "timestamp",
+            "begin",
+            "end",
+            "altitudeMode",
+            "tessellate",
+            "extrude",
+            "visibility",
+            "drawOrder",
+            "icon",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.11
+    }
+  ]
+}

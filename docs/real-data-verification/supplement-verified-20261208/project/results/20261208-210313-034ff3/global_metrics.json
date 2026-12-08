@@ -1,0 +1,11 @@
+{
+  "HR7983__vs__HR8995": {
+    "samples": 90,
+    "dropped": 0,
+    "r2": 0.431318310797369,
+    "coefficient_median": "0.7070",
+    "local_corr_median": "0.6474",
+    "local_r2_median": "0.4891",
+    "lrmse_median": "4.2902"
+  }
+}

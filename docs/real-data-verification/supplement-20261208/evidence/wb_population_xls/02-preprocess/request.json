@@ -1,0 +1,16 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-20261208\\project",
+  "task": {
+    "tool": "表格结构整理",
+    "dataIds": [
+      "62b15c49f55b055c2353"
+    ],
+    "outputName": "wb_population_xls_1",
+    "tableLayout": {
+      "sheetName": "Data",
+      "headerRow": 4,
+      "firstDataRow": 5,
+      "usecols": "A:B,BM:BN"
+    }
+  }
+}

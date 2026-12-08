@@ -1,0 +1,13 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "2b30ca1e647eb67c2d3d"
+    ],
+    "outputName": "paired_houston_0_0",
+    "fields": [
+      "HR8187"
+    ]
+  }
+}

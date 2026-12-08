@@ -1,0 +1,62 @@
+{
+  "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\nhc_cone.kmz",
+  "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\nhc_cone_kmz_3_1ee65720.gpkg",
+  "category_field_a": "stormName",
+  "category_field_b": "stormName",
+  "category_mappings": [
+    {
+      "enabled": true,
+      "a_value": "Irma",
+      "b_value": "Irma",
+      "label": "Irma"
+    }
+  ],
+  "projected_crs": "EPSG:32620",
+  "min_area_m2": 0.0,
+  "thresholds": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "a_checks": {
+    "input_features": 1,
+    "processed_features": 1,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "b_checks": {
+    "input_features": 1,
+    "processed_features": 1,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "selected_metrics": [
+    "matched_pairs",
+    "a_match_rate",
+    "b_match_rate",
+    "median_polygon_iou",
+    "median_centroid_distance_m",
+    "median_abs_relative_area_error",
+    "median_abs_relative_perimeter_error",
+    "gw_polygon_iou"
+  ],
+  "compute_gw": true,
+  "categories": [
+    {
+      "label": "Irma",
+      "a_value": "Irma",
+      "b_value": "Irma",
+      "a_features": 1,
+      "b_features": 1,
+      "candidate_pairs": 1
+    }
+  ],
+  "candidate_pairs": 1,
+  "recommended_threshold": 0.1,
+  "elapsed_seconds": 3.204941749572754,
+  "bandwidth_m": 500000.0
+}

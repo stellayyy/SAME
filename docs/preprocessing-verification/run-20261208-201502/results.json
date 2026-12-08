@@ -1,0 +1,1982 @@
+{
+  "generated_at": "2026-12-08T20:15:25.330267+08:00",
+  "root": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main",
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project",
+  "counts": {
+    "PASS": 67,
+    "FAIL": 4
+  },
+  "environment": {
+    "geopandas": "1.2.1",
+    "pyogrio": "0.13.0",
+    "shapely": "2.2.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyproj": "3.8.0",
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2",
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Scripts\\python.exe",
+    "gdal": "3.12.4",
+    "vector_drivers": {
+      "GML": "rw",
+      "GPKG": "raw",
+      "LIBKML": "raw",
+      "ESRI Shapefile": "raw",
+      "GeoJSON": "raw"
+    }
+  },
+  "production_code_sha256": {
+    "client_bridge.py": "5aaa490b10651d3a8ff1eb91524671cc30e07299f7bda886a01305ebbe0e4979",
+    "core/project.py": "a7a0b2f499c79edd9e2d0d84ef685aeaf3e928e9de7b84c2a7654dd4e7458a65",
+    "core/io/readers.py": "d2fcbde796810e40bc8d153b4d8200a9c2970b2b2e2370cf8c87d1091253058b",
+    "wwwroot/preview.js": "478f57780307865004474582d3ddba1656e7d4e50fabb0ad1913a461c92f9a82"
+  },
+  "checks": [
+    {
+      "format": "shp",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.shp",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units.shp",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.shp",
+          "units.shx",
+          "units.dbf",
+          "units.prj",
+          "units.cpg"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.989
+    },
+    {
+      "format": "shp",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "ca0d3fb6c7c67fe9cc47",
+          "name": "shp_complete_3b6ae7d0.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\shp_complete_3b6ae7d0.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.914
+    },
+    {
+      "format": "shp",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": true
+        },
+        "output": {
+          "id": "d8046b2d426d04e08f83",
+          "name": "matched_units_981b8ca3.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_981b8ca3.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "3 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.06
+    },
+    {
+      "format": "shp",
+      "operation": "repair_self_intersection",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 0,
+          "empty_geometries_removed": 0,
+          "retained_features": 8,
+          "removed_features": 0
+        },
+        "output": {
+          "id": "69cd4a528a62c2000ac6",
+          "name": "units_repaired_dc0dc11e.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_repaired_dc0dc11e.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.048
+    },
+    {
+      "format": "shp",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 2,
+          "empty_geometries_removed": 0,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "286d7b363f59cf4c3959",
+          "name": "empty_shp_repaired_c517f9a3.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\empty_shp_repaired_c517f9a3.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.102
+    },
+    {
+      "format": "shp",
+      "operation": "crs_reprojection",
+      "evidence": {
+        "target_epsg": 32650,
+        "known_point_xy": [
+          413407.3219726745,
+          4317252.16462973
+        ],
+        "roundtrip_error_degrees": 2.0097183471152322e-14,
+        "output": {
+          "id": "41a5cc0cb012bbd80293",
+          "name": "units_reprojected_6c0e4804.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_reprojected_6c0e4804.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+          "unit": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.062
+    },
+    {
+      "format": "shp",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.064
+    },
+    {
+      "format": "shp",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.053
+    },
+    {
+      "format": "shp",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\shp_complete_414adfb1.gpkg",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_bb3f0f5f.gpkg",
+        "preview": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\results\\previews\\4806f450b9ba6d3cee75.png"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.807
+    },
+    {
+      "format": "shp",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.shp",
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.shx",
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.dbf",
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.prj",
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.cpg"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "gpkg",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.gpkg",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units.gpkg",
+        "rows": 8,
+        "fields": [
+          "fid",
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.gpkg"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.25
+    },
+    {
+      "format": "gpkg",
+      "operation": "missing_values_cli",
+      "status": "FAIL",
+      "error": "The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 136, in check\n    row['evidence'] = fn()\n                      ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 338, in <lambda>\n    self.check(fmt, 'missing_values_cli', lambda f=fmt:self.filtering(f,cli=True))\n                                                       ~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 218, in filtering\n    result = self.cli('preprocess', {'task': task}) if cli else self.rpc('preprocess', task)\n             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 158, in cli\n    require('error' not in result, result.get('error', ''))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 46, in require\n    raise AssertionError(message)\nAssertionError: The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix\n",
+      "warnings": [],
+      "seconds": 0.805
+    },
+    {
+      "format": "gpkg",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": true
+        },
+        "output": {
+          "id": "20acb516a8315e1f6d43",
+          "name": "matched_units_7dea7b09.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_7dea7b09.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "3 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.036
+    },
+    {
+      "format": "gpkg",
+      "operation": "repair_self_intersection",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 0,
+          "empty_geometries_removed": 0,
+          "retained_features": 8,
+          "removed_features": 0
+        },
+        "output": {
+          "id": "789e2e02ee6eb6a30676",
+          "name": "units_repaired_98793b57.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_repaired_98793b57.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.042
+    },
+    {
+      "format": "gpkg",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 1,
+          "empty_geometries_removed": 1,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "8b49326cda0e76023ee4",
+          "name": "empty_gpkg_repaired_6c2b8d1c.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\empty_gpkg_repaired_6c2b8d1c.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [
+        "GeoSeries.notna() previously returned False for both missing (None) and empty geometries. Now, it only returns False for missing values. Since the calling GeoSeries contains empty geometries, the result has changed compared to previous versions of GeoPandas.\nGiven a GeoSeries 's', you can use '~s.is_empty & s.notna()' to get back the old behaviour.\n\nTo further ignore this warning, you can do: \nimport warnings; warnings.filterwarnings('ignore', 'GeoSeries.notna', UserWarning)"
+      ],
+      "seconds": 0.077
+    },
+    {
+      "format": "gpkg",
+      "operation": "crs_reprojection",
+      "evidence": {
+        "target_epsg": 32650,
+        "known_point_xy": [
+          413407.3219726745,
+          4317252.16462973
+        ],
+        "roundtrip_error_degrees": 2.0097183471152322e-14,
+        "output": {
+          "id": "53280ef772cf407c3447",
+          "name": "units_reprojected_a711539b.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_reprojected_a711539b.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+          "unit": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.044
+    },
+    {
+      "format": "gpkg",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.056
+    },
+    {
+      "format": "gpkg",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.045
+    },
+    {
+      "format": "gpkg",
+      "operation": "full_chain_and_project_reload",
+      "status": "FAIL",
+      "error": "The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix",
+      "traceback": "Traceback (most recent call last):\n  File \"pyogrio/_io.pyx\", line 2863, in pyogrio._io.create_ogr_dataset_layer\n  File \"pyogrio/_err.pyx\", line 228, in pyogrio._err.check_pointer\npyogrio._err.CPLE_AppDefinedError: The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 136, in check\n    row['evidence'] = fn()\n                      ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 346, in <lambda>\n    self.check(fmt, 'full_chain_and_project_reload', lambda f=fmt:self.chain(f))\n                                                                  ~~~~~~~~~~^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 308, in chain\n    filtered = self.filtering(fmt, source=source)['output']\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 218, in filtering\n    result = self.cli('preprocess', {'task': task}) if cli else self.rpc('preprocess', task)\n                                                                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 147, in rpc\n    result = bridge.dispatch(operation, {'project': str(self.project), 'task': task})\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\client_bridge.py\", line 642, in dispatch\n    return preprocess_missing_values(store, sources[0], task)\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\client_bridge.py\", line 142, in preprocess_missing_values\n    write_vector_output(cleaned, target)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\client_bridge.py\", line 119, in write_vector_output\n    frame.to_file(target, driver=\"GPKG\", layer=target.stem, index=False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\geodataframe.py\", line 1674, in to_file\n    _to_file(self, filename, driver, schema, index, **kwargs)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 737, in _to_file\n    _to_file_pyogrio(df, filename, driver, schema, crs, mode, metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 799, in _to_file_pyogrio\n    pyogrio.write_dataframe(df, filename, driver=driver, metadata=metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\geopandas.py\", line 948, in write_dataframe\n    write(\n    ~~~~~^\n        path,\n        ^^^^^\n    ...<18 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\raw.py\", line 733, in write\n    ogr_write(\n    ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<16 lines>...\n        gdal_tz_offsets=gdal_tz_offsets,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pyogrio/_io.pyx\", line 2986, in pyogrio._io.ogr_write\n  File \"pyogrio/_io.pyx\", line 2879, in pyogrio._io.create_ogr_dataset_layer\npyogrio.errors.DataLayerError: The layer name may not begin with 'gpkg' as it is a reserved geopackage prefix\n",
+      "warnings": [],
+      "seconds": 0.131
+    },
+    {
+      "format": "gpkg",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.gpkg"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "geojson",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.geojson",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units.geojson",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.geojson"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.218
+    },
+    {
+      "format": "geojson",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "0b16d1f601b2ff210ee5",
+          "name": "geojson_complete_8574862d.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\geojson_complete_8574862d.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.804
+    },
+    {
+      "format": "geojson",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": true
+        },
+        "output": {
+          "id": "5270c9d0969ce24948b8",
+          "name": "matched_units_e0e50942.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_e0e50942.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "3 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.05
+    },
+    {
+      "format": "geojson",
+      "operation": "repair_self_intersection",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 0,
+          "empty_geometries_removed": 0,
+          "retained_features": 8,
+          "removed_features": 0
+        },
+        "output": {
+          "id": "f5ac9dcd92a60440d325",
+          "name": "units_repaired_6e284713.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_repaired_6e284713.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.044
+    },
+    {
+      "format": "geojson",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 1,
+          "empty_geometries_removed": 1,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "852cae9c7a538523bc61",
+          "name": "empty_geojson_repaired_084e90f0.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\empty_geojson_repaired_084e90f0.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [
+        "GeoSeries.notna() previously returned False for both missing (None) and empty geometries. Now, it only returns False for missing values. Since the calling GeoSeries contains empty geometries, the result has changed compared to previous versions of GeoPandas.\nGiven a GeoSeries 's', you can use '~s.is_empty & s.notna()' to get back the old behaviour.\n\nTo further ignore this warning, you can do: \nimport warnings; warnings.filterwarnings('ignore', 'GeoSeries.notna', UserWarning)"
+      ],
+      "seconds": 0.083
+    },
+    {
+      "format": "geojson",
+      "operation": "crs_reprojection",
+      "evidence": {
+        "target_epsg": 32650,
+        "known_point_xy": [
+          413407.3219726745,
+          4317252.16462973
+        ],
+        "roundtrip_error_degrees": 2.0097183471152322e-14,
+        "output": {
+          "id": "f1ac1e1acfb4922abb15",
+          "name": "units_reprojected_f08a0ffb.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_reprojected_f08a0ffb.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+          "unit": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.044
+    },
+    {
+      "format": "geojson",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.054
+    },
+    {
+      "format": "geojson",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.039
+    },
+    {
+      "format": "geojson",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\geojson_complete_3a90f46f.gpkg",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_ca006d88.gpkg",
+        "preview": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\results\\previews\\040d53258ea3ee1a551f.png"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.308
+    },
+    {
+      "format": "geojson",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.geojson"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "kml",
+      "operation": "import_cli_and_metadata",
+      "status": "FAIL",
+      "error": "Could not add feature to layer at index 1: Cannot translate feature: OGRFeature(units):-1   unit_id (String) = U002   label (String) = 单元乙   value_a (Real) = 20   value_b (Real) = 22   POLYGON ((116.01 39.01,116.016 39.016,116.016 39.01,116.01 39.016,116.01 39.01))  ",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 136, in check\n    row['evidence'] = fn()\n                      ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 336, in <lambda>\n    if self.check(fmt, 'import_cli_and_metadata', lambda f=fmt:self.baseline(f)) is None:\n                                                               ~~~~~~~~~~~~~^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 182, in baseline\n    write_fixture(fixture_frame(), path, fmt)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 82, in write_fixture\n    frame.to_file(path, **kwargs)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\geodataframe.py\", line 1674, in to_file\n    _to_file(self, filename, driver, schema, index, **kwargs)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 737, in _to_file\n    _to_file_pyogrio(df, filename, driver, schema, crs, mode, metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 799, in _to_file_pyogrio\n    pyogrio.write_dataframe(df, filename, driver=driver, metadata=metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\geopandas.py\", line 948, in write_dataframe\n    write(\n    ~~~~~^\n        path,\n        ^^^^^\n    ...<18 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\raw.py\", line 733, in write\n    ogr_write(\n    ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<16 lines>...\n        gdal_tz_offsets=gdal_tz_offsets,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pyogrio/_io.pyx\", line 3219, in pyogrio._io.ogr_write\npyogrio.errors.FeatureError: Could not add feature to layer at index 1: Cannot translate feature: OGRFeature(units):-1   unit_id (String) = U002   label (String) = 单元乙   value_a (Real) = 20   value_b (Real) = 22   POLYGON ((116.01 39.01,116.016 39.016,116.016 39.01,116.01 39.016,116.01 39.01))  \n",
+      "warnings": [
+        "Self-intersection at or near point 116.01300000000001 39.012999999999998"
+      ],
+      "seconds": 0.009
+    },
+    {
+      "format": "kmz",
+      "operation": "import_cli_and_metadata",
+      "status": "FAIL",
+      "error": "Could not add feature to layer at index 1: Cannot translate feature: OGRFeature(units):-1   unit_id (String) = U002   label (String) = 单元乙   value_a (Real) = 20   value_b (Real) = 22   POLYGON ((116.01 39.01,116.016 39.016,116.016 39.01,116.01 39.016,116.01 39.01))  ",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 136, in check\n    row['evidence'] = fn()\n                      ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 336, in <lambda>\n    if self.check(fmt, 'import_cli_and_metadata', lambda f=fmt:self.baseline(f)) is None:\n                                                               ~~~~~~~~~~~~~^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 182, in baseline\n    write_fixture(fixture_frame(), path, fmt)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_preprocessing.py\", line 82, in write_fixture\n    frame.to_file(path, **kwargs)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\geodataframe.py\", line 1674, in to_file\n    _to_file(self, filename, driver, schema, index, **kwargs)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 737, in _to_file\n    _to_file_pyogrio(df, filename, driver, schema, crs, mode, metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\geopandas\\io\\file.py\", line 799, in _to_file_pyogrio\n    pyogrio.write_dataframe(df, filename, driver=driver, metadata=metadata, **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\geopandas.py\", line 948, in write_dataframe\n    write(\n    ~~~~~^\n        path,\n        ^^^^^\n    ...<18 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\.venv\\Lib\\site-packages\\pyogrio\\raw.py\", line 733, in write\n    ogr_write(\n    ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<16 lines>...\n        gdal_tz_offsets=gdal_tz_offsets,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"pyogrio/_io.pyx\", line 3219, in pyogrio._io.ogr_write\npyogrio.errors.FeatureError: Could not add feature to layer at index 1: Cannot translate feature: OGRFeature(units):-1   unit_id (String) = U002   label (String) = 单元乙   value_a (Real) = 20   value_b (Real) = 22   POLYGON ((116.01 39.01,116.016 39.016,116.016 39.01,116.01 39.016,116.01 39.01))  \n",
+      "warnings": [
+        "Self-intersection at or near point 116.01300000000001 39.012999999999998"
+      ],
+      "seconds": 0.004
+    },
+    {
+      "format": "gml",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.gml",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units.gml",
+        "rows": 8,
+        "fields": [
+          "gml_id",
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.gml",
+          "units.xsd"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.842
+    },
+    {
+      "format": "gml",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "01035184811b188ef718",
+          "name": "gml_complete_aabc93b0.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\gml_complete_aabc93b0.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "gml_id",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.856
+    },
+    {
+      "format": "gml",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": true
+        },
+        "output": {
+          "id": "51027fa4035b47993da8",
+          "name": "matched_units_a4b7e399.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_a4b7e399.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "join_key",
+            "reference_gml_id",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "3 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.053
+    },
+    {
+      "format": "gml",
+      "operation": "repair_self_intersection",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 0,
+          "empty_geometries_removed": 0,
+          "retained_features": 8,
+          "removed_features": 0
+        },
+        "output": {
+          "id": "46ac05bb58f9b65f92c0",
+          "name": "units_repaired_80852cc7.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_repaired_80852cc7.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "gml_id",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0760, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.05
+    },
+    {
+      "format": "gml",
+      "operation": "repair_null_empty_geometries",
+      "evidence": {
+        "details": {
+          "repaired_geometries": 1,
+          "null_geometries_removed": 2,
+          "empty_geometries_removed": 0,
+          "retained_features": 6,
+          "removed_features": 2
+        },
+        "output": {
+          "id": "f6b4c51524e058b5e819",
+          "name": "empty_gml_repaired_a9bd6d61.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\empty_gml_repaired_a9bd6d61.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "gml_id",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "116.0000, 39.0000 ~ 116.0560, 39.0160",
+          "unit": "EPSG:4326 · WGS 84 geodetic",
+          "crs": "EPSG:4326 · WGS 84 geodetic",
+          "records": "6 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.098
+    },
+    {
+      "format": "gml",
+      "operation": "crs_reprojection",
+      "evidence": {
+        "target_epsg": 32650,
+        "known_point_xy": [
+          413407.3219726745,
+          4317252.16462973
+        ],
+        "roundtrip_error_degrees": 2.0097183471152322e-14,
+        "output": {
+          "id": "81a7567791ae1f1b136b",
+          "name": "units_reprojected_d5fce22c.gpkg",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\units_reprojected_d5fce22c.gpkg",
+          "kind": "geometry",
+          "format": "GPKG",
+          "source": "本地导入",
+          "fields": [
+            "fid",
+            "gml_id",
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "413407.3220, 4317191.4560 ~ 420006.5155, 4319018.2952",
+          "unit": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "crs": "EPSG:32650 · WGS 84 / UTM zone 50N",
+          "records": "8 要素",
+          "preview": [],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.044
+    },
+    {
+      "format": "gml",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.082
+    },
+    {
+      "format": "gml",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.07
+    },
+    {
+      "format": "gml",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\gml_complete_74fd283c.gpkg",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\geometry\\matched_units_6e2efa6b.gpkg",
+        "preview": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\results\\previews\\cdbd01cfaad2d495a4e5.png"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.328
+    },
+    {
+      "format": "gml",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.gml",
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xsd"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "csv",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.csv",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\units.csv",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.csv"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.265
+    },
+    {
+      "format": "csv",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "63d6a0d866f5f8934592",
+          "name": "csv_complete_e6d24a62.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\csv_complete_e6d24a62.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "6 条",
+          "preview": [
+            {
+              "unit_id": "U001",
+              "label": "单元甲",
+              "value_a": "10.0",
+              "value_b": "12.0"
+            },
+            {
+              "unit_id": "U002",
+              "label": "单元乙",
+              "value_a": "20.0",
+              "value_b": "22.0"
+            },
+            {
+              "unit_id": "U005",
+              "label": "单元戊",
+              "value_a": "50.0",
+              "value_b": "52.0"
+            },
+            {
+              "unit_id": "U006",
+              "label": "单元己",
+              "value_a": "60.0",
+              "value_b": "62.0"
+            },
+            {
+              "unit_id": "U007",
+              "label": "单元庚",
+              "value_a": "70.0",
+              "value_b": "72.0"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.744
+    },
+    {
+      "format": "csv",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": false
+        },
+        "output": {
+          "id": "d40f736d739c0070d49d",
+          "name": "matched_attributes_0bd7681d.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_0bd7681d.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "3 条",
+          "preview": [
+            {
+              "join_key": "U001",
+              "reference_label": "单元甲",
+              "reference_value_a": "10.0",
+              "reference_value_b": "12.0",
+              "comparison_external": "100"
+            },
+            {
+              "join_key": "U002",
+              "reference_label": "单元乙",
+              "reference_value_a": "20.0",
+              "reference_value_b": "22.0",
+              "comparison_external": "200"
+            },
+            {
+              "join_key": "U008",
+              "reference_label": "单元辛",
+              "reference_value_a": "80.0",
+              "reference_value_b": "82.0",
+              "comparison_external": "800"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.055
+    },
+    {
+      "format": "csv",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.063
+    },
+    {
+      "format": "csv",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.042
+    },
+    {
+      "format": "csv",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\csv_complete_2e260132.csv",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_4ead6f08.csv"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.109
+    },
+    {
+      "format": "csv",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.csv"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "xlsx",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xlsx",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\units.xlsx",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.xlsx"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.477
+    },
+    {
+      "format": "xlsx",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "70aa405bd843c9514bbc",
+          "name": "xlsx_complete_f34fb3c2.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xlsx_complete_f34fb3c2.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "6 条",
+          "preview": [
+            {
+              "unit_id": "U001",
+              "label": "单元甲",
+              "value_a": "10.0",
+              "value_b": "12"
+            },
+            {
+              "unit_id": "U002",
+              "label": "单元乙",
+              "value_a": "20.0",
+              "value_b": "22"
+            },
+            {
+              "unit_id": "U005",
+              "label": "单元戊",
+              "value_a": "50.0",
+              "value_b": "52"
+            },
+            {
+              "unit_id": "U006",
+              "label": "单元己",
+              "value_a": "60.0",
+              "value_b": "62"
+            },
+            {
+              "unit_id": "U007",
+              "label": "单元庚",
+              "value_a": "70.0",
+              "value_b": "72"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.967
+    },
+    {
+      "format": "xlsx",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": false
+        },
+        "output": {
+          "id": "aa5b905ce1eba991dbc1",
+          "name": "matched_attributes_a5debfbf.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_a5debfbf.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "3 条",
+          "preview": [
+            {
+              "join_key": "U001",
+              "reference_label": "单元甲",
+              "reference_value_a": "10.0",
+              "reference_value_b": "12",
+              "comparison_external": "100"
+            },
+            {
+              "join_key": "U002",
+              "reference_label": "单元乙",
+              "reference_value_a": "20.0",
+              "reference_value_b": "22",
+              "comparison_external": "200"
+            },
+            {
+              "join_key": "U008",
+              "reference_label": "单元辛",
+              "reference_value_a": "80.0",
+              "reference_value_b": "82",
+              "comparison_external": "800"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.053
+    },
+    {
+      "format": "xlsx",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.081
+    },
+    {
+      "format": "xlsx",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.063
+    },
+    {
+      "format": "xlsx",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xlsx_complete_3bc8ce26.csv",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_2f36275f.csv"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.123
+    },
+    {
+      "format": "xlsx",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xlsx"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "xlsm",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xlsm",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\units.xlsm",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.xlsm"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.459
+    },
+    {
+      "format": "xlsm",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "beca6b607b51fa60a126",
+          "name": "xlsm_complete_3c78b7a0.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xlsm_complete_3c78b7a0.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "6 条",
+          "preview": [
+            {
+              "unit_id": "U001",
+              "label": "单元甲",
+              "value_a": "10.0",
+              "value_b": "12"
+            },
+            {
+              "unit_id": "U002",
+              "label": "单元乙",
+              "value_a": "20.0",
+              "value_b": "22"
+            },
+            {
+              "unit_id": "U005",
+              "label": "单元戊",
+              "value_a": "50.0",
+              "value_b": "52"
+            },
+            {
+              "unit_id": "U006",
+              "label": "单元己",
+              "value_a": "60.0",
+              "value_b": "62"
+            },
+            {
+              "unit_id": "U007",
+              "label": "单元庚",
+              "value_a": "70.0",
+              "value_b": "72"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.99
+    },
+    {
+      "format": "xlsm",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": false
+        },
+        "output": {
+          "id": "5b4b47a5c7b65adaf9c8",
+          "name": "matched_attributes_d9c44c53.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_d9c44c53.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "3 条",
+          "preview": [
+            {
+              "join_key": "U001",
+              "reference_label": "单元甲",
+              "reference_value_a": "10.0",
+              "reference_value_b": "12",
+              "comparison_external": "100"
+            },
+            {
+              "join_key": "U002",
+              "reference_label": "单元乙",
+              "reference_value_a": "20.0",
+              "reference_value_b": "22",
+              "comparison_external": "200"
+            },
+            {
+              "join_key": "U008",
+              "reference_label": "单元辛",
+              "reference_value_a": "80.0",
+              "reference_value_b": "82",
+              "comparison_external": "800"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.045
+    },
+    {
+      "format": "xlsm",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.075
+    },
+    {
+      "format": "xlsm",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.056
+    },
+    {
+      "format": "xlsm",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xlsm_complete_182cea1d.csv",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_92f27bc0.csv"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 1.119
+    },
+    {
+      "format": "xlsm",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xlsm"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "xls",
+      "operation": "import_cli_and_metadata",
+      "evidence": {
+        "input": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xls",
+        "imported": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\units.xls",
+        "rows": 8,
+        "fields": [
+          "unit_id",
+          "label",
+          "value_a",
+          "value_b"
+        ],
+        "sidecars": [
+          "units.xls"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [
+        "The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'."
+      ],
+      "seconds": 0.734
+    },
+    {
+      "format": "xls",
+      "operation": "missing_values_cli",
+      "evidence": {
+        "retained_ids": [
+          "U001",
+          "U002",
+          "U005",
+          "U006",
+          "U007",
+          "U008"
+        ],
+        "details": {
+          "input_rows": 8,
+          "removed_rows": 2,
+          "retained_rows": 6,
+          "fields": [
+            "value_a",
+            "label"
+          ]
+        },
+        "output": {
+          "id": "4b5a7dd5aa78ba2a86a1",
+          "name": "xls_complete_71a39fb8.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xls_complete_71a39fb8.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "unit_id",
+            "label",
+            "value_a",
+            "value_b"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "6 条",
+          "preview": [
+            {
+              "unit_id": "U001",
+              "label": "单元甲",
+              "value_a": "10.0",
+              "value_b": "12"
+            },
+            {
+              "unit_id": "U002",
+              "label": "单元乙",
+              "value_a": "20.0",
+              "value_b": "22"
+            },
+            {
+              "unit_id": "U005",
+              "label": "单元戊",
+              "value_a": "50.0",
+              "value_b": "52"
+            },
+            {
+              "unit_id": "U006",
+              "label": "单元己",
+              "value_a": "60.0",
+              "value_b": "62"
+            },
+            {
+              "unit_id": "U007",
+              "label": "单元庚",
+              "value_a": "70.0",
+              "value_b": "72"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.843
+    },
+    {
+      "format": "xls",
+      "operation": "unique_key_match",
+      "evidence": {
+        "matched_ids": [
+          "U001",
+          "U002",
+          "U008"
+        ],
+        "details": {
+          "reference_rows": 8,
+          "comparison_rows": 4,
+          "matched_rows": 3,
+          "unmatched_reference": 5,
+          "unmatched_comparison": 1,
+          "join_keys": [
+            "unit_id",
+            "unit_id"
+          ],
+          "reference_geometry_preserved": false
+        },
+        "output": {
+          "id": "cf1348c735b91c7393c4",
+          "name": "matched_attributes_bf9edd42.csv",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_bf9edd42.csv",
+          "kind": "attribute",
+          "format": "CSV",
+          "source": "本地导入",
+          "fields": [
+            "join_key",
+            "reference_label",
+            "reference_value_a",
+            "reference_value_b",
+            "comparison_external"
+          ],
+          "extent": "表格数据",
+          "unit": "属性数据无 CRS",
+          "crs": "属性数据无 CRS",
+          "records": "3 条",
+          "preview": [
+            {
+              "join_key": "U001",
+              "reference_label": "单元甲",
+              "reference_value_a": "10.0",
+              "reference_value_b": "12",
+              "comparison_external": "100"
+            },
+            {
+              "join_key": "U002",
+              "reference_label": "单元乙",
+              "reference_value_a": "20.0",
+              "reference_value_b": "22",
+              "comparison_external": "200"
+            },
+            {
+              "join_key": "U008",
+              "reference_label": "单元辛",
+              "reference_value_a": "80.0",
+              "reference_value_b": "82",
+              "comparison_external": "800"
+            }
+          ],
+          "warnings": []
+        }
+      },
+      "status": "PASS",
+      "warnings": [
+        "The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'."
+      ],
+      "seconds": 0.039
+    },
+    {
+      "format": "xls",
+      "operation": "reject_duplicate_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [
+        "The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'."
+      ],
+      "seconds": 0.083
+    },
+    {
+      "format": "xls",
+      "operation": "reject_missing_key",
+      "evidence": {
+        "expected_error": "参考数据连接键含空值或重复值 / Join key contains missing or duplicate values: unit_id"
+      },
+      "status": "PASS",
+      "warnings": [
+        "The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'."
+      ],
+      "seconds": 0.079
+    },
+    {
+      "format": "xls",
+      "operation": "full_chain_and_project_reload",
+      "evidence": {
+        "filtered_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\xls_complete_ea1221ff.csv",
+        "matched_output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\project\\data\\attributes\\matched_attributes_46e748fd.csv"
+      },
+      "status": "PASS",
+      "warnings": [
+        "The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'."
+      ],
+      "seconds": 1.504
+    },
+    {
+      "format": "xls",
+      "operation": "source_files_unchanged",
+      "evidence": {
+        "source_files_unchanged": [
+          "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\preprocessing-verification\\run-20261208-201502\\fixtures\\units.xls"
+        ]
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    },
+    {
+      "format": "all",
+      "operation": "production_code_unchanged",
+      "evidence": {
+        "client_bridge.py": "5aaa490b10651d3a8ff1eb91524671cc30e07299f7bda886a01305ebbe0e4979",
+        "core/project.py": "a7a0b2f499c79edd9e2d0d84ef685aeaf3e928e9de7b84c2a7654dd4e7458a65",
+        "core/io/readers.py": "d2fcbde796810e40bc8d153b4d8200a9c2970b2b2e2370cf8c87d1091253058b",
+        "wwwroot/preview.js": "478f57780307865004474582d3ddba1656e7d4e50fabb0ad1913a461c92f9a82"
+      },
+      "status": "PASS",
+      "warnings": [],
+      "seconds": 0.0
+    }
+  ]
+}

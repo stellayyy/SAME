@@ -1,0 +1,13 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "c9faa1e4f1accd465ae7"
+    ],
+    "outputName": "os_HW_gml_1",
+    "fields": [
+      "featureCode"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "atlanta_hom_kml",
+    "format": "kml",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\original\\atlanta_hom\\atl_hom.kml",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "key": "FIPS",
+    "crs": "EPSG:26916",
+    "title": "atlanta_hom",
+    "source_url": "https://geodacenter.github.io/data-and-lab/data/atlanta_hom.zip",
+    "license": "GeoDa Center sample data; original attribution retained in package metadata",
+    "purpose": "Across-period comparison of homicide rates; no independent accuracy or holdout claim.",
+    "sha256": "e48eefab5bfb9a3e753e554efc0fcc2a8c22b948bea78be11c147b5b072eb284",
+    "bytes": 348720
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "error",
+  "engine": "R 属性 GWR",
+  "metrics": [],
+  "message": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+  "local_values": [],
+  "pairs": [],
+  "metrics_by_pair": [],
+  "shp_by_pair": [],
+  "pairwise_metrics": [],
+  "local_statistics": [],
+  "figures": [],
+  "figures_by_pair": []
+}

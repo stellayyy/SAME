@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "project_id": "d034faca-55d7-4db2-9df8-d77942e45f5c",
+  "name": "raw-excel-diagnosis",
+  "description": "",
+  "created_at": "2026-12-08T12:43:34+00:00",
+  "updated_at": "2026-12-08T12:43:35+00:00",
+  "sources": [
+    {
+      "name": "energy_2006_2019",
+      "data_type": "属性数据",
+      "path": "data\\attributes\\energy_2006_2019.xlsm",
+      "extent": "表格数据",
+      "crs": "属性数据无 CRS",
+      "status": "已读取",
+      "records": "45 条",
+      "icon": "▤",
+      "fields": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "geometry_type": "",
+      "warnings": [
+        "字段「」缺失 925 条"
+      ],
+      "reader": "excel",
+      "geometry_checks": {}
+    }
+  ],
+  "tasks": []
+}

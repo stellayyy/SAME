@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "houston_hom_xlsx_global",
+    "name": "houston_hom_xlsx · global",
+    "kind": "attribute",
+    "dataIds": [
+      "5064bcad1bd00825e591",
+      "5064bcad1bd00825e591"
+    ],
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

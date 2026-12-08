@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "ea2e645ff51072e5edbd"
+    ],
+    "outputName": "uk_transport_xlsm_2",
+    "fields": [
+      "Perceived",
+      "Market"
+    ]
+  }
+}

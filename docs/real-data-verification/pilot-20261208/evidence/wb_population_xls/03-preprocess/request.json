@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "3d8a8104b279b1bb84e9"
+    ],
+    "outputName": "wb_population_xls_2",
+    "fields": [
+      "2020",
+      "2021"
+    ]
+  }
+}

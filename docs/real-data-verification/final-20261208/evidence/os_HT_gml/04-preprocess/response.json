@@ -1,0 +1,30 @@
+{
+  "message": "坐标系转换完成：EPSG:27700 → EPSG:27700，共 67 个要素。",
+  "message_en": "CRS transformation complete: EPSG:27700 → EPSG:27700; 67 features processed.",
+  "data": [
+    {
+      "id": "b7658107e71da1817084",
+      "name": "os_HT_gml_3_0e868aef.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\os_HT_gml_3_0e868aef.gpkg",
+      "kind": "geometry",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "gml_id",
+        "featureCode"
+      ],
+      "extent": "395659.4700, 1136422.6800 ~ 397442.0800, 1141250.7300",
+      "unit": "EPSG:27700 · OSGB36 / British National Grid",
+      "crs": "EPSG:27700 · OSGB36 / British National Grid",
+      "records": "67 要素",
+      "preview": [],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "source_crs": "EPSG:27700",
+    "target_crs": "EPSG:27700",
+    "feature_count": 67
+  }
+}

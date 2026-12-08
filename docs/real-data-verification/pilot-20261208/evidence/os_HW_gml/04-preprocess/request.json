@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "3c99039dc6ccd67a6d4f"
+    ],
+    "outputName": "os_HW_gml_3",
+    "targetCrs": "EPSG:27700"
+  }
+}

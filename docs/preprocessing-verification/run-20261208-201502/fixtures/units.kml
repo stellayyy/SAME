@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document id="root_doc">
+    <Schema id="units.schema">
+      <SimpleField name="unit_id" type="string"/>
+      <SimpleField name="label" type="string"/>
+      <SimpleField name="value_a" type="double"/>
+      <SimpleField name="value_b" type="double"/>
+    </Schema>
+    <Document id="units">
+      <name>units</name>
+      <Placemark id="units.1">
+        <ExtendedData>
+          <SchemaData schemaUrl="#units.schema">
+            <SimpleData name="unit_id">U001</SimpleData>
+            <SimpleData name="label">单元甲</SimpleData>
+            <SimpleData name="value_a">10</SimpleData>
+            <SimpleData name="value_b">12</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116,39,0
+                116.006,39,0
+                116.006,39.006,0
+                116,39.006,0
+                116,39,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Document>
+  </Document>
+</kml>

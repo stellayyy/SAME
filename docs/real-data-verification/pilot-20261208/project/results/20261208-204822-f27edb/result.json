@@ -1,0 +1,113 @@
+{
+  "status": "success",
+  "engine": "属性信息交叉验证 / Python",
+  "metrics": {
+    "samples": 437,
+    "dropped": 0,
+    "me": -1.028599542334078,
+    "mae": 1.7259084668192033,
+    "mse": 71.61153048054591,
+    "rmse": 8.462359628410146,
+    "mre": 0.01172644153989104,
+    "r2": 0.9999917901117422,
+    "slope": 0.9960092849212381,
+    "intercept": -0.06794111137344316,
+    "pearson": 0.9999958950474458,
+    "spearman": 0.9963072753286937
+  },
+  "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+  "diagnostics": {},
+  "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\.runtime\\analysis_result.json",
+  "local_values": [],
+  "local_columns": {},
+  "pairwise_metrics": {
+    "2007__vs__2008": {
+      "samples": 437,
+      "dropped": 0,
+      "me": -1.028599542334078,
+      "mae": 1.7259084668192033,
+      "mse": 71.61153048054591,
+      "rmse": 8.462359628410146,
+      "mre": 0.01172644153989104,
+      "r2": 0.9999917901117422,
+      "slope": 0.9960092849212381,
+      "intercept": -0.06794111137344316,
+      "pearson": 0.9999958950474458,
+      "spearman": 0.9963072753286937
+    }
+  },
+  "raster_names": [],
+  "raster_display_names": [],
+  "local_statistics": {},
+  "output_shp": "",
+  "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb",
+  "artifacts": {
+    "2007__vs__2008__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\scatter_1.png",
+    "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\global_metrics.json",
+    "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\scatter_1.png",
+    "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\report.html"
+  },
+  "pairs": [
+    {
+      "key": "2007__vs__2008",
+      "label": "2007 ~ 2008",
+      "y": "2007",
+      "x": "2008"
+    }
+  ],
+  "metrics_by_pair": {
+    "2007__vs__2008": {
+      "samples": 437,
+      "dropped": 0,
+      "me": -1.028599542334078,
+      "mae": 1.7259084668192033,
+      "mse": 71.61153048054591,
+      "rmse": 8.462359628410146,
+      "mre": 0.01172644153989104,
+      "r2": 0.9999917901117422,
+      "slope": 0.9960092849212381,
+      "intercept": -0.06794111137344316,
+      "pearson": 0.9999958950474458,
+      "spearman": 0.9963072753286937
+    }
+  },
+  "shp_by_pair": {},
+  "figures_by_pair": {
+    "2007__vs__2008": {
+      "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb\\scatter_1.png"
+    }
+  },
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204822-f27edb",
+    "write_scatter_plot": true,
+    "write_figures": false,
+    "write_error_histogram": false,
+    "write_local_r2_histogram": false,
+    "write_coefficient_histogram": false,
+    "write_local_maps": false,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\data\\attributes\\uk_energy_xlsm_2_b1ed8f06.csv",
+    "variables": [
+      "2007",
+      "2008"
+    ],
+    "coordinate_x": "",
+    "coordinate_y": "",
+    "coordinate_crs": "",
+    "gwr_enabled": false
+  }
+}

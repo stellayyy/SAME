@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "01073f7c56116ae91a8e"
+    ],
+    "outputName": "houston_hom_gpkg_3",
+    "targetCrs": "EPSG:26915"
+  }
+}

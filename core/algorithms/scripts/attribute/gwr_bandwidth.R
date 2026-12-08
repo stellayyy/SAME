@@ -148,12 +148,18 @@ compute <- function() {
   if (length(vars_r) < 2) stop("去重后参与分析的字段不足两个")
 
   # 与主算法一致：全部参与字段都非空才纳入，所有配对共用同一份样本
+  for (field in vars_r) {
+    values <- suppressWarnings(as.numeric(as.character(pop[[field]])))
+    values[!is.finite(values)] <- NA_real_
+    pop[[field]] <- values
+  }
   attr_df <- st_drop_geometry(pop)[, vars_r, drop = FALSE]
   valid <- complete.cases(attr_df)
   n0 <- nrow(pop)
   if (sum(valid) < 2) stop("清洗缺失值后有效样本不足，无法计算")
 
   pop_valid <- st_transform(pop[valid, ], PROJ_CRS)
+  pop_valid <- st_zm(pop_valid, drop = TRUE, what = "ZM")
   pop_valid_sp <- as(pop_valid, "Spatial")
 
   nvar <- length(vars_r)

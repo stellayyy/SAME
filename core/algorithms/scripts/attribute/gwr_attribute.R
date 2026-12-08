@@ -288,6 +288,11 @@ compute <- function() {
 
   # 有效样本取「全部参与字段都非空」的交集：所有配对共用同一份样本，
   # 配对之间的指标才可直接比较（与 #testcommand.r 的 complete.cases 口径一致）。
+  for (field in vars_r) {
+    values <- suppressWarnings(as.numeric(as.character(pop[[field]])))
+    values[!is.finite(values)] <- NA_real_
+    pop[[field]] <- values
+  }
   attr_df <- st_drop_geometry(pop)[, vars_r, drop = FALSE]
   valid <- complete.cases(attr_df)
   n0 <- nrow(pop)
@@ -296,6 +301,7 @@ compute <- function() {
   if (nrow(pop_valid) < 2) stop("清洗缺失值后有效样本不足，无法计算")
 
   pop_valid <- st_transform(pop_valid, PROJ_CRS)
+  pop_valid <- st_zm(pop_valid, drop = TRUE, what = "ZM")
   pop_valid_sp <- as(pop_valid, "Spatial")
 
   nvar <- length(vars_r)
@@ -421,11 +427,22 @@ compute <- function() {
       if (requested("lmre")) out$LMRE <- columns$lmre
       if (requested("lrmse")) out$LRMSE <- columns$lrmse
       shp_target <- file.path(OUT_DIR, paste0("gwr_", pair$tag, ".shp"))
-      ok <- tryCatch({
-        st_write(out, shp_target, append = FALSE, quiet = TRUE, layer_options = "ENCODING=UTF-8")
-        TRUE
-      }, error = function(e) FALSE)
-      if (ok) output_shp <- shp_target
+      layer_options <- "ENCODING=UTF-8"
+      has_z <- any(vapply(st_geometry(out), function(g) {
+        inherits(g, "XYZ") || inherits(g, "XYZM")
+      }, logical(1)))
+      if (has_z) {
+        shape_types <- c(POINT = "POINT", MULTIPOINT = "MULTIPOINT",
+                         LINESTRING = "ARC", MULTILINESTRING = "ARC",
+                         POLYGON = "POLYGON", MULTIPOLYGON = "POLYGON")
+        types <- unique(unname(shape_types[as.character(st_geometry_type(out))]))
+        if (length(types) == 1L && !is.na(types))
+          layer_options <- c(layer_options, paste0("SHPT=", types, "Z"))
+      }
+      tryCatch({
+        st_write(out, shp_target, append = FALSE, quiet = TRUE, layer_options = layer_options)
+      }, error = function(e) stop(sprintf("结果 SHP 导出失败 [%s]: %s", shp_target, conditionMessage(e))))
+      output_shp <- shp_target
     }
 
     metrics <- list(

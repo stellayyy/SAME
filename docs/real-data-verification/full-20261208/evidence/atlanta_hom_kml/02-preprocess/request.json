@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "01a844ea2628b1f913f9"
+    ],
+    "outputName": "atlanta_hom_kml_1",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ]
+  }
+}

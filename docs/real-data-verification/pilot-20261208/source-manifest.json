@@ -1,0 +1,120 @@
+[
+  {
+    "id": "atlanta_hom_kml",
+    "format": "kml",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\original\\atlanta_hom\\atl_hom.kml",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "key": "FIPS",
+    "crs": "EPSG:26916",
+    "title": "atlanta_hom",
+    "source_url": "https://geodacenter.github.io/data-and-lab/data/atlanta_hom.zip",
+    "license": "GeoDa Center sample data; original attribution retained in package metadata",
+    "purpose": "Across-period comparison of homicide rates; no independent accuracy or holdout claim.",
+    "sha256": "e48eefab5bfb9a3e753e554efc0fcc2a8c22b948bea78be11c147b5b072eb284",
+    "bytes": 348720
+  },
+  {
+    "id": "os_HW_gml",
+    "format": "gml",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\original\\os\\HW.gml",
+    "fields": [
+      "featureCode"
+    ],
+    "key": "gml_id",
+    "crs": "EPSG:27700",
+    "title": "OS OpenMap Local HW",
+    "source_url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=HW&format=GML&subformat=3&redirect",
+    "license": "OS OpenData / Open Government Licence; see downloaded package licence.txt",
+    "category": "featureCode",
+    "purpose": "Building first-layer geometry after repair/reprojection versus original; transformation consistency.",
+    "sha256": "3680266358488582aaa4bad76845ab1e6ec689eb3f273acd9a41a00b59fd5fae",
+    "bytes": 291714
+  },
+  {
+    "id": "nhc_wind_kmz",
+    "format": "kmz",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\downloads\\nhc_wind.kmz",
+    "fields": [
+      "Name"
+    ],
+    "key": "Name",
+    "crs": "EPSG:32620",
+    "category": "Name",
+    "title": "nhc_wind",
+    "source_url": "https://www.nhc.noaa.gov/gis/examples/AL112017_forecastradii_020adv.kmz",
+    "license": "NOAA/NHC public data; source attribution retained",
+    "purpose": "2017 Irma advisory #20 forecast polygons; transformation consistency, not forecast accuracy.",
+    "sha256": "d9a8cff85460c501a676182b432725bf299d1df5db08717d5198c66efa8e9985",
+    "bytes": 61690
+  },
+  {
+    "id": "wb_population_xls",
+    "format": "xls",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\original\\worldbank\\wb_population.xls",
+    "fields": [
+      "2020",
+      "2021"
+    ],
+    "key": "Country Code",
+    "title": "World Bank SP.POP.TOTL",
+    "source_url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?downloadformat=excel",
+    "license": "World Bank datasets generally CC BY 4.0; indicator sources and exceptions apply",
+    "layout": {
+      "sheetName": "Data",
+      "headerRow": 4,
+      "firstDataRow": 5,
+      "usecols": "A:B,BM:BN"
+    },
+    "purpose": "2020 versus 2021 population values across country and aggregate rows; no independent accuracy or GWR claim.",
+    "sha256": "b87de81bdcf433294090f8d55d25e08271fd23f98d09abe1522b652bc13e3c71",
+    "bytes": 264704
+  },
+  {
+    "id": "uk_energy_xlsm",
+    "format": "xlsm",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\downloads\\energy_2006_2019.xlsm",
+    "fields": [
+      "2007",
+      "2008"
+    ],
+    "key": "NUTS4 (found in 2005 data)",
+    "title": "UK sub-national energy",
+    "source_url": "https://assets.publishing.service.gov.uk/media/61c36a48e90e07196d2b8373/Sub-national_electricity_and_gas_consumption_statistics_analysis_tool_2006-2019.xlsm",
+    "license": "UK Open Government Licence; workbook attribution retained",
+    "layout": {
+      "sheetName": "Raw Data",
+      "headerRow": 5,
+      "firstDataRow": 8,
+      "usecols": "A,E,G:H"
+    },
+    "purpose": "Domestic electricity meter counts, 2007 versus 2008; includes historic boundary changes and aggregate rows.",
+    "sha256": "24de6e22020cf34a4fd4a5feac689aa44003584a96e0871353b4f66029cbae7d",
+    "bytes": 1884355
+  },
+  {
+    "id": "uk_transport_xlsm",
+    "format": "xlsm",
+    "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\downloads\\tag_data_book.xlsm",
+    "fields": [
+      "Perceived",
+      "Market"
+    ],
+    "key": "Mode",
+    "title": "UK DfT TAG data book",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6a576e102f6185941a9a6569/tag-data-book-v2-03.xlsm",
+    "license": "UK Open Government Licence; workbook attribution retained",
+    "layout": {
+      "sheetName": "A1.3.1",
+      "headerRow": 26,
+      "firstDataRow": 28,
+      "lastDataRow": 42,
+      "usecols": "A,E:F"
+    },
+    "purpose": "Working-time perceived versus market costs by travel mode, cached values; tax conversion creates a definitional relationship, not independent evidence.",
+    "sha256": "d5a24066dd11bff9effb173e9a1d3fba0fbc174831b5a29a7c84141e75556108",
+    "bytes": 6025933
+  }
+]

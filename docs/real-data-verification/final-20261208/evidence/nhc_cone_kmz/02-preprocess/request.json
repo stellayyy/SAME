@@ -1,0 +1,13 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "dd9b1c7bfc6c6baae13b"
+    ],
+    "outputName": "nhc_cone_kmz_1",
+    "fields": [
+      "stormName"
+    ]
+  }
+}

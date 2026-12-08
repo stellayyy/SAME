@@ -1,0 +1,142 @@
+[
+  {
+    "name": "key_join_atlanta",
+    "status": "fail",
+    "error": "AssertionError('未知的预处理操作 / Unsupported preprocessing operation')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 12, in record\n    try: details=fn();r=dict(name=name,status='pass',details=details)\n                 ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 20, in paired\n    for i,s in enumerate(sources):filtered.append(exp.pp('paired_'+city+'_'+str(i),'缺失值过滤',[s],fields=[c['fields'][i]])['data'][0])\n                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 89, in pp\n    return self.call(case,'preprocess',dict(task=dict(tool=tool,dataIds=[s['id'] for s in sources],outputName=case+'_'+str(self.steps.get(case,0)),**options)))\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 73, in call\n    require('error' not in result,str(result.get('error')))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 24, in require\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 未知的预处理操作 / Unsupported preprocessing operation\n",
+    "seconds": 2.254
+  },
+  {
+    "name": "key_join_houston",
+    "status": "fail",
+    "error": "AssertionError('未知的预处理操作 / Unsupported preprocessing operation')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 12, in record\n    try: details=fn();r=dict(name=name,status='pass',details=details)\n                 ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 20, in paired\n    for i,s in enumerate(sources):filtered.append(exp.pp('paired_'+city+'_'+str(i),'缺失值过滤',[s],fields=[c['fields'][i]])['data'][0])\n                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 89, in pp\n    return self.call(case,'preprocess',dict(task=dict(tool=tool,dataIds=[s['id'] for s in sources],outputName=case+'_'+str(self.steps.get(case,0)),**options)))\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 73, in call\n    require('error' not in result,str(result.get('error')))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 24, in require\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 未知的预处理操作 / Unsupported preprocessing operation\n",
+    "seconds": 0.802
+  },
+  {
+    "name": "kml_bandwidth_search",
+    "status": "pass",
+    "details": {
+      "run": "20261208-205941-5a1613",
+      "selected_bandwidth": 40,
+      "curve": [
+        {
+          "bandwidth": 30,
+          "aicc": 505.3029,
+          "r2": 0.5555,
+          "local_r2_median": 0.5372,
+          "coefficient_median": 0.6989,
+          "residual_rmse": 3.2118,
+          "stud_residual_median": -0.0121
+        },
+        {
+          "bandwidth": 35,
+          "aicc": 502.6528,
+          "r2": 0.5346,
+          "local_r2_median": 0.507,
+          "coefficient_median": 0.7051,
+          "residual_rmse": 3.2864,
+          "stud_residual_median": 0.0206
+        },
+        {
+          "bandwidth": 40,
+          "aicc": 501.7342,
+          "r2": 0.5114,
+          "local_r2_median": 0.4891,
+          "coefficient_median": 0.707,
+          "residual_rmse": 3.3671,
+          "stud_residual_median": 0.0229
+        }
+      ],
+      "metrics": {
+        "samples": 90,
+        "dropped": 0,
+        "r2": 0.431318310797369,
+        "lrmse_median": "4.2902",
+        "local_r2_median": "0.4891",
+        "local_corr_median": "0.6474",
+        "coefficient_median": "0.7070"
+      }
+    },
+    "seconds": 10.955
+  },
+  {
+    "name": "excel_structure_wb_population_xls",
+    "status": "pass",
+    "details": {
+      "rows": 266,
+      "fields": [
+        "Country Name",
+        "Country Code",
+        "2020",
+        "2021"
+      ],
+      "layout": {
+        "sheetName": "Data",
+        "headerRow": 4,
+        "firstDataRow": 5,
+        "usecols": "A:B,BM:BN"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 1.811
+  },
+  {
+    "name": "excel_structure_uk_energy_xlsm",
+    "status": "pass",
+    "details": {
+      "rows": 458,
+      "fields": [
+        "NUTS4 (found in 2005 data)",
+        "LA",
+        "2007",
+        "2008"
+      ],
+      "layout": {
+        "sheetName": "Raw Data",
+        "headerRow": 5,
+        "firstDataRow": 8,
+        "usecols": "A,E,G:H"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 4.884
+  },
+  {
+    "name": "excel_structure_uk_transport_xlsm",
+    "status": "pass",
+    "details": {
+      "rows": 15,
+      "fields": [
+        "Mode",
+        "Perceived",
+        "Market"
+      ],
+      "layout": {
+        "sheetName": "A1.3.1",
+        "headerRow": 26,
+        "firstDataRow": 28,
+        "lastDataRow": 42,
+        "usecols": "A,E:F"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 23.988
+  },
+  {
+    "name": "excel_invalid_ranges",
+    "status": "pass",
+    "details": {
+      "rejected": [
+        "数据起始行必须在表头之后，结束行不得早于起始行 / Invalid table row range",
+        "表头行必须是有效的 Excel 行号 / Invalid Excel row number",
+        "列范围请使用 Excel 字母，例如 A:D 或 A,C:F / Invalid Excel column range",
+        "数据起始行必须在表头之后，结束行不得早于起始行 / Invalid table row range"
+      ]
+    },
+    "seconds": 0.0
+  }
+]

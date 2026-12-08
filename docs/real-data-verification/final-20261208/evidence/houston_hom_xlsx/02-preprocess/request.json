@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "46765649050b5851110d"
+    ],
+    "outputName": "houston_hom_xlsx_1",
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ]
+  }
+}

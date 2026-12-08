@@ -1,0 +1,32 @@
+{
+  "message": "矢量修复完成：修复 0 个无效几何，移除 0 个空值和 0 个空几何，输出 3 个要素。",
+  "message_en": "Geometry repair complete: repaired 0 invalid geometries, removed 0 null and 0 empty geometries, retained 3 features.",
+  "data": [
+    {
+      "id": "3c99039dc6ccd67a6d4f",
+      "name": "os_HW_gml_2_af9ccefa.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\data\\geometry\\os_HW_gml_2_af9ccefa.gpkg",
+      "kind": "geometry",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "gml_id",
+        "featureCode"
+      ],
+      "extent": "181115.8400, 1032267.1200 ~ 181761.5300, 1032365.1200",
+      "unit": "EPSG:27700 · OSGB36 / British National Grid",
+      "crs": "EPSG:27700 · OSGB36 / British National Grid",
+      "records": "3 要素",
+      "preview": [],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "repaired_geometries": 0,
+    "null_geometries_removed": 0,
+    "empty_geometries_removed": 0,
+    "retained_features": 3,
+    "removed_features": 0
+  }
+}

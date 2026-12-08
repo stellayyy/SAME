@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "21fdcdf6351091b386b8"
+    ],
+    "outputName": "atlanta_hom_gpkg_3",
+    "targetCrs": "EPSG:26916"
+  }
+}

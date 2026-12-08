@@ -1,0 +1,16 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "表格结构整理",
+    "dataIds": [
+      "9568d7f1af7520591b37"
+    ],
+    "outputName": "wb_population_xls_1",
+    "tableLayout": {
+      "sheetName": "Data",
+      "headerRow": 4,
+      "firstDataRow": 5,
+      "usecols": "A:B,BM:BN"
+    }
+  }
+}

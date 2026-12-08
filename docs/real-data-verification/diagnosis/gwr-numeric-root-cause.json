@@ -1,0 +1,6 @@
+{
+  "cause": "KML ExtendedData numeric attributes are character strings in R; gwss requires numeric matrix arguments.",
+  "evidence": "numeric-type-control.json: unchanged geometry and numeric values; 90 valid rows; gwss fails before coercion, succeeds after coercion.",
+  "fix": "Convert selected fields to numeric and replace nonfinite values with NA before complete-case filtering in both R entrypoints.",
+  "risk": "Nonnumeric selected values are excluded; dropped count is returned. Other attributes and source files are untouched."
+}

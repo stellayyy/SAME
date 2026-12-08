@@ -1,0 +1,10 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "e942f1b07d9b9238191e"
+    ],
+    "outputName": "atlanta_hom_gpkg_2"
+  }
+}

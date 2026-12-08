@@ -1,0 +1,44 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "nhc_cone_kmz_geometry",
+    "name": "nhc_cone_kmz · geometry",
+    "kind": "geometry",
+    "dataIds": [
+      "dd9b1c7bfc6c6baae13b",
+      "79617264fa8a016bbc7a"
+    ],
+    "fields": [
+      "stormName",
+      "stormName"
+    ],
+    "selected": [
+      "matched_pairs",
+      "a_match_rate",
+      "b_match_rate",
+      "median_polygon_iou",
+      "median_centroid_distance_m",
+      "median_abs_relative_area_error",
+      "median_abs_relative_perimeter_error",
+      "gw_polygon_iou"
+    ],
+    "outputs": [
+      "figures"
+    ],
+    "geometry": {
+      "mappings": [
+        {
+          "enabled": true,
+          "a_value": "Irma",
+          "b_value": "Irma",
+          "label": "Irma"
+        }
+      ],
+      "crs": "EPSG:32620",
+      "thresholds": "0.1,0.5,0.9",
+      "minimumArea": 0,
+      "bandwidth": 500000,
+      "radius": 3
+    }
+  }
+}

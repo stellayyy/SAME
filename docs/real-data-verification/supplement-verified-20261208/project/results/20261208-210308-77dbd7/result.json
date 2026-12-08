@@ -1,0 +1,116 @@
+{
+  "status": "success",
+  "engine": "属性信息交叉验证 / Python",
+  "metrics": {
+    "samples": 52,
+    "dropped": 0,
+    "me": 1.5804614615384613,
+    "mae": 3.173374576923077,
+    "mse": 16.602122720703044,
+    "rmse": 4.074570249818138,
+    "mre": 0.44863288481647573,
+    "r2": 0.24536745430618837,
+    "slope": 0.4654508639229821,
+    "intercept": 6.048121823249309,
+    "pearson": 0.4953457926602269
+  },
+  "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+  "diagnostics": {},
+  "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\.runtime\\analysis_result.json",
+  "local_values": [],
+  "local_columns": {},
+  "pairwise_metrics": {
+    "reference_Y__vs__comparison_X": {
+      "samples": 52,
+      "dropped": 0,
+      "me": 1.5804614615384613,
+      "mae": 3.173374576923077,
+      "mse": 16.602122720703044,
+      "rmse": 4.074570249818138,
+      "mre": 0.44863288481647573,
+      "r2": 0.24536745430618837,
+      "slope": 0.4654508639229821,
+      "intercept": 6.048121823249309,
+      "pearson": 0.4953457926602269
+    }
+  },
+  "raster_names": [],
+  "raster_display_names": [],
+  "local_statistics": {},
+  "output_shp": "",
+  "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7",
+  "artifacts": {
+    "reference_Y__vs__comparison_X__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\scatter_1.png",
+    "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\global_metrics.json",
+    "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\scatter_1.png",
+    "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\report.html"
+  },
+  "pairs": [
+    {
+      "key": "reference_Y__vs__comparison_X",
+      "label": "reference_Y ~ comparison_X",
+      "y": "reference_Y",
+      "x": "comparison_X"
+    }
+  ],
+  "metrics_by_pair": {
+    "reference_Y__vs__comparison_X": {
+      "samples": 52,
+      "dropped": 0,
+      "me": 1.5804614615384613,
+      "mae": 3.173374576923077,
+      "mse": 16.602122720703044,
+      "rmse": 4.074570249818138,
+      "mre": 0.44863288481647573,
+      "r2": 0.24536745430618837,
+      "slope": 0.4654508639229821,
+      "intercept": 6.048121823249309,
+      "pearson": 0.4953457926602269
+    }
+  },
+  "shp_by_pair": {},
+  "figures_by_pair": {
+    "reference_Y__vs__comparison_X": {
+      "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\scatter_1.png"
+    }
+  },
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "r2",
+      "pearson",
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "slope",
+      "intercept"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7",
+    "write_scatter_plot": true,
+    "write_figures": false,
+    "write_error_histogram": false,
+    "write_local_r2_histogram": false,
+    "write_coefficient_histogram": false,
+    "write_local_maps": false,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210308-77dbd7\\paired_attributes.csv",
+    "variables": [
+      "reference_Y",
+      "comparison_X"
+    ],
+    "join_summary": {
+      "reference_rows": 52,
+      "comparison_rows": 52,
+      "matched": 52,
+      "unmatched_reference": 0,
+      "unmatched_comparison": 0
+    },
+    "coordinate_x": "coord_",
+    "coordinate_y": "coord_",
+    "coordinate_crs": "",
+    "gwr_enabled": false
+  }
+}

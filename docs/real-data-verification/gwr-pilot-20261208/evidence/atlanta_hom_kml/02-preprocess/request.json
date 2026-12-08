@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\gwr-pilot-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "dda97783e6c1157c420c"
+    ],
+    "outputName": "atlanta_hom_kml_1",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ]
+  }
+}

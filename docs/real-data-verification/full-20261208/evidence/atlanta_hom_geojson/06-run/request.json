@@ -1,0 +1,68 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_geojson_geometry",
+    "name": "atlanta_hom_geojson · geometry",
+    "kind": "geometry",
+    "dataIds": [
+      "236e93657de43e9d82ac",
+      "6d9d0f1906926f9eb0db"
+    ],
+    "fields": [
+      "STATE_NAME",
+      "STATE_NAME"
+    ],
+    "selected": [
+      "matched_pairs",
+      "a_match_rate",
+      "b_match_rate",
+      "median_polygon_iou",
+      "median_centroid_distance_m",
+      "median_abs_relative_area_error",
+      "median_abs_relative_perimeter_error",
+      "gw_polygon_iou"
+    ],
+    "outputs": [
+      "figures"
+    ],
+    "geometry": {
+      "mappings": [
+        {
+          "enabled": true,
+          "a_value": "Alabama",
+          "b_value": "Alabama",
+          "label": "Alabama"
+        },
+        {
+          "enabled": true,
+          "a_value": "Georgia",
+          "b_value": "Georgia",
+          "label": "Georgia"
+        },
+        {
+          "enabled": true,
+          "a_value": "North Carolina",
+          "b_value": "North Carolina",
+          "label": "North Carolina"
+        },
+        {
+          "enabled": true,
+          "a_value": "South Carolina",
+          "b_value": "South Carolina",
+          "label": "South Carolina"
+        },
+        {
+          "enabled": true,
+          "a_value": "Tennessee",
+          "b_value": "Tennessee",
+          "label": "Tennessee"
+        }
+      ],
+      "crs": "EPSG:26916",
+      "thresholds": "0.1,0.5,0.9",
+      "minimumArea": 0,
+      "bandwidth": 500000,
+      "radius": 3
+    }
+  }
+}

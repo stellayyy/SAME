@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\gwr-pilot-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "a453f15b5edb711c8092"
+    ],
+    "outputName": "atlanta_hom_kml_3",
+    "targetCrs": "EPSG:26916"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "message": "表格结构整理完成：保留 15 条、3 个字段；公式使用已缓存的值。",
+  "message_en": "Extracted 15 rows and 3 fields using cached formula values.",
+  "data": [
+    {
+      "id": "2c2878453ed3c3130bc8",
+      "name": "uk_transport_xlsm_1_495934fd.csv",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\uk_transport_xlsm_1_495934fd.csv",
+      "kind": "attribute",
+      "format": "CSV",
+      "source": "本地导入",
+      "fields": [
+        "Mode",
+        "Perceived",
+        "Market"
+      ],
+      "extent": "表格数据",
+      "unit": "属性数据无 CRS",
+      "crs": "属性数据无 CRS",
+      "records": "15 条",
+      "preview": [
+        {
+          "Mode": "Car driver",
+          "Perceived": "23.167548205939525",
+          "Market": "27.56938236506803"
+        },
+        {
+          "Mode": "Car passenger",
+          "Perceived": "23.167548205939525",
+          "Market": "27.56938236506803"
+        },
+        {
+          "Mode": "LGV Freight (driver or passenger)",
+          "Perceived": "22.75630379621088",
+          "Market": "27.08000151749094"
+        },
+        {
+          "Mode": "LGV Services (driver or passenger)",
+          "Perceived": "20.726209577001462",
+          "Market": "24.664189396631745"
+        },
+        {
+          "Mode": "OGV (driver or passenger)",
+          "Perceived": "86.47554677096478",
+          "Market": "102.9059006574481"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "source_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\tag_data_book.xlsm",
+    "table_layout": {
+      "sheetName": "A1.3.1",
+      "headerRow": 26,
+      "firstDataRow": 28,
+      "lastDataRow": 42,
+      "usecols": "A,E:F"
+    },
+    "retained_rows": 15,
+    "fields": [
+      "Mode",
+      "Perceived",
+      "Market"
+    ],
+    "macros_executed": false,
+    "formulas_recalculated": false
+  }
+}

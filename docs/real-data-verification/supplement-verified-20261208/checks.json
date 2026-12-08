@@ -1,0 +1,163 @@
+[
+  {
+    "name": "key_join_atlanta",
+    "status": "pass",
+    "details": {
+      "run": "20261208-210303-6f5819",
+      "join": {
+        "reference_rows": 90,
+        "comparison_rows": 90,
+        "matched": 90,
+        "unmatched_reference": 0,
+        "unmatched_comparison": 0
+      },
+      "metrics": {
+        "samples": 90,
+        "dropped": 0,
+        "me": 1.5313313666666666,
+        "mae": 3.404257188888889,
+        "mse": 18.80675898038232,
+        "rmse": 4.336676028986062,
+        "mre": 0.4770639790716914,
+        "r2": 0.431318310797369,
+        "slope": 0.6364935185606432,
+        "intercept": 5.048459273884418,
+        "pearson": 0.6567482857209216
+      }
+    },
+    "seconds": 6.509
+  },
+  {
+    "name": "key_join_houston",
+    "status": "fail",
+    "error": "AssertionError('Joined RMSE mismatch')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 12, in record\n    try: details=fn();r=dict(name=name,status='pass',details=details)\n                 ~~^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_supplement.py\", line 24, in paired\n    require(math.isclose(float(m['rmse']),float(((expected.iloc[:,0]-expected.iloc[:,1])**2).mean()**.5),rel_tol=1e-9),'Joined RMSE mismatch')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_real_workflow.py\", line 24, in require\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Joined RMSE mismatch\n",
+    "seconds": 5.179
+  },
+  {
+    "name": "kml_bandwidth_search",
+    "status": "pass",
+    "details": {
+      "run": "20261208-210313-034ff3",
+      "selected_bandwidth": 40,
+      "curve": [
+        {
+          "bandwidth": 30,
+          "aicc": 505.3029,
+          "r2": 0.5555,
+          "local_r2_median": 0.5372,
+          "coefficient_median": 0.6989,
+          "residual_rmse": 3.2118,
+          "stud_residual_median": -0.0121
+        },
+        {
+          "bandwidth": 35,
+          "aicc": 502.6528,
+          "r2": 0.5346,
+          "local_r2_median": 0.507,
+          "coefficient_median": 0.7051,
+          "residual_rmse": 3.2864,
+          "stud_residual_median": 0.0206
+        },
+        {
+          "bandwidth": 40,
+          "aicc": 501.7342,
+          "r2": 0.5114,
+          "local_r2_median": 0.4891,
+          "coefficient_median": 0.707,
+          "residual_rmse": 3.3671,
+          "stud_residual_median": 0.0229
+        }
+      ],
+      "metrics": {
+        "samples": 90,
+        "dropped": 0,
+        "r2": 0.431318310797369,
+        "coefficient_median": "0.7070",
+        "local_corr_median": "0.6474",
+        "local_r2_median": "0.4891",
+        "lrmse_median": "4.2902"
+      }
+    },
+    "seconds": 10.463
+  },
+  {
+    "name": "excel_structure_wb_population_xls",
+    "status": "pass",
+    "details": {
+      "rows": 266,
+      "fields": [
+        "Country Name",
+        "Country Code",
+        "2020",
+        "2021"
+      ],
+      "layout": {
+        "sheetName": "Data",
+        "headerRow": 4,
+        "firstDataRow": 5,
+        "usecols": "A:B,BM:BN"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 1.829
+  },
+  {
+    "name": "excel_structure_uk_energy_xlsm",
+    "status": "pass",
+    "details": {
+      "rows": 458,
+      "fields": [
+        "NUTS4 (found in 2005 data)",
+        "LA",
+        "2007",
+        "2008"
+      ],
+      "layout": {
+        "sheetName": "Raw Data",
+        "headerRow": 5,
+        "firstDataRow": 8,
+        "usecols": "A,E,G:H"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 4.998
+  },
+  {
+    "name": "excel_structure_uk_transport_xlsm",
+    "status": "pass",
+    "details": {
+      "rows": 15,
+      "fields": [
+        "Mode",
+        "Perceived",
+        "Market"
+      ],
+      "layout": {
+        "sheetName": "A1.3.1",
+        "headerRow": 26,
+        "firstDataRow": 28,
+        "lastDataRow": 42,
+        "usecols": "A,E:F"
+      },
+      "default_columns_consistent": true,
+      "source_unchanged": true
+    },
+    "seconds": 24.749
+  },
+  {
+    "name": "excel_invalid_ranges",
+    "status": "pass",
+    "details": {
+      "rejected": [
+        "数据起始行必须在表头之后，结束行不得早于起始行 / Invalid table row range",
+        "表头行必须是有效的 Excel 行号 / Invalid Excel row number",
+        "列范围请使用 Excel 字母，例如 A:D 或 A,C:F / Invalid Excel column range",
+        "数据起始行必须在表头之后，结束行不得早于起始行 / Invalid table row range"
+      ]
+    },
+    "seconds": 0.0
+  }
+]

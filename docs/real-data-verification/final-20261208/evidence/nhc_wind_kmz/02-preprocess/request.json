@@ -1,0 +1,13 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "5e3fdecc8b95e59b1c38"
+    ],
+    "outputName": "nhc_wind_kmz_1",
+    "fields": [
+      "Name"
+    ]
+  }
+}

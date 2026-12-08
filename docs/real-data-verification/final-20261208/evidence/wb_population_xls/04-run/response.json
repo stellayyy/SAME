@@ -1,0 +1,171 @@
+{
+  "id": "20261208-210512-47b398",
+  "taskId": "wb_population_xls_global",
+  "taskName": "wb_population_xls · global",
+  "kind": "attribute",
+  "dataNames": [
+    "wb_population_xls_2_eaa71758",
+    "wb_population_xls_2_eaa71758"
+  ],
+  "selected": [
+    "me",
+    "mae",
+    "mse",
+    "rmse",
+    "mre",
+    "r2",
+    "slope",
+    "intercept",
+    "pearson",
+    "spearman"
+  ],
+  "createdAt": "2026-12-08T21:05:14",
+  "preview": false,
+  "status": "success",
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398",
+    "write_scatter_plot": true,
+    "write_figures": false,
+    "write_error_histogram": false,
+    "write_local_r2_histogram": false,
+    "write_coefficient_histogram": false,
+    "write_local_maps": false,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\wb_population_xls_2_eaa71758.csv",
+    "variables": [
+      "2020",
+      "2021"
+    ],
+    "coordinate_x": "",
+    "coordinate_y": "",
+    "coordinate_crs": "",
+    "gwr_enabled": false
+  },
+  "result": {
+    "status": "success",
+    "engine": "属性信息交叉验证 / Python",
+    "metrics": {
+      "samples": 265,
+      "dropped": 0,
+      "me": -3186572.9094339623,
+      "mae": 3252542.841509434,
+      "mse": 107812132957038.25,
+      "rmse": 10383262.153920522,
+      "mre": 0.013010527797673784,
+      "r2": 0.9999785640758575,
+      "slope": 0.9912304922826023,
+      "intercept": -347494.16900998354,
+      "pearson": 0.9999892819804908,
+      "spearman": 0.9999561510698818
+    },
+    "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+    "diagnostics": {},
+    "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\.runtime\\analysis_result.json",
+    "local_values": [],
+    "local_columns": {},
+    "pairwise_metrics": {
+      "2020__vs__2021": {
+        "samples": 265,
+        "dropped": 0,
+        "me": -3186572.9094339623,
+        "mae": 3252542.841509434,
+        "mse": 107812132957038.25,
+        "rmse": 10383262.153920522,
+        "mre": 0.013010527797673784,
+        "r2": 0.9999785640758575,
+        "slope": 0.9912304922826023,
+        "intercept": -347494.16900998354,
+        "pearson": 0.9999892819804908,
+        "spearman": 0.9999561510698818
+      }
+    },
+    "raster_names": [],
+    "raster_display_names": [],
+    "local_statistics": {},
+    "output_shp": "",
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398",
+    "artifacts": {
+      "2020__vs__2021__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\scatter_1.png",
+      "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\global_metrics.json",
+      "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\scatter_1.png",
+      "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\report.html"
+    },
+    "pairs": [
+      {
+        "key": "2020__vs__2021",
+        "label": "2020 ~ 2021",
+        "y": "2020",
+        "x": "2021"
+      }
+    ],
+    "metrics_by_pair": {
+      "2020__vs__2021": {
+        "samples": 265,
+        "dropped": 0,
+        "me": -3186572.9094339623,
+        "mae": 3252542.841509434,
+        "mse": 107812132957038.25,
+        "rmse": 10383262.153920522,
+        "mre": 0.013010527797673784,
+        "r2": 0.9999785640758575,
+        "slope": 0.9912304922826023,
+        "intercept": -347494.16900998354,
+        "pearson": 0.9999892819804908,
+        "spearman": 0.9999561510698818
+      }
+    },
+    "shp_by_pair": {},
+    "figures_by_pair": {
+      "2020__vs__2021": {
+        "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398\\scatter_1.png"
+      }
+    },
+    "configuration": {
+      "analysis_type": "attribute",
+      "selected_metrics": [
+        "me",
+        "mae",
+        "mse",
+        "rmse",
+        "mre",
+        "r2",
+        "slope",
+        "intercept",
+        "pearson",
+        "spearman"
+      ],
+      "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210512-47b398",
+      "write_scatter_plot": true,
+      "write_figures": false,
+      "write_error_histogram": false,
+      "write_local_r2_histogram": false,
+      "write_coefficient_histogram": false,
+      "write_local_maps": false,
+      "write_difference": false,
+      "write_shp": true,
+      "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\attributes\\wb_population_xls_2_eaa71758.csv",
+      "variables": [
+        "2020",
+        "2021"
+      ],
+      "coordinate_x": "",
+      "coordinate_y": "",
+      "coordinate_crs": "",
+      "gwr_enabled": false
+    }
+  }
+}

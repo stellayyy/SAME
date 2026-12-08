@@ -1,0 +1,118 @@
+{
+  "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\atl_hom.gpkg",
+  "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\atlanta_hom_gpkg_3_83165112.gpkg",
+  "category_field_a": "STATE_NAME",
+  "category_field_b": "STATE_NAME",
+  "category_mappings": [
+    {
+      "enabled": true,
+      "a_value": "Alabama",
+      "b_value": "Alabama",
+      "label": "Alabama"
+    },
+    {
+      "enabled": true,
+      "a_value": "Georgia",
+      "b_value": "Georgia",
+      "label": "Georgia"
+    },
+    {
+      "enabled": true,
+      "a_value": "North Carolina",
+      "b_value": "North Carolina",
+      "label": "North Carolina"
+    },
+    {
+      "enabled": true,
+      "a_value": "South Carolina",
+      "b_value": "South Carolina",
+      "label": "South Carolina"
+    },
+    {
+      "enabled": true,
+      "a_value": "Tennessee",
+      "b_value": "Tennessee",
+      "label": "Tennessee"
+    }
+  ],
+  "projected_crs": "EPSG:26916",
+  "min_area_m2": 0.0,
+  "thresholds": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "a_checks": {
+    "input_features": 90,
+    "processed_features": 90,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "b_checks": {
+    "input_features": 90,
+    "processed_features": 90,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "selected_metrics": [
+    "matched_pairs",
+    "a_match_rate",
+    "b_match_rate",
+    "median_polygon_iou",
+    "median_centroid_distance_m",
+    "median_abs_relative_area_error",
+    "median_abs_relative_perimeter_error",
+    "gw_polygon_iou"
+  ],
+  "compute_gw": true,
+  "categories": [
+    {
+      "label": "Alabama",
+      "a_value": "Alabama",
+      "b_value": "Alabama",
+      "a_features": 11,
+      "b_features": 11,
+      "candidate_pairs": 19
+    },
+    {
+      "label": "Georgia",
+      "a_value": "Georgia",
+      "b_value": "Georgia",
+      "a_features": 76,
+      "b_features": 76,
+      "candidate_pairs": 196
+    },
+    {
+      "label": "North Carolina",
+      "a_value": "North Carolina",
+      "b_value": "North Carolina",
+      "a_features": 1,
+      "b_features": 1,
+      "candidate_pairs": 1
+    },
+    {
+      "label": "South Carolina",
+      "a_value": "South Carolina",
+      "b_value": "South Carolina",
+      "a_features": 1,
+      "b_features": 1,
+      "candidate_pairs": 1
+    },
+    {
+      "label": "Tennessee",
+      "a_value": "Tennessee",
+      "b_value": "Tennessee",
+      "a_features": 1,
+      "b_features": 1,
+      "candidate_pairs": 1
+    }
+  ],
+  "candidate_pairs": 218,
+  "recommended_threshold": 0.1,
+  "elapsed_seconds": 3.4825966358184814,
+  "bandwidth_m": 500000.0
+}

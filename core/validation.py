@@ -105,21 +105,25 @@ def prepare_gwr_parameters(parameters, directory):
     config = dict(parameters)
     source = config.get("shp_path") or config.get("data_path") or ""
     config["shp_path"] = source
-    if Path(source).suffix.lower() != ".csv":
+    suffix = Path(source).suffix.lower()
+    if suffix not in {".csv", ".xlsx", ".xls", ".xlsm"}:
         return config
     import geopandas as gpd
     import pandas as pd
 
-    data = read_attributes(source)
-    frame = pd.DataFrame(data["rows"], columns=data["fields"])
+    if suffix == ".csv":
+        data = read_attributes(source)
+        frame = pd.DataFrame(data["rows"], columns=data["fields"])
+    else:
+        frame = pd.read_excel(source)
     coordinate_x, coordinate_y = config.get("coordinate_x", ""), config.get("coordinate_y", "")
     if not coordinate_x or not coordinate_y or coordinate_x == coordinate_y:
-        raise ValueError("CSV 的 GWR 分析需要两个不同的坐标字段，并指定输入坐标系")
+        raise ValueError("表格 GWR 分析需要两个不同的坐标字段，并指定输入坐标系")
     if not config.get("coordinate_crs"):
-        raise ValueError("请指定 CSV 坐标字段对应的坐标系")
+        raise ValueError("请指定坐标字段对应的坐标系")
     for name in set(config.get("variables", []) + [coordinate_x, coordinate_y]):
         if name not in frame:
-            raise ValueError(f"CSV 中找不到字段：{name}")
+            raise ValueError(f"表格中找不到字段：{name}")
         frame[name] = pd.to_numeric(frame[name], errors="coerce")
     if not np.isfinite(frame[[coordinate_x, coordinate_y]].to_numpy(dtype=float)).all():
         raise ValueError("CSV 坐标字段包含空值或非有限数值，请先清理坐标；不会按行号假造空间位置")

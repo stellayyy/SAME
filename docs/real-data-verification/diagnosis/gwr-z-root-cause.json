@@ -1,0 +1,7 @@
+{
+  "cause": "KML retains XYZ polygon coordinates; sf-to-sp conversion rejects Z/M polygon geometries.",
+  "evidence": "z-dimension-control.json: XYZ conversion fails; XY conversion succeeds; XY coordinates and attributes identical.",
+  "minimal_fix": "Drop Z/M only in the GWR modeling copy before sf-to-sp conversion, in both GWR execution and bandwidth search.",
+  "risk": "Only the planar modeling copy loses Z/M; original/preprocessed files and SHP exports retain Z. Not a 3D GWR model.",
+  "validation": "Rerun original failed bridge request plus KML, 2D and bandwidth-search regression cases."
+}

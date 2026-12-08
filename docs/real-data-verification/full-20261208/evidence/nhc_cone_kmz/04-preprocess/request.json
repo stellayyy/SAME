@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "6a5ab4d64f8bca2652cd"
+    ],
+    "outputName": "nhc_cone_kmz_3",
+    "targetCrs": "EPSG:32620"
+  }
+}

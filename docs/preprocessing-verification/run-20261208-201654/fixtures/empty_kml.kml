@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document id="root_doc">
+    <Schema id="empty_kml.schema">
+      <SimpleField name="unit_id" type="string"/>
+      <SimpleField name="label" type="string"/>
+      <SimpleField name="value_a" type="double"/>
+      <SimpleField name="value_b" type="double"/>
+    </Schema>
+    <Document id="empty_kml">
+      <name>empty_kml</name>
+      <Placemark id="empty_kml.1">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U001</SimpleData>
+            <SimpleData name="label">单元甲</SimpleData>
+            <SimpleData name="value_a">10</SimpleData>
+            <SimpleData name="value_b">12</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116,39,0
+                116.006,39,0
+                116.006,39.006,0
+                116,39.006,0
+                116,39,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.2">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U002</SimpleData>
+            <SimpleData name="label">单元乙</SimpleData>
+            <SimpleData name="value_a">20</SimpleData>
+            <SimpleData name="value_b">22</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116.01,39.01,0
+                116.016,39.01,0
+                116.016,39.016,0
+                116.01,39.016,0
+                116.01,39.01,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.3">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U003</SimpleData>
+            <SimpleData name="label">单元丙</SimpleData>
+            <SimpleData name="value_b">32</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116.02,39,0
+                116.026,39,0
+                116.026,39.006,0
+                116.02,39.006,0
+                116.02,39,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.4">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U004</SimpleData>
+            <SimpleData name="label">   </SimpleData>
+            <SimpleData name="value_a">40</SimpleData>
+            <SimpleData name="value_b">42</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116.03,39.01,0
+                116.036,39.01,0
+                116.036,39.016,0
+                116.03,39.016,0
+                116.03,39.01,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.5">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U005</SimpleData>
+            <SimpleData name="label">单元戊</SimpleData>
+            <SimpleData name="value_a">50</SimpleData>
+            <SimpleData name="value_b">52</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116.04,39,0
+                116.046,39,0
+                116.046,39.006,0
+                116.04,39.006,0
+                116.04,39,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.6">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U006</SimpleData>
+            <SimpleData name="label">单元己</SimpleData>
+            <SimpleData name="value_a">60</SimpleData>
+            <SimpleData name="value_b">62</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                116.05,39.01,0
+                116.056,39.01,0
+                116.056,39.016,0
+                116.05,39.016,0
+                116.05,39.01,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="empty_kml.7">
+        <ExtendedData>
+          <SchemaData schemaUrl="#empty_kml.schema">
+            <SimpleData name="unit_id">U007</SimpleData>
+            <SimpleData name="label">单元庚</SimpleData>
+            <SimpleData name="value_a">70</SimpleData>
+            <SimpleData name="value_b">72</SimpleData>
+          </SchemaData>
+        </ExtendedData>
+      </Placemark>
+    </Document>
+  </Document>
+</kml>

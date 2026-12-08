@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "houston_hom_shp_global",
+    "name": "houston_hom_shp · global",
+    "kind": "attribute",
+    "dataIds": [
+      "6b7a586216e0f90d1fea",
+      "6b7a586216e0f90d1fea"
+    ],
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

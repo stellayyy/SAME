@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "atlanta_hom_shp_global",
+    "name": "atlanta_hom_shp · global",
+    "kind": "attribute",
+    "dataIds": [
+      "befbd91b0ca085b0fc06",
+      "befbd91b0ca085b0fc06"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

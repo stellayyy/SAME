@@ -1,0 +1,14 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "9030491b07e484fc1e61"
+    ],
+    "outputName": "houston_hom_geojson_1",
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ]
+  }
+}

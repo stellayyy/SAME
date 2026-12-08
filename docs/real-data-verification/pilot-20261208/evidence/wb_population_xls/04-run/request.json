@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "id": "wb_population_xls_global",
+    "name": "wb_population_xls · global",
+    "kind": "attribute",
+    "dataIds": [
+      "e62a3493ee4c12d56d23",
+      "e62a3493ee4c12d56d23"
+    ],
+    "fields": [
+      "2020",
+      "2021"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

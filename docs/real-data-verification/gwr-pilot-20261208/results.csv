@@ -1,0 +1,2 @@
+﻿case,format,title,status,raw_rows,normalized_rows,final_rows,seconds,global_run,geometry_run,gwr_run,error
+atlanta_hom_kml,kml,atlanta_hom,fail,90,,,17.013,20261208-204943-7c6084,20261208-204938-dd6ee7,,"AssertionError(""算法执行失败: error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions"")"

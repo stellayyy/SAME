@@ -1,0 +1,17 @@
+[
+  {
+    "file": "states.gml",
+    "url": "https://ahocevar.com/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=topp:states&outputFormat=GML2",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "file": "countries.gml",
+    "url": "https://ahocevar.com/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ne:ne_10m_admin_0_countries&outputFormat=GML2",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "file": "state_population.xls",
+    "url": "https://www2.census.gov/programs-surveys/popest/tables/2000-2010/intercensal/state/st-est00int-01.xls",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  }
+]

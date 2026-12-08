@@ -1,0 +1,56 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "nhc_wind_kmz_geometry",
+    "name": "nhc_wind_kmz · geometry",
+    "kind": "geometry",
+    "dataIds": [
+      "ddfa56e2ea1be23ff0ca",
+      "3a6eafa224e89f40b352"
+    ],
+    "fields": [
+      "Name",
+      "Name"
+    ],
+    "selected": [
+      "matched_pairs",
+      "a_match_rate",
+      "b_match_rate",
+      "median_polygon_iou",
+      "median_centroid_distance_m",
+      "median_abs_relative_area_error",
+      "median_abs_relative_perimeter_error",
+      "gw_polygon_iou"
+    ],
+    "outputs": [
+      "figures"
+    ],
+    "geometry": {
+      "mappings": [
+        {
+          "enabled": true,
+          "a_value": "34",
+          "b_value": "34",
+          "label": "34"
+        },
+        {
+          "enabled": true,
+          "a_value": "50",
+          "b_value": "50",
+          "label": "50"
+        },
+        {
+          "enabled": true,
+          "a_value": "64",
+          "b_value": "64",
+          "label": "64"
+        }
+      ],
+      "crs": "EPSG:32620",
+      "thresholds": "0.1,0.5,0.9",
+      "minimumArea": 0,
+      "bandwidth": 500000,
+      "radius": 3
+    }
+  }
+}

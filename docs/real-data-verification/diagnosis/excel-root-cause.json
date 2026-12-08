@@ -1,0 +1,42 @@
+{
+  "observed": "Excel preview reads active sheet; preprocessing reads first sheet, both assume first row is header.",
+  "file": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\downloads\\energy_2006_2019.xlsm",
+  "default_analysis_fields": [
+    "Unnamed: 0",
+    "Unnamed: 1",
+    "Unnamed: 2",
+    "Unnamed: 3",
+    "Unnamed: 4",
+    "Unnamed: 5",
+    "Unnamed: 6",
+    "Unnamed: 7",
+    "Unnamed: 8",
+    "Unnamed: 9",
+    "Unnamed: 10",
+    "Unnamed: 11"
+  ],
+  "preview_fields": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "active_sheet_fields_match_analysis": false,
+  "cheapest_control": {
+    "sheet_name": "Raw Data",
+    "header_row_1based": 5,
+    "data_start_row_1based": 8,
+    "usecols": "A,E,G:H",
+    "numeric_rows_2007_2008": 437
+  },
+  "plan_1": "Add explicit workbook table extraction; unify default Excel reads to first sheet; do not guess headers or execute macros.",
+  "risk": "Wrong user-chosen rows/columns can change meaning; retain extraction parameters and source file. Formula values are cached, not recalculated."
+}

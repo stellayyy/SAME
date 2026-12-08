@@ -1,0 +1,10 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "f9e4a48524e60086b172"
+    ],
+    "outputName": "atlanta_hom_shp_2"
+  }
+}

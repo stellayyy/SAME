@@ -1,0 +1,12 @@
+{
+  "HR8187__vs__HR9195": {
+    "samples": 52,
+    "dropped": 0,
+    "r2": 0.24536745946688543,
+    "pearson": 0.4953457978694131,
+    "lrmse_median": "4.1554",
+    "local_corr_median": "0.4856",
+    "coefficient_median": "0.5108",
+    "local_r2_median": "0.3741"
+  }
+}

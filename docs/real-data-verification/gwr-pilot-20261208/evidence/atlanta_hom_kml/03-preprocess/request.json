@@ -1,0 +1,10 @@
+{
+  "project": "docs\\real-data-verification\\gwr-pilot-20261208\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "85c0793b542e0788a15a"
+    ],
+    "outputName": "atlanta_hom_kml_2"
+  }
+}

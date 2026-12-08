@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv as _csv
 import io
 import json as _json
+import math
 import re
 import sqlite3
 import struct
@@ -55,6 +56,15 @@ _DBF_TYPES = {
     "L": "逻辑", "M": "备注", "I": "整数", "B": "双精度",
 }
 
+_VECTOR_SUFFIXES = {".shp", ".gpkg", ".geojson", ".json", ".kml", ".kmz", ".gml"}
+
+
+def read_vector_frame(path: str | Path, layer: str | None = None):
+    """Read one vector layer through the installed GDAL/GeoPandas drivers."""
+    import geopandas as gpd
+
+    return gpd.read_file(path, layer=layer)
+
 
 def read_metadata(path: str) -> dict[str, Any]:
     """读取数据文件的真实元数据。任何异常都降级为 fallback，不向上抛。"""
@@ -70,12 +80,13 @@ def read_metadata(path: str) -> dict[str, Any]:
         if suffix in {".xlsx", ".xlsm"}:
             return _read_excel(file_path)
         if suffix == ".xls":
-            return _base("表格数据", "属性数据无 CRS", "-", "xls",
-                         warnings=["旧版 .xls 需安装 xlrd 或 pandas 后读取"])
+            return _read_legacy_excel(file_path)
         if suffix == ".shp":
             return _read_shapefile(file_path)
         if suffix == ".gpkg":
             return _read_geopackage(file_path)
+        if suffix in {".kml", ".kmz", ".gml"}:
+            return _read_vector_metadata(file_path, suffix[1:])
         if suffix in {".tif", ".tiff"}:
             return _read_raster(file_path)
         if suffix in {".img"}:
@@ -86,6 +97,39 @@ def read_metadata(path: str) -> dict[str, Any]:
     except Exception as exc:  # noqa: BLE001 - 读取失败不应拖垮导入流程
         return _base("待读取", "待识别", "-", "fallback", warnings=[f"读取失败：{exc}"])
     return _base("待识别", "待识别", "-", "fallback", warnings=["暂不支持的文件格式"])
+
+
+def _read_legacy_excel(path: Path) -> dict[str, Any]:
+    try:
+        import pandas as pd
+        frame = pd.read_excel(path)
+        rows = frame.where(frame.notna(), None).to_dict(orient="records")
+        preview = [{str(key): _truncate(value) for key, value in row.items()} for row in rows[:PREVIEW_ROWS]]
+        return _base("表格数据", "属性数据无 CRS", f"{len(frame):,} 条", "xls",
+                     fields=[str(name) for name in frame.columns], row_count=len(frame), preview=preview)
+    except ImportError:
+        return _base("表格数据", "属性数据无 CRS", "-", "xls", warnings=["旧版 .xls 读取需安装 xlrd"])
+
+
+def _read_vector_metadata(path: Path, reader: str) -> dict[str, Any]:
+    frame = read_vector_frame(path)
+    if not hasattr(frame, "geometry"):
+        raise ValueError("矢量文件没有几何列")
+    attributes = frame.drop(columns=[frame.geometry.name])
+    fields = [str(name) for name in attributes.columns]
+    preview = [
+        {str(key): _truncate(value) for key, value in row.items()}
+        for row in attributes.head(PREVIEW_ROWS).to_dict(orient="records")
+    ]
+    bounds = frame.total_bounds
+    extent = "无有效几何" if not len(frame) or not all(math.isfinite(float(value)) for value in bounds) else (
+        f"{bounds[0]:.4f}, {bounds[1]:.4f} ~ {bounds[2]:.4f}, {bounds[3]:.4f}"
+    )
+    geometry_types = sorted(str(value) for value in frame.geometry.geom_type.dropna().unique())
+    crs = str(frame.crs) if frame.crs else "无坐标系定义"
+    return _base(extent, crs, f"{len(frame):,} 要素", reader,
+                 fields=fields, row_count=len(frame),
+                 geometry_type="、".join(geometry_types), preview=preview)
 
 
 # --------------------------------------------------------------------------- #
@@ -314,24 +358,18 @@ def _geom_bounds(coords, acc) -> None:
 # --------------------------------------------------------------------------- #
 def _read_excel(path: Path) -> dict[str, Any]:
     try:
-        import openpyxl  # noqa: F401
+        from .excel import read_excel_frame
+        frame = read_excel_frame(path)
+        fields = frame.columns.tolist()
+        normalized = frame.astype(object).where(frame.notna(), None)
+        rows, missing, preview = _collect_rows(normalized.itertuples(index=False, name=None), fields)
+        warnings = _missing_warnings(missing, rows)
+        warnings.append("默认读取第一工作表、首行表头；复杂工作簿请先使用「表格结构整理」。")
+        return _base("表格数据", "属性数据无 CRS", f"{rows:,} 条", "excel",
+                     fields=fields, row_count=rows, preview=preview, warnings=warnings)
     except ImportError:
         return _read_xlsx_zip(path)
-    try:
-        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-        ws = wb.active
-        iterator = ws.iter_rows(values_only=True)
-        header = next(iterator, None)
-        if header is None:
-            wb.close()
-            return _base("空工作表", "属性数据无 CRS", "0 条", "excel")
-        fields = [str(h) if h is not None else "" for h in header]
-        rows, missing, preview = _collect_rows(iterator, fields)
-        wb.close()
-        return _base("表格数据", "属性数据无 CRS", f"{rows:,} 条", "excel",
-                     fields=fields, row_count=rows, preview=preview,
-                     warnings=_missing_warnings(missing, rows))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return _read_xlsx_zip(path, fallback_reason=str(exc))
 
 
@@ -884,13 +922,45 @@ def read_attributes(path: str, limit: int = 0) -> dict[str, Any]:
             return _read_csv_attributes(file_path, limit)
         if suffix in {".json", ".geojson"}:
             return _read_geojson_attributes(file_path, limit)
-        if suffix in {".xlsx", ".xlsm"}:
+        if suffix in {".xlsx", ".xls", ".xlsm"}:
             return _read_excel_attributes(file_path, limit)
         if suffix == ".shp":
             return _read_shp_attributes(file_path, limit)
+        if suffix in _VECTOR_SUFFIXES:
+            return _read_vector_attributes(file_path, limit)
     except Exception:  # noqa: BLE001 - 属性表读取失败不应拖垮界面
         pass
     return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
+
+
+def _read_vector_attributes(path: Path, limit: int) -> dict[str, Any]:
+    import pandas as pd
+
+    frame = read_vector_frame(path)
+    if not hasattr(frame, "geometry"):
+        raise ValueError("矢量文件没有几何列")
+    attributes = frame.drop(columns=[frame.geometry.name])
+    fields = [str(name) for name in attributes.columns]
+    take = len(attributes) if limit == 0 else min(len(attributes), limit)
+    rows = []
+    for row in attributes.iloc[:take].itertuples(index=False, name=None):
+        values = []
+        for value in row:
+            try:
+                missing = value is None or bool(pd.isna(value))
+            except (TypeError, ValueError):
+                missing = value is None
+            if missing:
+                values.append(None)
+            elif hasattr(value, "item"):
+                values.append(value.item())
+            elif hasattr(value, "isoformat"):
+                values.append(value.isoformat())
+            else:
+                values.append(value)
+        rows.append(values)
+    return {"fields": fields, "rows": rows, "row_count": len(rows),
+            "truncated": limit > 0 and len(attributes) > take}
 
 
 def _read_csv_attributes(path: Path, limit: int) -> dict[str, Any]:
@@ -942,28 +1012,13 @@ def _read_geojson_attributes(path: Path, limit: int) -> dict[str, Any]:
 
 
 def _read_excel_attributes(path: Path, limit: int) -> dict[str, Any]:
-    try:
-        import openpyxl  # noqa: F401
-    except ImportError:
-        return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
-    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    ws = wb.active
-    iterator = ws.iter_rows(values_only=True)
-    header = next(iterator, None)
-    if header is None:
-        wb.close()
-        return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
-    fields = [str(h) if h is not None else "" for h in header]
-    rows: list[list] = []
-    truncated = False
-    for row in iterator:
-        if limit and len(rows) >= limit:
-            truncated = True
-            break
-        if row:
-            rows.append(list(row))
-    wb.close()
-    return {"fields": fields, "rows": rows, "row_count": len(rows), "truncated": truncated}
+    from .excel import read_excel_frame
+    frame = read_excel_frame(path)
+    take = len(frame) if limit == 0 else min(len(frame), limit)
+    selected = frame.iloc[:take].astype(object).where(frame.iloc[:take].notna(), None)
+    rows = selected.values.tolist()
+    return {"fields": frame.columns.tolist(), "rows": rows,
+            "row_count": len(rows), "truncated": limit > 0 and len(frame) > take}
 
 
 def _read_shp_attributes(shp_path: Path, limit: int) -> dict[str, Any]:

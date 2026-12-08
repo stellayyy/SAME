@@ -1,0 +1,44 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "os_HW_gml_geometry",
+    "name": "os_HW_gml · geometry",
+    "kind": "geometry",
+    "dataIds": [
+      "81c4fbea771b3bddb23a",
+      "2d64889dc0f61d8e8a0a"
+    ],
+    "fields": [
+      "featureCode",
+      "featureCode"
+    ],
+    "selected": [
+      "matched_pairs",
+      "a_match_rate",
+      "b_match_rate",
+      "median_polygon_iou",
+      "median_centroid_distance_m",
+      "median_abs_relative_area_error",
+      "median_abs_relative_perimeter_error",
+      "gw_polygon_iou"
+    ],
+    "outputs": [
+      "figures"
+    ],
+    "geometry": {
+      "mappings": [
+        {
+          "enabled": true,
+          "a_value": "15014",
+          "b_value": "15014",
+          "label": "15014"
+        }
+      ],
+      "crs": "EPSG:27700",
+      "thresholds": "0.1,0.5,0.9",
+      "minimumArea": 0,
+      "bandwidth": 500000,
+      "radius": 3
+    }
+  }
+}

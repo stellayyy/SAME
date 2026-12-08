@@ -1,0 +1,50 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "id": "houston_hom_kml_geometry",
+    "name": "houston_hom_kml · geometry",
+    "kind": "geometry",
+    "dataIds": [
+      "700c95b01b9620e8794d",
+      "2f1eeac032f6f65607d2"
+    ],
+    "fields": [
+      "STATE_NAME",
+      "STATE_NAME"
+    ],
+    "selected": [
+      "matched_pairs",
+      "a_match_rate",
+      "b_match_rate",
+      "median_polygon_iou",
+      "median_centroid_distance_m",
+      "median_abs_relative_area_error",
+      "median_abs_relative_perimeter_error",
+      "gw_polygon_iou"
+    ],
+    "outputs": [
+      "figures"
+    ],
+    "geometry": {
+      "mappings": [
+        {
+          "enabled": true,
+          "a_value": "Louisiana",
+          "b_value": "Louisiana",
+          "label": "Louisiana"
+        },
+        {
+          "enabled": true,
+          "a_value": "Texas",
+          "b_value": "Texas",
+          "label": "Texas"
+        }
+      ],
+      "crs": "EPSG:26915",
+      "thresholds": "0.1,0.5,0.9",
+      "minimumArea": 0,
+      "bandwidth": 500000,
+      "radius": 3
+    }
+  }
+}

@@ -18,9 +18,10 @@ for variable in ("PROJ_DATA", "PROJ_LIB", "GDAL_DATA"):
     os.environ.pop(variable, None)
 
 from core.engine import AnalysisEngine
-from core.io.readers import read_attributes, read_metadata
+from core.io.readers import read_attributes, read_metadata, read_vector_frame
 from core.project import ProjectStore
 from core.algorithms.r_runner import RRunner
+from core.diagnostics import AlgorithmExecutionError, exception_diagnostics
 
 
 ROOT = Path(__file__).resolve().parent
@@ -86,11 +87,14 @@ def positive(value, name, minimum=0, integer=False):
 
 def read_table(source):
     import pandas as pd
-    if Path(source).suffix.lower() == ".csv":
+    suffix = Path(source).suffix.lower()
+    if suffix in {".csv", ".xlsx", ".xls", ".xlsm"}:
+        if suffix in {".xlsx", ".xls", ".xlsm"}:
+            from core.io.excel import read_excel_frame
+            return read_excel_frame(source)
         result = read_attributes(source)
         return pd.DataFrame(result["rows"], columns=result["fields"])
-    import geopandas as gpd
-    return gpd.read_file(source)
+    return read_vector_frame(source)
 
 
 def validate_unique_join_key(frame, key, label):
@@ -113,7 +117,34 @@ def preprocess_output_path(store, name, suffix):
 def write_vector_output(frame, target):
     if not hasattr(frame, "geometry"):
         raise ValueError("输入数据没有几何列 / The input has no geometry column")
-    frame.to_file(target, driver="GPKG", layer=target.stem, index=False)
+    layer_name = target.stem
+    # GDAL reserves the gpkg prefix for GeoPackage internal tables.
+    if layer_name.casefold().startswith("gpkg"):
+        layer_name = "processed_" + layer_name
+    frame.to_file(target, driver="GPKG", layer=layer_name, index=False)
+
+
+def preprocess_excel_table(store, source, task):
+    from core.io.excel import read_excel_frame
+
+    if Path(source.path).suffix.lower() not in {".xlsx", ".xls", ".xlsm"}:
+        raise ValueError("表格结构整理需要 Excel 工作簿 / Select an Excel workbook")
+    layout = task.get("tableLayout", {})
+    sheet = str(layout.get("sheetName") or "").strip() or 0
+    frame = read_excel_frame(source.path, sheet=sheet, header_row=layout.get("headerRow") or 1,
+                             first_data_row=layout.get("firstDataRow") or None,
+                             last_data_row=layout.get("lastDataRow") or None,
+                             usecols=layout.get("usecols", ""))
+    if frame.empty or not len(frame.columns):
+        raise ValueError("所选工作表范围没有数据 / No data in selected worksheet range")
+    target = preprocess_output_path(store, task.get("outputName") or "normalized_table", ".csv")
+    frame.to_csv(target, index=False, encoding="utf-8-sig")
+    imported = store.import_source(str(target))
+    return {"message": f"表格结构整理完成：保留 {len(frame)} 条、{len(frame.columns)} 个字段；公式使用已缓存的值。",
+            "message_en": f"Extracted {len(frame)} rows and {len(frame.columns)} fields using cached formula values.",
+            "data": [source_payload(imported)],
+            "details": {"source_path": source.path, "table_layout": layout, "retained_rows": len(frame),
+                        "fields": frame.columns.tolist(), "macros_executed": False, "formulas_recalculated": False}}
 
 
 def preprocess_missing_values(store, source, task):
@@ -310,7 +341,10 @@ def rscript_path(configured):
 def build_config(store, task, directory):
     kind = task["kind"]
     sources = selected_sources(store, task.get("dataIds", []))
-    if len(sources) < 2 or any(KINDS.get(source.data_type) != kind for source in sources):
+    compatible_types = {"属性数据", "几何数据"} if kind == "attribute" else {
+        {"raster": "栅格数据", "geometry": "几何数据"}.get(kind, "")
+    }
+    if len(sources) < 2 or any(source.data_type not in compatible_types for source in sources):
         raise ValueError("至少选择两份对应类型的数据 / Select at least two compatible inputs")
     selected = list(dict.fromkeys(task.get("selected", [])))
     outputs = set(task.get("outputs", []))
@@ -433,6 +467,32 @@ def map_preview(store, task):
     return {"path": str(target), "url": "https://same-results.local/previews/" + target.name, "breaks": breaks}
 
 
+def vector_preview(store, task):
+    from matplotlib.figure import Figure
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    source = selected_sources(store, task.get("dataIds", []))[0]
+    if source.data_type != "几何数据":
+        raise ValueError("请选择几何数据以生成矢量预览")
+    frame = read_vector_frame(source.path)
+    frame = frame[frame.geometry.notna() & ~frame.geometry.is_empty]
+    if frame.empty:
+        raise ValueError("矢量数据没有可绘制的几何要素")
+    if len(frame) > 5000:
+        frame = frame.sample(n=5000, random_state=0)
+    figure = Figure(figsize=(7, 6), dpi=140)
+    FigureCanvasAgg(figure)
+    axis = figure.add_subplot(111)
+    frame.plot(ax=axis, color="#75bbba", edgecolor="#315f63", linewidth=0.45, markersize=9)
+    axis.set_axis_off()
+    figure.tight_layout(pad=0)
+    directory = store.project_dir / "results" / "previews"
+    directory.mkdir(parents=True, exist_ok=True)
+    target = directory / (source_id(source) + ".png")
+    figure.savefig(target, transparent=True, dpi=140, bbox_inches="tight", pad_inches=0.08)
+    return {"path": str(target), "url": "https://same-results.local/previews/" + target.name}
+
+
 def report(store, task, result, config, directory):
     rows = []
     groups = result.get("metrics_by_pair") or result.get("pairwise_metrics") or {"Summary": result.get("metrics", {})}
@@ -450,43 +510,69 @@ def report(store, task, result, config, directory):
 def run_task(store, task, configured_rscript):
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
     directory = store.project_dir / "results" / run_id
-    directory.mkdir(parents=True)
-    config = build_config(store, task, directory)
-    rscript = rscript_path(configured_rscript)
-    curve = None
-    if config.get("gwr_enabled") and task["bandwidth"].get("strategy") == "搜索区间":
-        import numpy as np
-        lower = positive(task["bandwidth"]["min"], "lower bandwidth")
-        upper = positive(task["bandwidth"]["max"], "upper bandwidth")
-        step = positive(task["bandwidth"].get("step", 5), "bandwidth step")
-        if upper < lower or (upper - lower) / step > 100:
-            raise ValueError("带宽区间无效或超过 101 个候选值 / Invalid range or more than 101 candidates")
-        candidates = np.arange(lower, upper + step * 0.001, step).tolist()
-        if config["bandwidth_mode"] == "最近邻个数" and any(value != int(value) for value in candidates):
-            raise ValueError("自适应带宽必须是整数 / Adaptive bandwidths must be integers")
-        runner = RRunner(ROOT / "core/algorithms/scripts/attribute/gwr_bandwidth.R", rscript)
-        curve = runner.run({**config, "bandwidths": candidates}, directory / "bandwidth_search.json")
-        if curve.get("status") != "success":
-            raise ValueError(curve.get("message", "Bandwidth search failed"))
-        valid = [row for row in curve["curve"] if row.get("aicc") is not None and math.isfinite(float(row["aicc"]))]
-        if not valid:
-            raise ValueError("区间中没有有效模型，请检查带宽和字段 / No valid model in the interval")
-        best = min(valid, key=lambda row: float(row["aicc"]))
-        config.update(bandwidth=best["bandwidth"], auto_bandwidth=False)
-    engine = AnalysisEngine(directory, rscript)
-    result = asdict(engine.run(config))
-    if result["status"] != "success":
-        raise ValueError(result.get("message", "Algorithm failed"))
-    result["configuration"] = config
-    if curve:
-        result["bandwidth_search"] = curve
-        result["artifacts"]["bandwidth_search"] = str(directory / "bandwidth_search.json")
-    report(store, task, result, config, directory)
-    write_json(directory / "result.json", result)
-    return {"id": run_id, "taskId": task["id"], "taskName": task["name"], "kind": task["kind"],
-            "dataNames": [Path(path).name for path in config.get("raster_paths", [])] or [source.name for source in selected_sources(store, task["dataIds"])],
-            "selected": task["selected"], "createdAt": datetime.now().isoformat(timespec="seconds"),
-            "preview": False, "status": "success", "result": result}
+    config = {}
+    try:
+        directory.mkdir(parents=True)
+        config = build_config(store, task, directory)
+        rscript = rscript_path(configured_rscript)
+        curve = None
+        if config.get("gwr_enabled") and task["bandwidth"].get("strategy") == "搜索区间":
+            import numpy as np
+            lower = positive(task["bandwidth"]["min"], "lower bandwidth")
+            upper = positive(task["bandwidth"]["max"], "upper bandwidth")
+            step = positive(task["bandwidth"].get("step", 5), "bandwidth step")
+            if upper < lower or (upper - lower) / step > 100:
+                raise ValueError("带宽区间无效或超过 101 个候选值 / Invalid range or more than 101 candidates")
+            candidates = np.arange(lower, upper + step * 0.001, step).tolist()
+            if config["bandwidth_mode"] == "最近邻个数" and any(value != int(value) for value in candidates):
+                raise ValueError("自适应带宽必须是整数 / Adaptive bandwidths must be integers")
+            runner = RRunner(ROOT / "core/algorithms/scripts/attribute/gwr_bandwidth.R", rscript)
+            curve = runner.run({**config, "bandwidths": candidates}, directory / "bandwidth_search.json")
+            if curve.get("status") != "success":
+                raise ValueError(curve.get("message", "Bandwidth search failed"))
+            valid = [row for row in curve["curve"] if row.get("aicc") is not None and math.isfinite(float(row["aicc"]))]
+            if not valid:
+                raise ValueError("区间中没有有效模型，请检查带宽和字段 / No valid model in the interval")
+            best = min(valid, key=lambda row: float(row["aicc"]))
+            config.update(bandwidth=best["bandwidth"], auto_bandwidth=False)
+        engine = AnalysisEngine(directory, rscript)
+        result = asdict(engine.run(config))
+        if result["status"] != "success":
+            raise AlgorithmExecutionError(result.get("message", "Algorithm failed"), result.get("diagnostics", {}))
+        result["configuration"] = config
+        if curve:
+            result["bandwidth_search"] = curve
+            result["artifacts"]["bandwidth_search"] = str(directory / "bandwidth_search.json")
+        report(store, task, result, config, directory)
+        write_json(directory / "result.json", result)
+        return {"id": run_id, "taskId": task["id"], "taskName": task["name"], "kind": task["kind"],
+                "dataNames": [Path(path).name for path in config.get("raster_paths", [])] or [source.name for source in selected_sources(store, task["dataIds"])],
+                "selected": task["selected"], "createdAt": datetime.now().isoformat(timespec="seconds"),
+                "preview": False, "status": "success", "configuration": config, "result": result}
+    except Exception as error:
+        diagnostics = exception_diagnostics(error, "交叉验证运行")
+        result = {"status": "error", "engine": config.get("backend", "分析算法"), "message": str(error), "diagnostics": diagnostics}
+        failed_run = {
+            "id": run_id,
+            "taskId": task.get("id", ""),
+            "taskName": task.get("name", "未命名任务"),
+            "kind": task.get("kind", ""),
+            "dataNames": [Path(path).name for path in config.get("raster_paths", [])],
+            "selected": task.get("selected", []),
+            "createdAt": datetime.now().isoformat(timespec="seconds"),
+            "preview": False,
+            "status": "failed",
+            "error": str(error),
+            "diagnostics": diagnostics,
+            "configuration": config or {"task": task},
+            "result": result,
+        }
+        try:
+            if directory.is_dir():
+                write_json(directory / "result.json", {**result, "configuration": config or {"task": task}})
+        except OSError:
+            pass
+        return failed_run
 
 
 def dispatch(operation, payload):
@@ -498,6 +584,8 @@ def dispatch(operation, payload):
     store = ProjectStore(project, cleanup_on_open=False)
     if operation == "load":
         return load_project(store)
+    if operation == "vectorPreview":
+        return vector_preview(store, payload.get("task", {}))
     if operation == "import":
         imported, errors = [], []
         for path in payload["paths"]:
@@ -525,6 +613,13 @@ def dispatch(operation, payload):
             for sidecar in source_path.parent.glob(source_path.stem + ".*"):
                 if sidecar.is_file():
                     sidecar.unlink()
+        elif source.data_type == "几何数据" and source_path.suffix.lower() == ".gml":
+            for extension in (".xsd", ".gfs"):
+                sidecar = source_path.with_suffix(extension)
+                if sidecar.is_file():
+                    sidecar.unlink()
+            if source_path.is_file():
+                source_path.unlink()
         elif source_path.is_file():
             source_path.unlink()
         if not store.remove_source(str(source_path)):
@@ -569,6 +664,10 @@ def dispatch(operation, payload):
             return {"message": result.message, "message_en": f"Raster alignment complete: {len(derived)} datasets resampled to the reference grid.", "data": derived, "details": result.to_dict()}
         if tool == "字段与空间单元匹配":
             return preprocess_attribute_match(store, sources, task)
+        if tool == "表格结构整理":
+            if len(sources) != 1:
+                raise ValueError("请选择一份 Excel 工作簿 / Select one Excel workbook")
+            return preprocess_excel_table(store, sources[0], task)
         if tool == "缺失值筛选":
             if len(sources) != 1 or sources[0].data_type == "栅格数据":
                 raise ValueError("请选择一份属性表或矢量属性数据 / Select one attribute table or vector attribute dataset")

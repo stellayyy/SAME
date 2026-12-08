@@ -1,0 +1,104 @@
+{
+  "data": [
+    {
+      "id": "ddfa56e2ea1be23ff0ca",
+      "name": "nhc_wind.kmz",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\nhc_wind.kmz",
+      "kind": "geometry",
+      "format": "KMZ",
+      "source": "本地导入",
+      "fields": [
+        "id",
+        "Name",
+        "description",
+        "timestamp",
+        "begin",
+        "end",
+        "altitudeMode",
+        "tessellate",
+        "extrude",
+        "visibility",
+        "drawOrder",
+        "icon"
+      ],
+      "extent": "-69.2725, 14.9364 ~ -50.2134, 22.4282",
+      "unit": "EPSG:4326",
+      "crs": "EPSG:4326",
+      "records": "18 要素",
+      "preview": [
+        {
+          "id": "",
+          "Name": "34",
+          "description": "",
+          "timestamp": "NaT",
+          "begin": "NaT",
+          "end": "NaT",
+          "altitudeMode": "",
+          "tessellate": "-1",
+          "extrude": "0",
+          "visibility": "-1",
+          "drawOrder": "nan",
+          "icon": ""
+        },
+        {
+          "id": "",
+          "Name": "50",
+          "description": "",
+          "timestamp": "NaT",
+          "begin": "NaT",
+          "end": "NaT",
+          "altitudeMode": "",
+          "tessellate": "-1",
+          "extrude": "0",
+          "visibility": "-1",
+          "drawOrder": "nan",
+          "icon": ""
+        },
+        {
+          "id": "",
+          "Name": "64",
+          "description": "",
+          "timestamp": "NaT",
+          "begin": "NaT",
+          "end": "NaT",
+          "altitudeMode": "",
+          "tessellate": "-1",
+          "extrude": "0",
+          "visibility": "-1",
+          "drawOrder": "nan",
+          "icon": ""
+        },
+        {
+          "id": "",
+          "Name": "34",
+          "description": "",
+          "timestamp": "NaT",
+          "begin": "NaT",
+          "end": "NaT",
+          "altitudeMode": "",
+          "tessellate": "-1",
+          "extrude": "0",
+          "visibility": "-1",
+          "drawOrder": "nan",
+          "icon": ""
+        },
+        {
+          "id": "",
+          "Name": "50",
+          "description": "",
+          "timestamp": "NaT",
+          "begin": "NaT",
+          "end": "NaT",
+          "altitudeMode": "",
+          "tessellate": "-1",
+          "extrude": "0",
+          "visibility": "-1",
+          "drawOrder": "nan",
+          "icon": ""
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "errors": []
+}

@@ -214,9 +214,22 @@ internal sealed class ClientWindow : Form
             SetResultsMapping();
             return new { url = "https://same-results.local/previews/" + id + ".png" };
         }
+        if (method == "vectorPreview")
+        {
+            var sourcePath = Path.GetFullPath(StringValue(payload, "path"));
+            var projectRoot = Path.GetFullPath(projectPath) + Path.DirectorySeparatorChar;
+            if (!sourcePath.StartsWith(projectRoot, StringComparison.OrdinalIgnoreCase) || Path.GetExtension(sourcePath).ToLowerInvariant() is not (".shp" or ".gpkg" or ".geojson" or ".json" or ".kml" or ".kmz" or ".gml"))
+                throw new InvalidOperationException("矢量预览仅支持当前项目内的 Shapefile、GeoPackage、GeoJSON、KML/KMZ 或 GML 数据");
+            var id = StringValue(payload, "id");
+            if (id.Length != 20 || id.Any(character => !Uri.IsHexDigit(character)))
+                throw new InvalidOperationException("矢量图层标识无效 / Invalid vector layer identifier");
+            var result = await Python("vectorPreview", new { project = projectPath, task = new { dataIds = new[] { id } } }, requestId);
+            SetResultsMapping();
+            return result;
+        }
         if (method == "import")
         {
-            using var dialog = new OpenFileDialog { Filter = "Spatial data|*.csv;*.tif;*.tiff;*.shp;*.gpkg;*.geojson", Multiselect = true, Title = "导入项目数据 / Import data" };
+            using var dialog = new OpenFileDialog { Filter = "Supported data|*.csv;*.xlsx;*.xls;*.xlsm;*.tif;*.tiff;*.shp;*.gpkg;*.geojson;*.kml;*.kmz;*.gml", Multiselect = true, Title = "导入项目数据 / Import data" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return null;
             return await Python("import", new { project = projectPath, paths = dialog.FileNames }, requestId);
         }

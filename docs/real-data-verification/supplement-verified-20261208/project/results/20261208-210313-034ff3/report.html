@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>SAME Report</title><style>body{font:15px/1.6 "Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:40px auto;color:#172c32}h1,h2{color:#103d42}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c5d2d6;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>bw · search</h1><p>SAME · 真实数据全流程试验</p><p>所选全局指标及 GWR 指标计算完成。属性 GWR 完成：HR7983 ~ HR8995 共 1 组配对，有效样本 90，带宽 40(近邻数)，剔除缺失 0 条。</p><h2>HR7983__vs__HR8995</h2><table><tr><th>Metric / 指标</th><th>Value / 数值</th></tr><tr><td>samples</td><td>90</td></tr><tr><td>dropped</td><td>0</td></tr><tr><td>r2</td><td>0.431318310797369</td></tr><tr><td>coefficient_median</td><td>0.7070</td></tr><tr><td>local_corr_median</td><td>0.6474</td></tr><tr><td>local_r2_median</td><td>0.4891</td></tr><tr><td>lrmse_median</td><td>4.2902</td></tr></table><h2>Configuration / 运行参数</h2><pre>{
+  &quot;analysis_type&quot;: &quot;attribute&quot;,
+  &quot;selected_metrics&quot;: [
+    &quot;r2&quot;,
+    &quot;local_r2&quot;,
+    &quot;coefficient&quot;,
+    &quot;local_corr&quot;,
+    &quot;lrmse&quot;
+  ],
+  &quot;output_dir&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\results\\20261208-210313-034ff3&quot;,
+  &quot;write_scatter_plot&quot;: false,
+  &quot;write_figures&quot;: true,
+  &quot;write_error_histogram&quot;: false,
+  &quot;write_local_r2_histogram&quot;: true,
+  &quot;write_coefficient_histogram&quot;: true,
+  &quot;write_local_maps&quot;: true,
+  &quot;write_difference&quot;: false,
+  &quot;write_shp&quot;: true,
+  &quot;data_path&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project\\data\\geometry\\bw_0_6325526d.gpkg&quot;,
+  &quot;variables&quot;: [
+    &quot;HR7983&quot;,
+    &quot;HR8995&quot;
+  ],
+  &quot;coordinate_x&quot;: &quot;&quot;,
+  &quot;coordinate_y&quot;: &quot;&quot;,
+  &quot;coordinate_crs&quot;: &quot;&quot;,
+  &quot;gwr_enabled&quot;: true,
+  &quot;kernel&quot;: &quot;双平方核&quot;,
+  &quot;bandwidth_mode&quot;: &quot;最近邻个数&quot;,
+  &quot;bandwidth&quot;: 40,
+  &quot;auto_bandwidth&quot;: false,
+  &quot;bandwidth_approach&quot;: &quot;AICc&quot;,
+  &quot;p&quot;: 2.0,
+  &quot;theta_degrees&quot;: 0.0,
+  &quot;crs&quot;: &quot;EPSG:26916&quot;
+}</pre>

@@ -1,0 +1,25 @@
+{
+  "source": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\data\\geometry\\atlanta_hom_kml_3_8a13debf.gpkg",
+  "classes": {
+    "HR7983": "character",
+    "HR8995": "character"
+  },
+  "original": {
+    "ok": false,
+    "error": "requires numeric/complex matrix/vector arguments"
+  },
+  "converted": {
+    "ok": true,
+    "rows": 90
+  },
+  "converted_classes": {
+    "HR7983": "numeric",
+    "HR8995": "numeric"
+  },
+  "missing_after": {
+    "HR7983": 0,
+    "HR8995": 0
+  },
+  "numeric_values_unchanged": true,
+  "geometry_unchanged": true
+}

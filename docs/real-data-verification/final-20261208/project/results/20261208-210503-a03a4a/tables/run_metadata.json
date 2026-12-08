@@ -1,0 +1,90 @@
+{
+  "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\nhc_wind.kmz",
+  "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\nhc_wind_kmz_3_0ef87d3c.gpkg",
+  "category_field_a": "Name",
+  "category_field_b": "Name",
+  "category_mappings": [
+    {
+      "enabled": true,
+      "a_value": "34",
+      "b_value": "34",
+      "label": "34"
+    },
+    {
+      "enabled": true,
+      "a_value": "50",
+      "b_value": "50",
+      "label": "50"
+    },
+    {
+      "enabled": true,
+      "a_value": "64",
+      "b_value": "64",
+      "label": "64"
+    }
+  ],
+  "projected_crs": "EPSG:32620",
+  "min_area_m2": 0.0,
+  "thresholds": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "a_checks": {
+    "input_features": 18,
+    "processed_features": 18,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "b_checks": {
+    "input_features": 18,
+    "processed_features": 18,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "selected_metrics": [
+    "matched_pairs",
+    "a_match_rate",
+    "b_match_rate",
+    "median_polygon_iou",
+    "median_centroid_distance_m",
+    "median_abs_relative_area_error",
+    "median_abs_relative_perimeter_error",
+    "gw_polygon_iou"
+  ],
+  "compute_gw": true,
+  "categories": [
+    {
+      "label": "34",
+      "a_value": "34",
+      "b_value": "34",
+      "a_features": 7,
+      "b_features": 7,
+      "candidate_pairs": 19
+    },
+    {
+      "label": "50",
+      "a_value": "50",
+      "b_value": "50",
+      "a_features": 7,
+      "b_features": 7,
+      "candidate_pairs": 7
+    },
+    {
+      "label": "64",
+      "a_value": "64",
+      "b_value": "64",
+      "a_features": 4,
+      "b_features": 4,
+      "candidate_pairs": 4
+    }
+  ],
+  "candidate_pairs": 30,
+  "recommended_threshold": 0.1,
+  "elapsed_seconds": 3.8869752883911133,
+  "bandwidth_m": 500000.0
+}

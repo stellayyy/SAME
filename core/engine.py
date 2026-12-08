@@ -6,6 +6,7 @@ from .algorithms.python_runner import PythonRunner
 from .algorithms.r_runner import RRunner
 from .algorithms.raster_runner import RasterTerraRunner
 from .models import AnalysisResult
+from .diagnostics import exception_diagnostics
 from .validation import prepare_gwr_parameters, run_attribute_statistics, run_raster_statistics
 
 
@@ -134,6 +135,7 @@ class AnalysisEngine:
                 status="error",
                 engine=backend,
                 message=str(exc),
+                diagnostics=exception_diagnostics(exc, "执行分析算法"),
                 output_path=str(output_path),
             )
 

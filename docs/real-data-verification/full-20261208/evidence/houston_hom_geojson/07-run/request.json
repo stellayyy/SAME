@@ -1,0 +1,31 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "id": "houston_hom_geojson_global",
+    "name": "houston_hom_geojson · global",
+    "kind": "attribute",
+    "dataIds": [
+      "3a119b5a4d35b323f067",
+      "3a119b5a4d35b323f067"
+    ],
+    "fields": [
+      "HR8187",
+      "HR9195"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

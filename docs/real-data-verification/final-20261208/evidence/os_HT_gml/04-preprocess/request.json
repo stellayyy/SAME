@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\final-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "93d420596e96040ad954"
+    ],
+    "outputName": "os_HT_gml_3",
+    "targetCrs": "EPSG:27700"
+  }
+}

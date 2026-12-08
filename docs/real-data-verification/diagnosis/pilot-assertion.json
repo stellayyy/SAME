@@ -1,0 +1,7 @@
+{
+  "observed": "Pilot assertions expected metrics.n while product returns metrics.samples. All four affected analysis tasks had status success and finite outputs.",
+  "cheapest_verification": "Read pair_statistics result schema and saved response.json; expected sample counts agree with metrics.samples.",
+  "root_cause": "Experiment harness schema mismatch, not product failure.",
+  "fix": "Change independent check to read samples; do not change product API.",
+  "risk": "No product behavior changed; original pilot evidence retained."
+}

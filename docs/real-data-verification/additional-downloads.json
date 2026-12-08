@@ -1,0 +1,41 @@
+[
+  {
+    "file": "nhc_cone.kmz",
+    "url": "https://www.nhc.noaa.gov/gis/examples/AL112017_020adv_CONE.kmz",
+    "bytes": 18923,
+    "sha256": "fd559675009b514b7d793f2ce3cb9cde3a381d6c0fa0e0ad3789e7aa8016fd80"
+  },
+  {
+    "file": "nhc_wind.kmz",
+    "url": "https://www.nhc.noaa.gov/gis/examples/AL112017_forecastradii_020adv.kmz",
+    "bytes": 61690,
+    "sha256": "d9a8cff85460c501a676182b432725bf299d1df5db08717d5198c66efa8e9985"
+  },
+  {
+    "file": "electricity_2003_2004.xls",
+    "url": "https://assets.publishing.service.gov.uk/media/63626d0de90e0705a7012923/Experimental_regional_and_local_authority_electricity_consumption_statistics_2003_and_2004.xls",
+    "bytes": 228352,
+    "sha256": "90a2dc764fb4de5cde9a4c87f9a73c6378b7d74d0dd9c110b88c32d0ece4b0e0"
+  },
+  {
+    "file": "gas_2003_2004.xls",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7f19b9ed915d74e33f44eb/Experimental_regional_and_local_authority_gas_consumption_statistics_2003_and_2004.xls",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "file": "topp_states.gml",
+    "url": "https://demo.geo-solutions.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=topp:states&outputFormat=GML2",
+    "error": "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)'))"
+  },
+  {
+    "file": "fossgis_states.gml",
+    "url": "https://ows.mundialis.de/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=TOPO-WMS:OSM-Overlay-WMS&maxFeatures=5",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "file": "os_products.json",
+    "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads",
+    "bytes": 43057,
+    "sha256": "269e9fd30e9fc99442a432c64d1cef29dfc6852c5d4cb268673ac46410166790"
+  }
+]

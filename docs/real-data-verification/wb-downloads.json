@@ -1,0 +1,12 @@
+[
+  {
+    "file": "wb_population.zip",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?downloadformat=excel",
+    "error": "BadZipFile('File is not a zip file')"
+  },
+  {
+    "file": "wb_urban_population.zip",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL?downloadformat=excel",
+    "error": "BadZipFile('File is not a zip file')"
+  }
+]

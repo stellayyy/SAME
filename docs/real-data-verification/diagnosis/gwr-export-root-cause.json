@@ -1,0 +1,6 @@
+{
+  "cause": "GDAL Shapefile export requires explicit SHPT=POLYGONZ for XYZ polygons; the old code swallowed write errors.",
+  "evidence": "shp-export-control-native-locale/result.json and shp-export-native-locale.log: default fails; explicit Z succeeds with 90 rows; XY also succeeds.",
+  "fix": "Choose the matching explicit Z shape option for XYZ geometry; report export errors with output path instead of silently ignoring them.",
+  "risk": "DBF still limits column names and text length. Full originals, processed GPKG and result JSON remain available; only XYZ polygons were tested for Z export."
+}

@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "063d2e724ea7a110a673"
+    ],
+    "outputName": "houston_hom_kml_3",
+    "targetCrs": "EPSG:26915"
+  }
+}

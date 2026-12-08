@@ -1,0 +1,10 @@
+{
+  "source": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-pilot-20261208\\project\\data\\geometry\\atlanta_hom_kml_3_8a13debf.gpkg",
+  "rows": 90,
+  "geometry_class": ["XYZ", "POLYGON", "sfg"],
+  "xyz_error": "error in evaluating the argument 'x' in selecting a method for function 'addAttrToGeom': sp supports Z dimension only for POINT and MULTIPOINT.\nuse `st_zm(...)` to coerce to XY dimensions",
+  "xy_class": ["XY", "POLYGON", "sfg"],
+  "xy_conversion_ok": true,
+  "xy_coordinates_unchanged": true,
+  "attributes_unchanged": true
+}

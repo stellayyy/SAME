@@ -1,0 +1,28 @@
+[
+  {
+    "file": "opmplc_gml3_hw.zip",
+    "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=HW&format=GML&subformat=3&redirect",
+    "bytes": 53985,
+    "sha256": "14561608edfa304f167bca5516aa93988c68e5d7d4c9cb36d5138ec4c821254b",
+    "members": [
+      "OS OpenMap Local (GML) HW/data/",
+      "OS OpenMap Local (GML) HW/doc/",
+      "OS OpenMap Local (GML) HW/doc/licence.txt",
+      "OS OpenMap Local (GML) HW/readme.txt",
+      "OS OpenMap Local (GML) HW/data/HW.gml"
+    ]
+  },
+  {
+    "file": "opmplc_gml3_ht.zip",
+    "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=HT&format=GML&subformat=3&redirect",
+    "bytes": 94148,
+    "sha256": "cf63c39127f925f1e8ed5638ab4a210753fb7c6e86480ba704a1ca38440d575f",
+    "members": [
+      "OS OpenMap Local (GML) HT/data/",
+      "OS OpenMap Local (GML) HT/doc/",
+      "OS OpenMap Local (GML) HT/doc/licence.txt",
+      "OS OpenMap Local (GML) HT/readme.txt",
+      "OS OpenMap Local (GML) HT/data/HT.gml"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# Preserve exact file bytes so published experiment SHA256 values stay valid.
+* -text

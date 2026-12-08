@@ -1,0 +1,34 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\supplement-verified-20261208\\project",
+  "task": {
+    "id": "paired_atlanta_key_join",
+    "name": "paired_atlanta · key_join",
+    "kind": "attribute",
+    "dataIds": [
+      "ee4209e5bbd14949364f",
+      "045cb3edd429af9f9cf5"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "r2",
+      "pearson",
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "slope",
+      "intercept"
+    ],
+    "outputs": [
+      "scatter"
+    ],
+    "joinKeys": [
+      "FIPS",
+      "FIPS"
+    ]
+  }
+}

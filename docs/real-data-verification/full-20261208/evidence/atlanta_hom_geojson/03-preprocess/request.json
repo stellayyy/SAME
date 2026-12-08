@@ -1,0 +1,10 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "7a96407269b21014020b"
+    ],
+    "outputName": "atlanta_hom_geojson_2"
+  }
+}

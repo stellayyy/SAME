@@ -1,0 +1,5 @@
+﻿format,operation,status,seconds
+kml,import_cli_and_metadata,PASS,0.876
+kml,repair_null_empty_geometries,PASS,0.144
+kmz,import_cli_and_metadata,PASS,0.879
+kmz,repair_null_empty_geometries,PASS,0.11

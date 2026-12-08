@@ -1,0 +1,17 @@
+{
+  "project": "docs\\real-data-verification\\pilot-20261208\\project",
+  "task": {
+    "tool": "表格结构整理",
+    "dataIds": [
+      "03d6943d6ea4357c6e13"
+    ],
+    "outputName": "uk_transport_xlsm_1",
+    "tableLayout": {
+      "sheetName": "A1.3.1",
+      "headerRow": 26,
+      "firstDataRow": 28,
+      "lastDataRow": 42,
+      "usecols": "A,E:F"
+    }
+  }
+}

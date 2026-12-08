@@ -10,3 +10,9 @@ SAME.Client.updated.exe
 *.suo
 .DS_Store
 Thumbs.db
+
+# Local user project and machine-specific credentials
+/12.7/
+.env
+.env.*
+!.env.example

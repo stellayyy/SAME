@@ -1,0 +1,60 @@
+{
+  "message": "缺失值筛选完成：检查 2 个字段，移除 0 条，保留 15 条。",
+  "message_en": "Missing-value filtering complete: checked 2 fields, removed 0 rows, retained 15.",
+  "data": [
+    {
+      "id": "03a6e7f83e396b790462",
+      "name": "uk_transport_xlsm_2_39919e91.csv",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\data\\attributes\\uk_transport_xlsm_2_39919e91.csv",
+      "kind": "attribute",
+      "format": "CSV",
+      "source": "本地导入",
+      "fields": [
+        "Mode",
+        "Perceived",
+        "Market"
+      ],
+      "extent": "表格数据",
+      "unit": "属性数据无 CRS",
+      "crs": "属性数据无 CRS",
+      "records": "15 条",
+      "preview": [
+        {
+          "Mode": "Car driver",
+          "Perceived": "23.167548205939525",
+          "Market": "27.56938236506803"
+        },
+        {
+          "Mode": "Car passenger",
+          "Perceived": "23.167548205939525",
+          "Market": "27.56938236506803"
+        },
+        {
+          "Mode": "LGV Freight (driver or passenger)",
+          "Perceived": "22.75630379621088",
+          "Market": "27.08000151749094"
+        },
+        {
+          "Mode": "LGV Services (driver or passenger)",
+          "Perceived": "20.726209577001462",
+          "Market": "24.664189396631745"
+        },
+        {
+          "Mode": "OGV (driver or passenger)",
+          "Perceived": "86.47554677096478",
+          "Market": "102.9059006574481"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "details": {
+    "input_rows": 15,
+    "removed_rows": 0,
+    "retained_rows": 15,
+    "fields": [
+      "Perceived",
+      "Market"
+    ]
+  }
+}

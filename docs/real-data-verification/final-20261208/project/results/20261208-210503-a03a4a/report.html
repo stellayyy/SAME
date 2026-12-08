@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>SAME Report</title><style>body{font:15px/1.6 "Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:40px auto;color:#172c32}h1,h2{color:#103d42}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c5d2d6;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>nhc_wind_kmz · geometry</h1><p>SAME · 真实数据全流程试验</p><p>几何交叉验证完成：3 类，推荐阈值 0.1，用时 3.9 秒</p><h2>Summary</h2><table><tr><th>Metric / 指标</th><th>Value / 数值</th></tr><tr><td>categories</td><td>3</td></tr><tr><td>candidate_pairs</td><td>30</td></tr><tr><td>recommended_threshold</td><td>0.1</td></tr><tr><td>matched_pairs</td><td>18</td></tr><tr><td>a_match_rate</td><td>1.0</td></tr><tr><td>median_polygon_iou</td><td>1.0</td></tr><tr><td>median_abs_relative_area_error</td><td>0.0</td></tr><tr><td>median_centroid_distance_m</td><td>0.0</td></tr><tr><td>median_abs_relative_perimeter_error</td><td>0.0</td></tr><tr><td>b_match_rate</td><td>1.0</td></tr><tr><td>gw_polygon_iou</td><td>1.0</td></tr></table><h2>Configuration / 运行参数</h2><pre>{
+  &quot;analysis_type&quot;: &quot;geometry&quot;,
+  &quot;selected_metrics&quot;: [
+    &quot;matched_pairs&quot;,
+    &quot;a_match_rate&quot;,
+    &quot;b_match_rate&quot;,
+    &quot;median_polygon_iou&quot;,
+    &quot;median_centroid_distance_m&quot;,
+    &quot;median_abs_relative_area_error&quot;,
+    &quot;median_abs_relative_perimeter_error&quot;,
+    &quot;gw_polygon_iou&quot;
+  ],
+  &quot;output_dir&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\results\\20261208-210503-a03a4a&quot;,
+  &quot;write_scatter_plot&quot;: false,
+  &quot;write_figures&quot;: true,
+  &quot;write_error_histogram&quot;: false,
+  &quot;write_local_r2_histogram&quot;: false,
+  &quot;write_coefficient_histogram&quot;: false,
+  &quot;write_local_maps&quot;: false,
+  &quot;write_difference&quot;: false,
+  &quot;write_shp&quot;: true,
+  &quot;geometry_a&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\nhc_wind.kmz&quot;,
+  &quot;geometry_b&quot;: &quot;E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\final-20261208\\project\\data\\geometry\\nhc_wind_kmz_3_0ef87d3c.gpkg&quot;,
+  &quot;category_field_a&quot;: &quot;Name&quot;,
+  &quot;category_field_b&quot;: &quot;Name&quot;,
+  &quot;category_mappings&quot;: [
+    {
+      &quot;enabled&quot;: true,
+      &quot;a_value&quot;: &quot;34&quot;,
+      &quot;b_value&quot;: &quot;34&quot;,
+      &quot;label&quot;: &quot;34&quot;
+    },
+    {
+      &quot;enabled&quot;: true,
+      &quot;a_value&quot;: &quot;50&quot;,
+      &quot;b_value&quot;: &quot;50&quot;,
+      &quot;label&quot;: &quot;50&quot;
+    },
+    {
+      &quot;enabled&quot;: true,
+      &quot;a_value&quot;: &quot;64&quot;,
+      &quot;b_value&quot;: &quot;64&quot;,
+      &quot;label&quot;: &quot;64&quot;
+    }
+  ],
+  &quot;projected_crs&quot;: &quot;EPSG:32620&quot;,
+  &quot;thresholds&quot;: [
+    0.1,
+    0.5,
+    0.9
+  ],
+  &quot;min_area_m2&quot;: 0.0,
+  &quot;compute_gw&quot;: true,
+  &quot;bandwidth_m&quot;: 500000.0,
+  &quot;radius_factor&quot;: 3.0
+}</pre>

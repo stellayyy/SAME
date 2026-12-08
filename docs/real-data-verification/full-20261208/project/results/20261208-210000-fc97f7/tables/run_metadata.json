@@ -1,0 +1,62 @@
+{
+  "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\HW.gml",
+  "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\full-20261208\\project\\data\\geometry\\os_HW_gml_3_d7427b0c.gpkg",
+  "category_field_a": "featureCode",
+  "category_field_b": "featureCode",
+  "category_mappings": [
+    {
+      "enabled": true,
+      "a_value": "15014",
+      "b_value": "15014",
+      "label": "15014"
+    }
+  ],
+  "projected_crs": "EPSG:27700",
+  "min_area_m2": 0.0,
+  "thresholds": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "a_checks": {
+    "input_features": 3,
+    "processed_features": 3,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "b_checks": {
+    "input_features": 3,
+    "processed_features": 3,
+    "null_geometries": 0,
+    "empty_geometries": 0,
+    "invalid_geometries_repaired": 0,
+    "excluded_after_repair_or_area_filter": 0
+  },
+  "selected_metrics": [
+    "matched_pairs",
+    "a_match_rate",
+    "b_match_rate",
+    "median_polygon_iou",
+    "median_centroid_distance_m",
+    "median_abs_relative_area_error",
+    "median_abs_relative_perimeter_error",
+    "gw_polygon_iou"
+  ],
+  "compute_gw": true,
+  "categories": [
+    {
+      "label": "15014",
+      "a_value": "15014",
+      "b_value": "15014",
+      "a_features": 3,
+      "b_features": 3,
+      "candidate_pairs": 3
+    }
+  ],
+  "candidate_pairs": 3,
+  "recommended_threshold": 0.1,
+  "elapsed_seconds": 3.8765687942504883,
+  "bandwidth_m": 500000.0
+}

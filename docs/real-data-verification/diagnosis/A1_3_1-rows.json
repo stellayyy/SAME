@@ -1,0 +1,228 @@
+[
+  {
+    "row": 23,
+    "cells": {}
+  },
+  {
+    "row": 24,
+    "cells": {
+      "0": "Table A 1.3.1: Values of Working (Employers' Business) Time by su",
+      "7": "Formula for employers' business value of time by mode (car and ra"
+    }
+  },
+  {
+    "row": 25,
+    "cells": {
+      "0": "(£ per hour, 2023 prices, 2023 values)",
+      "7": "(£ per hour, 2023 prices, 2023 values)"
+    }
+  },
+  {
+    "row": 26,
+    "cells": {
+      "0": "Mode",
+      "3": "Factor",
+      "4": "Perceived",
+      "5": "Market"
+    }
+  },
+  {
+    "row": 27,
+    "cells": {
+      "3": "Cost",
+      "4": "Cost",
+      "5": "Price"
+    }
+  },
+  {
+    "row": 28,
+    "cells": {
+      "0": "Car driver",
+      "3": "23.167548205939525",
+      "4": "23.167548205939525",
+      "5": "27.56938236506803"
+    }
+  },
+  {
+    "row": 29,
+    "cells": {
+      "0": "Car passenger",
+      "3": "23.167548205939525",
+      "4": "23.167548205939525",
+      "5": "27.56938236506803"
+    }
+  },
+  {
+    "row": 30,
+    "cells": {
+      "0": "LGV Freight (driver or passenger)",
+      "3": "22.75630379621088",
+      "4": "22.75630379621088",
+      "5": "27.08000151749094",
+      "7": "Parameter definitions for employers' business value of time by mo"
+    }
+  },
+  {
+    "row": 31,
+    "cells": {
+      "0": "LGV Services (driver or passenger)",
+      "3": "20.726209577001462",
+      "4": "20.726209577001462",
+      "5": "24.664189396631745",
+      "7": "Parameter",
+      "8": "Description"
+    }
+  },
+  {
+    "row": 32,
+    "cells": {
+      "0": "OGV (driver or passenger)",
+      "3": "86.47554677096478",
+      "4": "86.47554677096478",
+      "5": "102.9059006574481",
+      "7": "D",
+      "8": "distance (km)"
+    }
+  },
+  {
+    "row": 33,
+    "cells": {
+      "0": "PSV driver",
+      "3": "19.055882368084106",
+      "4": "19.055882368084106",
+      "5": "22.676500018020082",
+      "7": "VTTS",
+      "8": "value of time"
+    }
+  },
+  {
+    "row": 34,
+    "cells": {
+      "0": "PSV passenger",
+      "3": "13.12872042138919",
+      "4": "13.12872042138919",
+      "5": "15.623177301453135",
+      "7": "U",
+      "8": "upper limit (asymptote) of function"
+    }
+  },
+  {
+    "row": 35,
+    "cells": {
+      "0": "Taxi driver",
+      "3": "16.0543055210882",
+      "4": "16.0543055210882",
+      "5": "19.10462357009496",
+      "7": "Xmid",
+      "8": "distance at the inflexion point of the curve (where VTTS = U/2 )"
+    }
+  },
+  {
+    "row": 36,
+    "cells": {
+      "0": "Taxi / Minicab passenger",
+      "3": "23.167548205939525",
+      "4": "23.167548205939525",
+      "5": "27.56938236506803",
+      "7": "k",
+      "8": "scale parameter (inversely proportional to the steepness of the c"
+    }
+  },
+  {
+    "row": 37,
+    "cells": {
+      "0": "Rail passenger",
+      "3": "38.215157722171526",
+      "4": "38.215157722171526",
+      "5": "45.47603768938412"
+    }
+  },
+  {
+    "row": 38,
+    "cells": {
+      "0": "Underground passenger",
+      "3": "13.12872042138919",
+      "4": "13.12872042138919",
+      "5": "15.623177301453135",
+      "7": "Parameter values for employers' business value of time by mode"
+    }
+  },
+  {
+    "row": 39,
+    "cells": {
+      "0": "Walker ",
+      "3": "13.12872042138919",
+      "4": "13.12872042138919",
+      "5": "15.623177301453135",
+      "7": "Parameter",
+      "8": "Car",
+      "9": "Rail"
+    }
+  },
+  {
+    "row": 40,
+    "cells": {
+      "0": "Cyclist",
+      "3": "13.12872042138919",
+      "4": "13.12872042138919",
+      "5": "15.623177301453135",
+      "7": "U (factor cost)",
+      "8": "38.65895977419787",
+      "9": "56.840763137777735"
+    }
+  },
+  {
+    "row": 41,
+    "cells": {
+      "0": "Motorcyclist",
+      "3": "23.167548205939525",
+      "4": "23.167548205939525",
+      "5": "27.56938236506803",
+      "7": "U (perceived cost)",
+      "8": "38.65895977419787",
+      "9": "56.840763137777735"
+    }
+  },
+  {
+    "row": 42,
+    "cells": {
+      "0": "Working person average (passenger only)",
+      "3": "25.234746598165025",
+      "4": "25.234746598165025",
+      "5": "30.029348451816386",
+      "7": "U (market price)",
+      "8": "46.00416213129546",
+      "9": "67.6405081339555"
+    }
+  },
+  {
+    "row": 43,
+    "cells": {
+      "0": "Values of Non-Working Time by Trip Purpose ",
+      "7": "Xmid",
+      "8": "66.5258",
+      "9": "107.036"
+    }
+  },
+  {
+    "row": 44,
+    "cells": {
+      "0": "(£ per hour, 2023 prices, 2023 values)",
+      "7": "k",
+      "8": "67.0174",
+      "9": "63.947"
+    }
+  },
+  {
+    "row": 45,
+    "cells": {
+      "0": "Trip Purpose",
+      "3": "Factor",
+      "4": "Perceived",
+      "5": "Market",
+      "7": "VTTS where D=0 (factor cost)",
+      "8": "10.452845066028047",
+      "9": "8.976012213578821"
+    }
+  }
+]

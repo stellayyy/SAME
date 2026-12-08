@@ -1,0 +1,2 @@
+.map-vector-layer{position:absolute;left:50%;top:50%;width:min(74%,520px);height:min(90%,610px);object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 8px #44532a25);pointer-events:none}
+.map-vector-layer:nth-child(n+2){opacity:.66;mix-blend-mode:multiply}

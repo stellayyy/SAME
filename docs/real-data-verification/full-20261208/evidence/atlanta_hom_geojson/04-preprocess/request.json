@@ -1,0 +1,11 @@
+{
+  "project": "docs\\real-data-verification\\full-20261208\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "2f9022801d6b3843355b"
+    ],
+    "outputName": "atlanta_hom_geojson_3",
+    "targetCrs": "EPSG:26916"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "20261208-204842-d918fd",
+  "taskId": "uk_transport_xlsm_global",
+  "taskName": "uk_transport_xlsm · global",
+  "kind": "attribute",
+  "dataNames": [
+    "uk_transport_xlsm_2_39919e91",
+    "uk_transport_xlsm_2_39919e91"
+  ],
+  "selected": [
+    "me",
+    "mae",
+    "mse",
+    "rmse",
+    "mre",
+    "r2",
+    "slope",
+    "intercept",
+    "pearson",
+    "spearman"
+  ],
+  "createdAt": "2026-12-08T20:48:44",
+  "preview": false,
+  "status": "success",
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd",
+    "write_scatter_plot": true,
+    "write_figures": false,
+    "write_error_histogram": false,
+    "write_local_r2_histogram": false,
+    "write_coefficient_histogram": false,
+    "write_local_maps": false,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\data\\attributes\\uk_transport_xlsm_2_39919e91.csv",
+    "variables": [
+      "Perceived",
+      "Market"
+    ],
+    "coordinate_x": "",
+    "coordinate_y": "",
+    "coordinate_crs": "",
+    "gwr_enabled": false
+  },
+  "result": {
+    "status": "success",
+    "engine": "属性信息交叉验证 / Python",
+    "metrics": {
+      "samples": 15,
+      "dropped": 0,
+      "me": -4.733574206931342,
+      "mae": 4.733574206931342,
+      "mse": 33.64495396294676,
+      "rmse": 5.80042705004957,
+      "mre": 0.15966386554621845,
+      "r2": 1.0,
+      "slope": 0.8403361344537813,
+      "intercept": 7.105427357601002e-15,
+      "pearson": 1.0,
+      "spearman": 1.0
+    },
+    "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+    "diagnostics": {},
+    "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\.runtime\\analysis_result.json",
+    "local_values": [],
+    "local_columns": {},
+    "pairwise_metrics": {
+      "Perceived__vs__Market": {
+        "samples": 15,
+        "dropped": 0,
+        "me": -4.733574206931342,
+        "mae": 4.733574206931342,
+        "mse": 33.64495396294676,
+        "rmse": 5.80042705004957,
+        "mre": 0.15966386554621845,
+        "r2": 1.0,
+        "slope": 0.8403361344537813,
+        "intercept": 7.105427357601002e-15,
+        "pearson": 1.0,
+        "spearman": 1.0
+      }
+    },
+    "raster_names": [],
+    "raster_display_names": [],
+    "local_statistics": {},
+    "output_shp": "",
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd",
+    "artifacts": {
+      "Perceived__vs__Market__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\scatter_1.png",
+      "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\global_metrics.json",
+      "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\scatter_1.png",
+      "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\report.html"
+    },
+    "pairs": [
+      {
+        "key": "Perceived__vs__Market",
+        "label": "Perceived ~ Market",
+        "y": "Perceived",
+        "x": "Market"
+      }
+    ],
+    "metrics_by_pair": {
+      "Perceived__vs__Market": {
+        "samples": 15,
+        "dropped": 0,
+        "me": -4.733574206931342,
+        "mae": 4.733574206931342,
+        "mse": 33.64495396294676,
+        "rmse": 5.80042705004957,
+        "mre": 0.15966386554621845,
+        "r2": 1.0,
+        "slope": 0.8403361344537813,
+        "intercept": 7.105427357601002e-15,
+        "pearson": 1.0,
+        "spearman": 1.0
+      }
+    },
+    "shp_by_pair": {},
+    "figures_by_pair": {
+      "Perceived__vs__Market": {
+        "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd\\scatter_1.png"
+      }
+    },
+    "configuration": {
+      "analysis_type": "attribute",
+      "selected_metrics": [
+        "me",
+        "mae",
+        "mse",
+        "rmse",
+        "mre",
+        "r2",
+        "slope",
+        "intercept",
+        "pearson",
+        "spearman"
+      ],
+      "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\results\\20261208-204842-d918fd",
+      "write_scatter_plot": true,
+      "write_figures": false,
+      "write_error_histogram": false,
+      "write_local_r2_histogram": false,
+      "write_coefficient_histogram": false,
+      "write_local_maps": false,
+      "write_difference": false,
+      "write_shp": true,
+      "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\pilot-20261208\\project\\data\\attributes\\uk_transport_xlsm_2_39919e91.csv",
+      "variables": [
+        "Perceived",
+        "Market"
+      ],
+      "coordinate_x": "",
+      "coordinate_y": "",
+      "coordinate_crs": "",
+      "gwr_enabled": false
+    }
+  }
+}

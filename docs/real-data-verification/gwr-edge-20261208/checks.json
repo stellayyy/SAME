@@ -1,0 +1,26 @@
+[
+  {
+    "name": "mixed_gwr_attribute.R",
+    "status": "fail",
+    "error": "KeyError('local_columns')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\tools\\verify_gwr_text_fields.py\", line 23, in <module>\n    assert result['local_columns']['local_r2'][:2]==[None,None],'Original index alignment'\n           ~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'local_columns'\n"
+  },
+  {
+    "name": "mixed_gwr_bandwidth.R",
+    "status": "pass",
+    "output": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\SAME-main\\docs\\real-data-verification\\gwr-edge-20261208\\mixed_gwr_bandwidth.R.json",
+    "details": "2 invalid/nonfinite rows excluded; valid model retained"
+  },
+  {
+    "name": "all_invalid_gwr_attribute.R",
+    "status": "pass",
+    "details": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+    "expected_rejection": true
+  },
+  {
+    "name": "all_invalid_gwr_bandwidth.R",
+    "status": "pass",
+    "details": "算法执行失败: 清洗缺失值后有效样本不足，无法计算",
+    "expected_rejection": true
+  }
+]
