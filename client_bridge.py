@@ -58,7 +58,7 @@ def source_payload(source):
                 fields = [str(index) for index in range(1, dataset.count + 1)]
     return {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
             "kind": KINDS.get(source.data_type, "geometry"), "format": Path(source.path).suffix[1:].upper(),
-            "source": "本地导入", "fields": fields, "extent": source.extent,
+            "source": source.source, "fields": fields, "extent": source.extent,
             "unit": source.crs, "crs": source.crs, "records": source.records,
             "preview": preview, "warnings": source.warnings}
 
@@ -644,6 +644,10 @@ def dispatch(operation, payload):
     if operation == "agent":
         request = payload.get("task", payload)
         action = request.get("action", "plan")
+        if action in {"discover", "confirm_candidates", "cancel_candidates", "retry_download", "retry_analysis"}:
+            from core.agent.raster_discovery import discover
+
+            return discover(store.project_dir, request)
         from core.agent.raster_workflow import invoke_agent
         if action in {"plan", "revise"}:
             task = request["task"]

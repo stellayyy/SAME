@@ -87,7 +87,7 @@ def _route_decision(state: RasterAgentState) -> str:
 
 
 def _run_analysis(state: RasterAgentState) -> dict:
-    from client_bridge import ProjectStore, run_task, source_id, source_payload
+    from client_bridge import ProjectStore, run_task
 
     store = ProjectStore(Path(state["project"]), cleanup_on_open=False)
     plan = state["plan"]
@@ -97,12 +97,11 @@ def _run_analysis(state: RasterAgentState) -> dict:
     task["fields"] = [current_fields.get(identifier, "1") for identifier in plan["data_ids"]]
     task["selected"] = plan["selected_metrics"]
     task["outputs"] = plan["outputs"]
-    task.setdefault("bandwidth", {})
-    task["bandwidth"]["window"] = plan["window_size"]
+    task["bandwidth"] = {**task.get("bandwidth", {}), "window": plan["window_size"]}
     run = run_task(store, task, state["task"].get("rscript", ""))
     result = run.get("result", {})
     if run.get("status") != "success" or not (Path(result.get("output_path", "")).is_file()):
-        raise RuntimeError("算法返回状态异常或结果文件未生成")
+        raise RuntimeError(run.get("error") or "算法返回状态异常或结果文件未生成")
     report = Path(result.get("artifacts", {}).get("report", ""))
     if not report.is_file():
         raise RuntimeError("基础报告未生成")
@@ -217,6 +216,8 @@ def invoke_agent(project: str, action: str, payload: dict, planner=None, interpr
                     if not decision["request"]:
                         raise ValueError("请先补充希望调整的内容")
                 state = graph.invoke(Command(resume=decision), config)
+            elif action == "confirm" and snapshot.next and snapshot.values.get("decision", {}).get("approved") is True:
+                state = graph.invoke(None, config)
             else:
                 state = dict(snapshot.values)
                 state["status"] = "completed" if state.get("run") else "cancelled"
