@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="vector-preview.css">
 <link rel="stylesheet" href="parameter-adjustment.css">
 <link rel="stylesheet" href="workbench-ui.css">
+<link rel="stylesheet" href="agent-chat.css">
 </head>
 <body>
 <header class="browser-caption" aria-label="SAME 窗口标题栏">
@@ -105,7 +106,20 @@
   <aside class="side-panel" id="right-panel">
     <div class="side-panel-heading"><div class="panel-tabs"><button data-panel-tab="manual">参数调整</button><button class="selected" data-panel-tab="agent">智能体</button></div><button id="panel-close" class="icon-button" aria-label="收起右侧栏" title="收起右侧栏">×</button></div>
     <section class="side-content" id="manual-content" hidden><div id="manual-parameters" class="manual-parameters"></div><div class="panel-footer"><button class="primary-button" id="manual-run">运行当前任务</button></div></section>
-    <section class="side-content agent-content" id="agent-content"><div class="agent-scroll"><div class="agent-project-line" id="agent-project-line"></div><div class="panel-heading"><span class="section-icon">⌁</span><h2>工作流进度</h2></div><ol class="agent-steps" id="agent-steps"></ol><div class="agent-context" id="agent-context"></div><div class="panel-heading conversation-heading"><span class="section-icon">▤</span><h2>需求对话</h2></div><div class="messages" id="agent-messages"></div><button class="secondary-button agent-advance" id="agent-advance">明确需求</button></div><form class="compose" id="agent-compose"><textarea id="agent-input" placeholder="描述数据需求、比较目标或补充口径…" aria-label="描述智能体任务需求"></textarea><button class="primary-button" type="submit">发送</button></form></section>
+    <section class="side-content agent-content" id="agent-content">
+      <section class="agent-workflow" aria-label="工作流进度">
+        <div class="agent-project-line" id="agent-project-line"></div>
+        <div class="panel-heading agent-workflow-heading"><button id="agent-workflow-toggle" class="section-icon-toggle" type="button" aria-expanded="true" aria-label="收起工作流" title="收起工作流"><span class="section-icon">⌁</span></button><h2>工作流进度</h2><small id="agent-workflow-position"></small></div>
+        <ol class="agent-steps" id="agent-steps"></ol>
+        <div class="agent-context" id="agent-context"></div>
+      </section>
+      <div id="agent-workflow-resize" class="agent-workflow-resize" role="separator" aria-orientation="horizontal" aria-label="调整工作流与对话区域高度" tabindex="0"></div>
+      <section class="agent-conversation">
+        <div class="panel-heading conversation-heading"><button id="agent-conversation-toggle" class="section-icon-toggle" type="button" aria-expanded="true" aria-label="收起对话" title="收起对话"><span class="section-icon">▤</span></button><h2>需求对话</h2><button id="agent-cancel-operation" type="button" class="secondary-button" hidden>取消当前操作</button></div>
+        <div class="messages" id="agent-messages" aria-live="polite"></div>
+      </section>
+      <form class="compose" id="agent-compose"><textarea id="agent-input" placeholder="描述数据需求、比较目标或补充口径…" aria-label="描述智能体任务需求"></textarea><button class="primary-button" type="submit">发送</button></form>
+    </section>
   </aside>
 </div>
 <div id="data-context-menu" class="data-context-menu" role="menu" hidden><button type="button" role="menuitem" data-data-action="preprocess">预处理</button><button type="button" role="menuitem" data-data-action="delete">删除</button></div>

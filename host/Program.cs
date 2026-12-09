@@ -1,10 +1,12 @@
 using System.Diagnostics;
+using System.Collections.Concurrent;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
@@ -24,7 +26,7 @@ internal sealed class ClientWindow : Form
 {
     readonly WebView2 browser = new() { Dock = DockStyle.Fill };
     readonly string root = AppContext.BaseDirectory;
-    readonly Dictionary<string, Process> running = new();
+    readonly ConcurrentDictionary<string, Process> running = new();
     string projectPath = "";
     string rscriptPath = "";
     bool fullScreen;
@@ -87,6 +89,19 @@ internal sealed class ClientWindow : Form
         if (!IsDisposed && browser.CoreWebView2 != null) browser.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(message));
     }
 
+    void LogDiagnostic(string message)
+    {
+        try
+        {
+            var directory = Path.Combine(root, ".runtime", "logs");
+            Directory.CreateDirectory(directory);
+            File.AppendAllText(Path.Combine(directory, "desktop-errors.log"),
+                $"[{DateTime.Now:O}] {message}{Environment.NewLine}", Encoding.UTF8);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
+
     void SaveHostSettings()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(SettingsFile)!);
@@ -104,6 +119,7 @@ internal sealed class ClientWindow : Form
     {
         if (!args.Source.StartsWith("https://same.local/", StringComparison.OrdinalIgnoreCase)) return;
         string requestId = "";
+        string method = "";
         try
         {
             using var document = JsonDocument.Parse(args.WebMessageAsJson);
@@ -113,13 +129,35 @@ internal sealed class ClientWindow : Form
             if (type == "window") { WindowAction(StringValue(message, "action")); return; }
             if (type != "rpc") return;
             requestId = StringValue(message, "id");
-            var method = StringValue(message, "method");
+            method = StringValue(message, "method");
             var payload = message.TryGetProperty("payload", out var input) ? input.Clone() : JsonSerializer.SerializeToElement(new { });
             object? result = await Dispatch(method, payload, requestId);
+            if (method == "agent" && result is JsonElement response
+                && response.ValueKind == JsonValueKind.Object
+                && response.TryGetProperty("status", out var statusValue))
+            {
+                var completion = statusValue.GetString() switch
+                {
+                    "interrupted" => "检索完成 · 等待确认公开数据候选",
+                    "confirmed" => "候选已确认 · 正在准备下载",
+                    "downloaded" => "公开数据已下载并归档到项目/data/rasters",
+                    "download_partial" => "部分公开数据已下载；失败项可重试",
+                    "cancelled" => "公开数据检索已取消",
+                    "needs_input" => "等待补充研究区或检索条件",
+                    "no_results" => "没有找到可用的公开数据候选",
+                    _ => ""
+                };
+                if (response.TryGetProperty("analysis_status", out var analysisStatus)
+                    && analysisStatus.GetString() == "interrupted")
+                    completion = "数据已归档并完成对齐 · 等待确认分析计划";
+                if (!string.IsNullOrEmpty(completion))
+                    Post(new { type = "progress", message = completion });
+            }
             Post(new { type = "rpcResult", id = requestId, ok = true, result });
         }
         catch (Exception error)
         {
+            LogDiagnostic($"RPC {method} failed: {error}");
             Post(new { type = "rpcResult", id = requestId, ok = false, error = error.Message });
         }
     }
@@ -128,9 +166,82 @@ internal sealed class ClientWindow : Form
     {
         if (method == "cancel")
         {
-            foreach (var process in running.Values.ToArray())
-                if (!process.HasExited) process.Kill(true);
-            return new { cancelled = true };
+            var stopped = 0;
+            var remaining = 0;
+            foreach (var (id, process) in running.ToArray())
+            {
+                try
+                {
+                    if (!process.HasExited)
+                    {
+                        process.Kill(true);
+                        try { await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(4)); }
+                        catch (TimeoutException) { }
+                    }
+                    if (process.HasExited)
+                    {
+                        running.TryRemove(id, out _);
+                        stopped++;
+                    }
+                    else remaining++;
+                }
+                catch (InvalidOperationException)
+                {
+                    if (process.HasExited) { running.TryRemove(id, out _); stopped++; }
+                    else remaining++;
+                }
+                catch (System.ComponentModel.Win32Exception)
+                {
+                    if (process.HasExited) { running.TryRemove(id, out _); stopped++; }
+                    else remaining++;
+                }
+            }
+            return new { cancelled = remaining == 0, stopped, remaining };
+        }
+        if (method == "createTaskFolder")
+        {
+            if (string.IsNullOrWhiteSpace(projectPath) || !File.Exists(Path.Combine(projectPath, "project.same.json")))
+                throw new InvalidOperationException("请先新建或打开 SAME 项目。");
+            var taskId = StringValue(payload, "id");
+            var taskName = StringValue(payload, "name").Trim();
+            var taskKind = StringValue(payload, "kind");
+            if (!Regex.IsMatch(taskId, "^[A-Za-z0-9_-]{1,100}$") || string.IsNullOrWhiteSpace(taskName))
+                throw new InvalidOperationException("项目任务信息无效，无法创建任务文件夹。");
+            if (taskKind is not ("attribute" or "raster" or "geometry"))
+                throw new InvalidOperationException("项目任务类型无效。");
+            var taskDirectory = Path.Combine(projectPath, "tasks", taskId);
+            Directory.CreateDirectory(taskDirectory);
+            var metadataPath = Path.Combine(taskDirectory, "task.json");
+            if (File.Exists(metadataPath))
+            {
+                using var existing = JsonDocument.Parse(File.ReadAllText(metadataPath));
+                if (StringValue(existing.RootElement, "id") != taskId)
+                    throw new IOException("任务文件夹已被其他任务占用。");
+            }
+            else
+            {
+                var metadata = JsonSerializer.Serialize(new
+                {
+                    id = taskId, name = taskName, kind = taskKind,
+                    createdAt = DateTimeOffset.UtcNow.ToString("O")
+                }, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(metadataPath, metadata, new UTF8Encoding(false));
+            }
+            return new { folder = Path.Combine("tasks", taskId).Replace('\\', '/') };
+        }
+        if (method == "downloadProgress")
+        {
+            var progressId = StringValue(payload, "progressId");
+            if (!Guid.TryParse(progressId, out _))
+                return new { progressId, status = "idle", items = Array.Empty<object>() };
+            var progressPath = Path.Combine(projectPath, ".runtime", "agent", "download-progress.json");
+            if (!File.Exists(progressPath))
+                return new { progressId, status = "starting", items = Array.Empty<object>() };
+            using var progressDocument = JsonDocument.Parse(File.ReadAllText(progressPath));
+            var storedProgress = progressDocument.RootElement;
+            if (StringValue(storedProgress, "progressId") != progressId)
+                return new { progressId, status = "starting", items = Array.Empty<object>() };
+            return storedProgress.Clone();
         }
         if (method == "selectRscript")
         {
@@ -207,7 +318,7 @@ internal sealed class ClientWindow : Form
                 project = File.Exists(PythonPath())
                     ? await Python("load", new { project = projectPath }, requestId)
                     : LoadProjectWithoutPython(projectPath);
-            return new { version = 2, project, rscriptPath, python = File.Exists(PythonPath()) };
+            return new { version = 3, project, rscriptPath, python = File.Exists(PythonPath()) };
         }
         if (string.IsNullOrEmpty(projectPath)) throw new InvalidOperationException("请先新建或打开项目 / Create or open a project first");
         if (method == "rasterPreview")
@@ -245,10 +356,18 @@ internal sealed class ClientWindow : Form
             if (dialog.ShowDialog(this) != DialogResult.OK) return null;
             return await Python("import", new { project = projectPath, paths = dialog.FileNames }, requestId);
         }
-        if (method is "run" or "preprocess" or "categories" or "map")
+        if (method is "run" or "preprocess" or "categories" or "map" or "agent")
         {
-            if (running.Count > 0) throw new InvalidOperationException("已有任务正在运行 / A task is already running");
-            Post(new { type = "progress", message = "正在执行本地算法 / Running local algorithms" });
+            if (!running.IsEmpty) throw new InvalidOperationException("已有任务正在运行。可先点击“取消当前操作”，等待任务退出后重试。");
+            var progress = method switch
+            {
+                "run" => "正在执行已确认的本地交叉验证算法",
+                "preprocess" => "正在执行本地数据预处理",
+                "categories" => "正在读取类别值",
+                "map" => "正在生成地图图层",
+                _ => AgentProgress(StringValue(payload, "action"))
+            };
+            Post(new { type = "progress", message = progress });
             return await Python(method, new { project = projectPath, task = payload, rscript = rscriptPath }, requestId);
         }
         if (method == "save")
@@ -260,8 +379,9 @@ internal sealed class ClientWindow : Form
         if (method is "openArtifact" or "exportReport")
         {
             var artifact = Path.GetFullPath(StringValue(payload, "path"));
-            var allowed = Path.GetFullPath(Path.Combine(projectPath, "results")) + Path.DirectorySeparatorChar;
-            if (!artifact.StartsWith(allowed, StringComparison.OrdinalIgnoreCase) || !File.Exists(artifact)) throw new InvalidOperationException("结果文件不在当前项目中 / Artifact is outside the active project");
+            var resultsRoot = Path.GetFullPath(Path.Combine(projectPath, "results")) + Path.DirectorySeparatorChar;
+            if (!artifact.StartsWith(resultsRoot, StringComparison.OrdinalIgnoreCase) || !File.Exists(artifact))
+                throw new InvalidOperationException("结果文件不在当前项目的结果目录中 / Artifact is outside the project results folder");
             if (method == "exportReport")
             {
                 using var dialog = new SaveFileDialog { Filter = "HTML report|*.html", FileName = Path.GetFileName(artifact) };
@@ -272,6 +392,17 @@ internal sealed class ClientWindow : Form
         }
         throw new InvalidOperationException("Unsupported client operation: " + method);
     }
+
+    static string AgentProgress(string action) => action switch
+    {
+        "discover" => "正在解析检索需求并查询公开数据门户",
+        "confirm_candidates" or "retry_download" => "正在下载已确认的数据并归档到项目/data/rasters",
+        "cancel_candidates" => "正在取消公开数据检索",
+        "plan" or "revise" => "正在整理数据交叉验证方案",
+        "confirm" => "正在执行已确认的智能体分析工作流",
+        "cancel" => "正在结束智能体计划",
+        _ => "正在处理智能体工作流"
+    };
 
     string PythonPath()
     {
@@ -424,6 +555,10 @@ internal sealed class ClientWindow : Form
 
     async Task<JsonElement> Python(string operation, object payload, string requestId)
     {
+        var stage = "resolve-python";
+        var output = "";
+        var errorOutput = "";
+        var started = false;
         var python = PythonPath();
         if (!File.Exists(python)) throw new FileNotFoundException("未找到 Python 环境，请运行 setup_client.bat / Run setup_client.bat first", python);
         var info = new ProcessStartInfo(python) { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
@@ -431,23 +566,49 @@ internal sealed class ClientWindow : Form
         info.Environment["PYTHONUTF8"] = "1";
         foreach (var name in new[] { "PROJ_LIB", "PROJ_DATA", "GDAL_DATA" }) info.Environment.Remove(name);
         using var process = new Process { StartInfo = info };
-        process.Start();
-        running[requestId] = process;
         try
         {
+            stage = "start-python-process";
+            process.Start();
+            started = true;
+            if (!running.TryAdd(requestId, process))
+            {
+                process.Kill(true);
+                throw new InvalidOperationException("无法登记当前任务，请重试。");
+            }
+            stage = "write-stdin";
             await process.StandardInput.WriteAsync(JsonSerializer.Serialize(payload));
             process.StandardInput.Close();
+            stage = "read-process-output";
             var outputTask = process.StandardOutput.ReadToEndAsync();
             var errorTask = process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();
-            var output = await outputTask;
-            var error = await errorTask;
-            if (process.ExitCode != 0) throw new InvalidOperationException(string.IsNullOrWhiteSpace(error) ? "算法进程已取消或退出 / Algorithm process stopped" : error);
+            output = await outputTask;
+            errorOutput = await errorTask;
+            if (process.ExitCode != 0) throw new InvalidOperationException(string.IsNullOrWhiteSpace(errorOutput) ? "算法进程已取消或退出 / Algorithm process stopped" : errorOutput);
+            stage = "parse-json-response";
             using var response = JsonDocument.Parse(output);
-            if (response.RootElement.TryGetProperty("error", out var issue)) throw new InvalidOperationException(issue.GetString());
+            if (!response.RootElement.TryGetProperty("status", out _) &&
+                response.RootElement.TryGetProperty("error", out var issue) &&
+                issue.ValueKind is not (JsonValueKind.Null or JsonValueKind.Undefined))
+            {
+                var message = issue.ValueKind == JsonValueKind.String ? issue.GetString() : issue.GetRawText();
+                throw new InvalidOperationException(message);
+            }
             return response.RootElement.Clone();
         }
-        finally { running.Remove(requestId); }
+        catch (Exception error)
+        {
+            var exitCode = "not-started";
+            if (started)
+                try { exitCode = process.HasExited ? process.ExitCode.ToString() : "running"; }
+                catch (InvalidOperationException) { }
+            LogDiagnostic($"Python bridge operation={operation}, stage={stage}, exitCode={exitCode}, exception={error}; stdout={output}; stderr={errorOutput}");
+            if (error is IOException && started && process.HasExited)
+                throw new OperationCanceledException("操作对应的本地进程已退出，通信管道随之关闭。", error);
+            throw;
+        }
+        finally { running.TryRemove(requestId, out _); }
     }
 
     void WindowAction(string action)
