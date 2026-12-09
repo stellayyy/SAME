@@ -36,7 +36,7 @@ if(localStorage.getItem('same-language-default-zh-v1')!=='1'){
   localStorage.setItem('same-language-default-zh-v1','1');
 }
 function makeTask(id,name,kind,dataIds,selected,stage,chat){
-  return {id,name,kind,dataIds,fields:dataIds.map(dataId=>data.find(source=>source.id===dataId)?.fields[0]||''),joinKeys:['',''],coordinates:{x:'',y:'',crs:'EPSG:4326'},selected:new Set(selected),outputs:new Set(kind==='attribute'?['scatter']:kind==='geometry'?['report','figures']:[]),bandwidth:{kernel:'双平方核',neighborhood:'自适应邻居数',strategy:'自动选择',approach:'AICc（修正 AIC）',single:'35',min:'20',max:'60',step:'5',p:'2',theta:'0',crs:'EPSG:32650',radius:'3',window:'5',resampling:'bilinear',epsilon:'1e-12',backend:'Python / NumPy',localRasters:true},geometry:{minimumArea:'0',thresholds:'0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9',mappings:[],bandwidth:'5000',radius:'3',crs:'EPSG:32650'},stage,chat};
+  return {id,name,kind,dataIds,fields:dataIds.map(dataId=>data.find(source=>source.id===dataId)?.fields[0]||''),joinKeys:['',''],coordinates:{x:'',y:'',crs:'EPSG:4326'},selected:new Set(selected),outputs:new Set(kind==='attribute'?['scatter']:kind==='geometry'?['report','figures']:[]),bandwidth:{kernel:'双平方核',neighborhood:'自适应邻居数',strategy:'自动选择',approach:'AICc（修正 AIC）',single:'35',min:'20',max:'60',step:'5',p:'2',theta:'0',crs:'EPSG:32650',radius:'3',window:'5',resampling:'bilinear',epsilon:'1e-12',backend:'Python / NumPy',localRasters:true},geometry:{minimumArea:'0',thresholds:'0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9',mappings:[],bandwidth:'5000',radius:'3',crs:'EPSG:32650'},applyParametersToFuture:false,stage,chat};
 }
 function normalizeTask(task){
   if(task.kind==='attribute')task={...task,selected:[...new Set([...(task.selected||[])].map(metric=>metric==='gwr_r2'?'local_r2':metric))]};
@@ -44,7 +44,7 @@ function normalizeTask(task){
   const geometry={...defaults.geometry,...(task.geometry||{})};
   if(typeof geometry.mappings==='string')try{geometry.mappings=JSON.parse(geometry.mappings);}catch{geometry.mappings=[];}
   if(!Array.isArray(geometry.mappings))geometry.mappings=[];
-  return {...defaults,...task,fields:Array.isArray(task.fields)?task.fields:defaults.fields,joinKeys:Array.isArray(task.joinKeys)?task.joinKeys:defaults.joinKeys,coordinates:{...defaults.coordinates,...(task.coordinates||{})},selected:new Set(task.selected||[]),outputs:new Set(task.outputs||defaults.outputs),bandwidth:{...defaults.bandwidth,...(task.bandwidth||{})},geometry,stage:task.stage??0,chat:Array.isArray(task.chat)?task.chat:[]};
+  return {...defaults,...task,fields:Array.isArray(task.fields)?task.fields:defaults.fields,joinKeys:Array.isArray(task.joinKeys)?task.joinKeys:defaults.joinKeys,coordinates:{...defaults.coordinates,...(task.coordinates||{})},selected:new Set(task.selected||[]),outputs:new Set(task.outputs||defaults.outputs),bandwidth:{...defaults.bandwidth,...(task.bandwidth||{})},geometry,applyParametersToFuture:Boolean(task.applyParametersToFuture),stage:task.stage??0,chat:Array.isArray(task.chat)?task.chat:[]};
 }
 const state = {
   project:'未命名项目', data, projectLocation:'',tasks:[],
@@ -571,6 +571,10 @@ function renderManual(){
     if(gwrIsSelected(item)){root.append(makeElement('div','已启用几何地理加权指标；带宽和搜索半径仅用于该分支。','parameter-tip'));appendGeometryBandwidthFields(root,item);}
     appendOutputOptions(root,item,['report','figures']);
   }
+  const applyFutureLabel=makeElement('label','','metric-choice'),applyFutureInput=document.createElement('input');applyFutureInput.type='checkbox';applyFutureInput.checked=Boolean(item.applyParametersToFuture);
+  applyFutureInput.addEventListener('change',()=>{item.applyParametersToFuture=applyFutureInput.checked;scheduleSave();});
+  applyFutureLabel.append(applyFutureInput,makeElement('span','是否将参数设置应用到后续所有任务'));
+  root.append(applyFutureLabel,makeElement('p','新建任务会继承可适用的指标、图件及算法参数；数据、字段、连接键和类别映射仍需单独设置。','parameter-tip'));
 }
 function renderCategoryMappings(item,root){
   root.replaceChildren();item.geometry.mappings??=[];const table=makeElement('table','','mapping-table');
@@ -606,10 +610,25 @@ function appendOutputOptions(root,item,keys){
 function openTask(id){
   const item=state.tasks.find(value=>value.id===id);if(!item)return;state.activeTaskId=id;renderTask();renderExplorer();openDocument('task',item.name,{taskId:id});updateAgent();scheduleSave();
 }
+function copyTaskParameters(source,target){
+  const groups=metricDefinitions[target.kind]||[];
+  const selectedKeys=new Set(groups.filter(group=>!group.output).flatMap(group=>group.items.map(([key])=>key)));
+  const outputKeys=new Set(groups.filter(group=>group.output).flatMap(group=>group.items.map(([key])=>key)));
+  target.selected=new Set([...source.selected].filter(key=>selectedKeys.has(key)));
+  const outputs=[...source.outputs].filter(key=>outputKeys.has(key));
+  if(outputs.length)target.outputs=new Set(outputs);
+  if(source.kind===target.kind){
+    target.bandwidth={...target.bandwidth,...source.bandwidth};
+    const {categoryField0,categoryField1,...geometryParameters}=source.geometry;
+    target.geometry={...target.geometry,...geometryParameters,mappings:[]};
+  }
+}
 function createTask(kind,name){
   const id='task-'+Date.now()+'-'+Math.random().toString(16).slice(2,7);
   const dataIds=[defaultData(kind,0),defaultData(kind,1)];
   const item=makeTask(id,name,kind,dataIds,[],0,[]);
+  const template=[...state.tasks].reverse().find(task=>task.applyParametersToFuture);
+  if(template)copyTaskParameters(template,item);
   state.tasks.push(item);state.activeTaskId=id;renderTask();renderExplorer();openDocument('task',name,{taskId:id});activateSection('project',true);if(window.innerWidth<=820)showExplorer(false);updateAgent();scheduleSave();setStatus('已创建项目任务');
 }
 function renderVisualSources(){

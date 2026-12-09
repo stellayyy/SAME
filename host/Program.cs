@@ -142,9 +142,21 @@ internal sealed class ClientWindow : Form
         }
         if (method == "openProject")
         {
-            using var dialog = new OpenFileDialog { Filter = "SAME project|project.same.json", Title = "打开 SAME 项目 / Open project" };
+            var documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            var startPath = Directory.Exists(projectPath) ? Path.GetFullPath(projectPath)
+                : Directory.Exists(documentsPath) ? documentsPath
+                : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            using var dialog = new FolderBrowserDialog
+            {
+                Description = "选择包含 project.same.json 的 SAME 项目文件夹 / Select a SAME project folder",
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = false,
+                SelectedPath = startPath
+            };
             if (dialog.ShowDialog(this) != DialogResult.OK) return null;
-            var nextPath = Path.GetDirectoryName(dialog.FileName)!;
+            var nextPath = Path.GetFullPath(dialog.SelectedPath);
+            if (!File.Exists(Path.Combine(nextPath, "project.same.json")))
+                throw new InvalidDataException("所选文件夹不是有效的 SAME 项目，缺少 project.same.json / The selected folder is not a valid SAME project folder");
             object result = File.Exists(PythonPath())
                 ? await Python("load", new { project = nextPath }, requestId)
                 : LoadProjectWithoutPython(nextPath);
