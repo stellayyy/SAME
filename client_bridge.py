@@ -509,9 +509,17 @@ def report(store, task, result, config, directory):
 
 def run_task(store, task, configured_rscript):
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
-    directory = store.project_dir / "results" / run_id
+    directory = None
     config = {}
     try:
+        task_id = task["id"]
+        if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", task_id) or Path(task_id).is_reserved():
+            raise ValueError("无效的任务 ID / Invalid task ID")
+        results_root = store.project_dir / "results"
+        directory = results_root / task_id / run_id
+        if not directory.resolve().is_relative_to(results_root.resolve()):
+            directory = None
+            raise ValueError("结果目录超出项目范围 / Invalid results directory")
         directory.mkdir(parents=True)
         config = build_config(store, task, directory)
         rscript = rscript_path(configured_rscript)
@@ -568,7 +576,7 @@ def run_task(store, task, configured_rscript):
             "result": result,
         }
         try:
-            if directory.is_dir():
+            if directory is not None and directory.is_dir():
                 write_json(directory / "result.json", {**result, "configuration": config or {"task": task}})
         except OSError:
             pass
