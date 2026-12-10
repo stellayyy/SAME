@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import sys
+import traceback
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -57,7 +58,7 @@ def source_payload(source):
                 fields = [str(index) for index in range(1, dataset.count + 1)]
     return {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
             "kind": KINDS.get(source.data_type, "geometry"), "format": Path(source.path).suffix[1:].upper(),
-            "source": "本地导入", "fields": fields, "extent": source.extent,
+            "source": source.source, "fields": fields, "extent": source.extent,
             "unit": source.crs, "crs": source.crs, "records": source.records,
             "preview": preview, "warnings": source.warnings}
 
@@ -509,9 +510,17 @@ def report(store, task, result, config, directory):
 
 def run_task(store, task, configured_rscript):
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
-    directory = store.project_dir / "results" / run_id
+    directory = None
     config = {}
     try:
+        task_id = task["id"]
+        if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", task_id) or Path(task_id).is_reserved():
+            raise ValueError("无效的任务 ID / Invalid task ID")
+        results_root = store.project_dir / "results"
+        directory = results_root / task_id / run_id
+        if not directory.resolve().is_relative_to(results_root.resolve()):
+            directory = None
+            raise ValueError("结果目录超出项目范围 / Invalid results directory")
         directory.mkdir(parents=True)
         config = build_config(store, task, directory)
         rscript = rscript_path(configured_rscript)
@@ -568,7 +577,7 @@ def run_task(store, task, configured_rscript):
             "result": result,
         }
         try:
-            if directory.is_dir():
+            if directory is not None and directory.is_dir():
                 write_json(directory / "result.json", {**result, "configuration": config or {"task": task}})
         except OSError:
             pass
@@ -632,6 +641,49 @@ def dispatch(operation, payload):
         return {"saved": True}
     if operation == "run":
         return run_task(store, payload["task"], payload.get("rscript", ""))
+    if operation == "agent":
+        request = payload.get("task", payload)
+        action = request.get("action", "plan")
+        if action in {"discover", "confirm_candidates", "cancel_candidates", "retry_download", "retry_analysis"}:
+            from core.agent.raster_discovery import discover
+
+            return discover(store.project_dir, request)
+        from core.agent.raster_workflow import invoke_agent
+        if action in {"plan", "revise"}:
+            task = request["task"]
+            if task.get("kind") != "raster":
+                raise ValueError("当前 Agent 原型仅接入栅格交叉验证分支")
+            try:
+                import rasterio  # noqa: F401
+            except ImportError as error:
+                raise RuntimeError("当前 SAME 客户端 Python 环境缺少 rasterio。请关闭客户端，在 SAME.Client.exe 所在目录运行 setup_client.bat 安装依赖后重试。") from error
+            known_rasters = [source_payload(source) for source in store.sources if source.data_type == "栅格数据"]
+            if len(known_rasters) < 2:
+                raise ValueError("项目内至少需要两份已登记栅格数据")
+            from core.validation import GLOBAL_GROUPS, RASTER_LOCAL_METRICS
+            allowed_metrics = {"samples", *(key for group in GLOBAL_GROUPS.values() for key, _ in group[1]), *(key for key, _ in RASTER_LOCAL_METRICS)}
+            allowed_outputs = {"scatter", "difference"}
+            task_spec = {
+                "task": task,
+                "rscript": payload.get("rscript", ""),
+                "allowed_metrics": sorted(allowed_metrics),
+                "allowed_outputs": sorted(allowed_outputs),
+                "selected": task.get("selected", []),
+                "outputs": task.get("outputs", []),
+                "window_size": int(task.get("bandwidth", {}).get("window", 5)),
+                "current_data_ids": task.get("dataIds", []),
+                "current_data_names": task.get("dataNames", []),
+            }
+            return invoke_agent(str(store.project_dir), action, {
+                "request": request.get("request", ""), "threadId": request.get("threadId", ""), "task": task_spec,
+                "datasets": [{key: data[key] for key in ("id", "name", "kind", "format", "extent", "crs", "records", "fields")} for data in known_rasters],
+            })
+        if action in {"confirm", "cancel"}:
+            return invoke_agent(str(store.project_dir), action, {
+                "threadId": request.get("threadId", ""),
+                "request": request.get("request", ""),
+            })
+        raise ValueError("不支持的 Agent 操作")
     if operation == "categories":
         task = payload["task"]
         sources = selected_sources(store, task["dataIds"])
@@ -685,12 +737,22 @@ def dispatch(operation, payload):
 
 
 def main():
+    operation = sys.argv[1] if len(sys.argv) > 1 else ""
     try:
         payload = json.load(sys.stdin)
         with contextlib.redirect_stdout(sys.stderr):
-            result = dispatch(sys.argv[1], payload)
+            result = dispatch(operation, payload)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, default=str))
     except Exception as error:
+        if operation == "agent":
+            try:
+                log_path = ROOT / ".runtime" / "logs" / "agent-errors.log"
+                log_path.parent.mkdir(parents=True, exist_ok=True)
+                with log_path.open("a", encoding="utf-8") as log:
+                    log.write(f"\n[{datetime.now().isoformat(timespec='seconds')}] {type(error).__name__}: {error}\n")
+                    log.write(traceback.format_exc())
+            except OSError:
+                pass
         print(json.dumps({"error": str(error)}, ensure_ascii=False))
 
 
