@@ -1104,7 +1104,7 @@ function updateAgent(){
           :result?.status==='confirmed'?2
             :result?.status==='interrupted'?1
               :discoveryBusy?0:null
-    :item.stage;
+    :(item?.stage??null);
   $('#agent-project-line').replaceChildren(makeLiteral('span',state.project+'  /  '+(item?.name||'未选择项目任务')));
   const root=$('#agent-steps'),workflowScrollTop=root.parentElement.scrollTop;root.replaceChildren();
   workflowSteps.forEach((label,index)=>{
@@ -1141,7 +1141,7 @@ function updateAgent(){
   root.parentElement.scrollTop=workflowScrollTop;
   const position=$('#agent-workflow-position');
   position.textContent=searching?(failureStage===4?'分析计划生成失败':failureStage===3?'预处理失败':planning?'正在生成分析计划':preparing?'正在准备分析':downloading?'正在下载数据':discoveryBusy?'正在处理':result?.status==='interrupted'?'等待确认候选':result?.status==='confirmed'?'候选已确认':result?.status==='downloaded'?'数据已归档':result?.status==='download_partial'?'部分数据已归档':'等待检索需求')
-    :(stage>=6?'工作流已完成':`第 ${stage+1} 步 / ${workflowSteps.length}`);
+    :(stage===null?'未选择项目任务':stage>=6?'工作流已完成':`第 ${stage+1} 步 / ${workflowSteps.length}`);
   $('#agent-context').textContent=!item?'请先新建或选择一个栅格交叉验证任务，智能体会在该任务中推进检索、下载、分析与报告。'
     :failureStage!==undefined?'两份或更多已归档的数据可以用于重试。'
     :searching?'候选确认后开始获取数据。分析计划生成后，需确认才会运行算法。'
