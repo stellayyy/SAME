@@ -1,0 +1,3 @@
+﻿case,format,title,status,raw_rows,normalized_rows,final_rows,seconds,global_run,geometry_run,gwr_run,error
+,,,pass,56,,49,,,,,
+,,,pass,51,,49,,,,,

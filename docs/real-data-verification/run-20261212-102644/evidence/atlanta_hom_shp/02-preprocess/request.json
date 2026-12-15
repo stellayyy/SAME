@@ -1,0 +1,14 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "f814be82fbeb617eb9b9"
+    ],
+    "outputName": "atlanta_hom_shp_1",
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ]
+  }
+}

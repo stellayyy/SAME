@@ -1,0 +1,34 @@
+{
+  "message": "坐标系转换完成：EPSG:4326 → EPSG:5070，共 56 个要素。",
+  "message_en": "CRS transformation complete: EPSG:4326 → EPSG:5070; 56 features processed.",
+  "data": [
+    {
+      "id": "e648dda84fed45418ba3",
+      "name": "geoboundaries_3_1cee1413.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\data\\attributes\\geoboundaries_3_1cee1413.gpkg",
+      "kind": "attribute",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "shapeName",
+        "shapeISO",
+        "shapeID",
+        "shapeGroup",
+        "shapeType"
+      ],
+      "extent": "-10428973.2399, -78162.6829 ~ 3407884.5482, 6747270.6197",
+      "unit": "EPSG:5070 · NAD83 / Conus Albers",
+      "crs": "EPSG:5070 · NAD83 / Conus Albers",
+      "records": "56 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    }
+  ],
+  "details": {
+    "source_crs": "EPSG:4326",
+    "target_crs": "EPSG:5070",
+    "feature_count": 56
+  }
+}

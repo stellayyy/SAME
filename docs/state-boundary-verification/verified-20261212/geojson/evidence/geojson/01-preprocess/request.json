@@ -1,0 +1,15 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\geojson\\project",
+  "task": {
+    "tool": "字段与空间单元匹配",
+    "dataIds": [
+      "28ab165ae743a87c3a4a",
+      "eea135a35e784e9e5752"
+    ],
+    "outputName": "geojson_0",
+    "joinKeys": [
+      "state_id",
+      "state_id"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "cbc63ee265d0d1ffc1ec",
+      "name": "China_raster.tif",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\map-language-verification\\run-20261214-224759\\project\\data\\rasters\\China_raster.tif",
+      "kind": "raster",
+      "format": "TIF",
+      "source": "本地导入",
+      "fields": [
+        "1"
+      ],
+      "extent": "110.0000, 25.0000 ~ 120.0000, 35.0000",
+      "unit": "EPSG:4326",
+      "crs": "EPSG:4326",
+      "records": "64×64 · 1 波段",
+      "preview": [],
+      "warnings": [
+        "分辨率 0.16 × 0.16 m"
+      ],
+      "hasGeometry": false
+    }
+  ],
+  "errors": []
+}

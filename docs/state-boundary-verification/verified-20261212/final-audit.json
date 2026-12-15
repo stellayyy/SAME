@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "pairs": [
+    {
+      "pair": "geojson",
+      "global_rmse": 14732.879001607704,
+      "global_r2": 0.9865175360684519,
+      "local_r2_median": 0.9955,
+      "finite_local_rows": 49,
+      "saved_runs": 2,
+      "saved_tasks": 2,
+      "local_bounds_valid": true
+    },
+    {
+      "pair": "kml",
+      "global_rmse": 14886.39690913978,
+      "global_r2": 0.9859720466593433,
+      "local_r2_median": 0.9959,
+      "finite_local_rows": 49,
+      "saved_runs": 2,
+      "saved_tasks": 2,
+      "local_bounds_valid": true
+    }
+  ],
+  "source_files_unchanged": true,
+  "ui_checks": 11,
+  "ui_errors": []
+}

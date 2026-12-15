@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "production_files": [
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\core\\swipe.py",
+      "before_sha256": "3a6ad264a52ee7822da0a5ff911779991d03bcf10eadc228edcb16f8a1f6e262",
+      "after_sha256": "74a8a3a39fc4dc1299b67d7f089fa4be9c6df1e5d098e7bce2b5beac61fe5bfd"
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\client_bridge.py",
+      "before_sha256": "10e6f6c69785cf80e0601b6e0760e94b718b5b806b5f31fe9004becd71b3682a",
+      "after_sha256": "e526ce5bb8c2ea8ad687d3e6e51fa16c752870168635d833797c317e3d31224d"
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\host\\Program.cs",
+      "before_sha256": "03570b7b182338662df2531b799750dcaf98bab34f1d95f5739d7bbdd843b9fa",
+      "after_sha256": "4ddfecc652d10ff1eafb4d3813b3209b350d0b307aabc6dd6bafbedbcfd993cc"
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\wwwroot\\preview.js",
+      "before_sha256": "e53cdb37b0c8f69db472feea4fe02b89c39d296796efccf07beedd440c478a4d",
+      "after_sha256": "b42753c4b306a167d9c9e71a3b03956951cb71bb7a95f32f3c3a180293a5013e"
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\wwwroot\\map-workspace.css",
+      "before_sha256": "6e4862b2b508498a6c06250b2d8a2248c2de68ef1837cc3ba9d5d61c47d5316a",
+      "after_sha256": "b5a24ab56f3b3bb0cdfbad84b3dc7fc19f3119cd06f775ed867955b930dabcb4"
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\wwwroot\\vector-preview.css",
+      "before_sha256": "0445fe014ec1c30f80e66ccb960dec69c466df1b50de04e5c0caae6d5010c4ec",
+      "after_sha256": "b9d77dc3bb43b25628eccd93255b2d49fde3c35a5d3af43dc2b69e36bd6aa090"
+    }
+  ],
+  "backend_checks": 8,
+  "map_language_ui_checks": 13,
+  "classification_ui_checks": 13,
+  "swipe_backend_checks": 9,
+  "swipe_ui_checks": 8,
+  "total_checks": 51,
+  "old_exe_unchanged": true,
+  "updated_exe_sha256": "041918fa1301ee2c9db400b3d2068a9a4b9f7ee2de0184fecf87a4cce7f29130",
+  "old_window_not_closed": true,
+  "native_webview_not_automated": true
+}

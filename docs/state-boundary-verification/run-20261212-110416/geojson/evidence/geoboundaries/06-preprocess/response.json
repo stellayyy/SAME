@@ -1,0 +1,37 @@
+{
+  "message": "缺失值筛选完成：检查 2 个字段，移除 0 条，保留 49 条。",
+  "message_en": "Missing-value filtering complete: checked 2 fields, removed 0 rows, retained 49.",
+  "data": [
+    {
+      "id": "9ed51594f40e243d1daf",
+      "name": "geoboundaries_5_42d3192f.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\data\\attributes\\geoboundaries_5_42d3192f.gpkg",
+      "kind": "attribute",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "state_id",
+        "state_name",
+        "area_km2",
+        "source_name"
+      ],
+      "extent": "-2356114.6925, 269573.9800 ~ 2258199.9158, 3172568.8310",
+      "unit": "EPSG:5070 · NAD83 / Conus Albers",
+      "crs": "EPSG:5070 · NAD83 / Conus Albers",
+      "records": "49 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    }
+  ],
+  "details": {
+    "input_rows": 49,
+    "removed_rows": 0,
+    "retained_rows": 49,
+    "fields": [
+      "state_id",
+      "area_km2"
+    ]
+  }
+}

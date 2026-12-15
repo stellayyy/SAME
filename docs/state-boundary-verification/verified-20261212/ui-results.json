@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "checks": [
+    "geojson: opening_saved_project_does_not_start_swipe",
+    "geojson:raw: real_import_decode_and_attribute_classification",
+    "geojson:raw: mouse_drag_and_reset",
+    "geojson:prepared: real_import_decode_and_attribute_classification",
+    "geojson:prepared: mouse_drag_and_reset",
+    "kml: opening_saved_project_does_not_start_swipe",
+    "kml:raw: real_import_decode_and_attribute_classification",
+    "kml:raw: mouse_drag_and_reset",
+    "kml:prepared: real_import_decode_and_attribute_classification",
+    "kml:prepared: mouse_drag_and_reset",
+    "no_frontend_page_errors"
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\geojson-raw-swipe.png",
+    "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\geojson-prepared-swipe.png",
+    "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\kml-raw-swipe.png",
+    "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\kml-prepared-swipe.png"
+  ],
+  "note": "真实前端与Python入口；仅模拟原生文件选择返回值，不宣称自动操作Windows文件对话框。"
+}

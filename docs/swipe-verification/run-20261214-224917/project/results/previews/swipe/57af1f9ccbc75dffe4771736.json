@@ -1,0 +1,45 @@
+{
+  "key": "57af1f9ccbc75dffe4771736",
+  "crs": "EPSG:4326",
+  "bounds": [
+    113.73931428571427,
+    29.979999999999993,
+    115.26068571428573,
+    31.020000000000007
+  ],
+  "width": 1024,
+  "height": 700,
+  "layers": [
+    {
+      "name": "marker-wgs84.tif",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\57af1f9ccbc75dffe4771736-a.png",
+      "url": "https://same-results.local/previews/swipe/57af1f9ccbc75dffe4771736-a.png",
+      "bounds": [
+        114.0,
+        30.0,
+        115.0,
+        31.0
+      ],
+      "band": 1
+    },
+    {
+      "name": "marker-mercator.tif",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\57af1f9ccbc75dffe4771736-b.png",
+      "url": "https://same-results.local/previews/swipe/57af1f9ccbc75dffe4771736-b.png",
+      "bounds": [
+        114.0,
+        29.999999999999993,
+        115.0,
+        31.000000000000007
+      ],
+      "band": 1
+    }
+  ],
+  "stretch": [
+    34.24628448486328,
+    1565.3045654296875
+  ],
+  "overlap": true,
+  "note": "可见图层统一坐标系和联合范围；栅格默认第 1 波段、共用 2%–98% 拉伸；矢量最多显示 5000 要素。",
+  "note_en": "Visible layers share one CRS and union extent. Rasters use band 1 with a shared 2%–98% stretch; vectors display up to 5,000 features."
+}

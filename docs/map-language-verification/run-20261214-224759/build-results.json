@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "exe": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\SAME.Client.updated.exe",
+  "exe_sha256": "041918fa1301ee2c9db400b3d2068a9a4b9f7ee2de0184fecf87a4cce7f29130",
+  "embedded_host_sha256": "41a23439c3a90fd36c303c326049d6192171bc899de0aa0442d24622381c3c3c",
+  "embedded_host_matches_build": true,
+  "original_exe_not_replaced": true
+}

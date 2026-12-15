@@ -32,7 +32,7 @@ from pyproj import Transformer
 from shapely.geometry import Polygon
 
 FORMATS = {
-    'shp': 'ESRI Shapefile', 'gpkg': 'GPKG', 'geojson': 'GeoJSON',
+    'shp': 'ESRI Shapefile', 'gpkg': 'GPKG', 'geojson': 'GeoJSON', 'json': 'GeoJSON',
     'kml': 'LIBKML', 'kmz': 'LIBKML', 'gml': 'GML',
     'csv': None, 'xlsx': None, 'xlsm': None, 'xls': None,
 }
@@ -201,13 +201,15 @@ class Verification:
         require(len(result['data']) == 1, 'Expected exactly one imported dataset')
         return result['data'][0]
 
-    def output_frame(self, result, vector):
+    def output_frame(self, result, vector, suffix=None):
         require(len(result['data']) == 1, 'Expected one output')
         source = result['data'][0]
         require(Path(source['path']).is_relative_to(self.project), 'Output escaped test project')
-        require(Path(source['path']).suffix == ('.gpkg' if vector else '.csv'), 'Unexpected output format')
+        expected_suffix = suffix or ('.gpkg' if vector else '.csv')
+        require(Path(source['path']).suffix == expected_suffix, 'Unexpected output format')
         frame = bridge.read_table(source['path'])
-        require(source['kind'] == ('geometry' if vector else 'attribute'), 'Output classification incorrect')
+        require(source['kind'] == ('geometry' if expected_suffix == '.shp' else 'attribute'), 'Output classification incorrect')
+        require(source['hasGeometry'] == vector, 'Spatial preview capability incorrect')
         return frame
 
     def task(self, source, tool, **kwargs):
@@ -219,6 +221,8 @@ class Verification:
         self.paths[fmt] = path
         source = self.import_file(path, cli=True)
         self.sources[fmt] = source
+        require(source['kind'] == ('geometry' if fmt == 'shp' else 'attribute'), 'Input classification incorrect')
+        require(source['hasGeometry'] == bool(FORMATS[fmt]), 'Input geometry capability incorrect')
         frame = bridge.read_table(source['path'])
         require(len(frame) == 8, f'Expected 8 input records, got {len(frame)}')
         require(frame['unit_id'].tolist() == IDS, 'Input IDs changed')
@@ -252,7 +256,7 @@ class Verification:
         source = source or self.sources[fmt]
         task = self.task(source, '缺失值筛选', fields=['value_a','label'], outputName=fmt+'_complete')
         result = self.cli('preprocess', {'task': task}) if cli else self.rpc('preprocess', task)
-        frame = self.output_frame(result, bool(FORMATS[fmt]))
+        frame = self.output_frame(result, bool(FORMATS[fmt]), '.shp' if fmt == 'shp' else None)
         require(frame['unit_id'].tolist() == KEPT, f'Wrong retained IDs: {frame["unit_id"].tolist()}')
         require(result['details']['input_rows'] == 8 and result['details']['removed_rows'] == 2, 'Wrong removal counts')
         require(pd.to_numeric(frame['value_a']).tolist() == [10.,20.,50.,60.,70.,80.], 'Retained numbers changed')
@@ -294,7 +298,7 @@ class Verification:
         require(int((~before.geometry.is_valid & ~null_empty).sum()) == 1, 'Invalid fixture not preserved')
         require(int(null_empty.sum()) == (2 if empty else 0), 'Empty fixture not preserved by format driver')
         result = self.rpc('preprocess', self.task(source, '矢量修复'))
-        frame = self.output_frame(result, True)
+        frame = self.output_frame(result, True, '.shp' if fmt == 'shp' else None)
         require(len(frame) == (6 if empty else 8), 'Repair feature count incorrect')
         require(frame.geometry.is_valid.all() and not frame.geometry.is_empty.any() and not frame.geometry.isna().any(), 'Invalid/null geometry remains')
         require(frame['unit_id'].tolist() == (IDS[:6] if empty else IDS), 'Repair removed wrong IDs')
@@ -307,7 +311,7 @@ class Verification:
     def reproject(self, fmt):
         source = self.sources[fmt]
         result = self.rpc('preprocess', self.task(source, '坐标系转换', targetCrs='EPSG:32650'))
-        frame = self.output_frame(result, True)
+        frame = self.output_frame(result, True, '.shp' if fmt == 'shp' else None)
         require(len(frame) == 8 and frame.crs.to_epsg() == 32650, 'Output CRS/count incorrect')
         expected = Transformer.from_crs(4326,32650,always_xy=True).transform(116.,39.)
         actual = list(frame.iloc[0].geometry.exterior.coords)[0][:2]
@@ -427,7 +431,7 @@ class Verification:
                   '## 环境','', '```json',json.dumps(environment,ensure_ascii=False,indent=2),'```','',
                   '## 限制','',
                   '- 结论针对本报告记录的依赖版本和这些可控样例，不代表任意外部文件、驱动组合、大文件或损坏文件均受支持。',
-                  '- 矢量统一输出 GPKG，属性表统一输出 UTF-8 BOM CSV；不承诺原格式往返或保留 Excel 格式/公式/宏、KML 样式、字段别名等附加信息。',
+                  '- SHP 筛选、修复及坐标转换保留 SHP；其他空间属性数据和矢量键匹配输出属性 GPKG，普通属性表输出 UTF-8 BOM CSV；不承诺原格式往返或保留 Excel 格式/公式/宏、KML 样式、字段别名等附加信息。',
                   '- 使用单图层矢量和首工作表；未覆盖多图层选择、多个工作表、三维/曲线几何、远程链接或复杂 GML 应用模式。',
                   '- 样例使用 Polygon；几何修复可能将其变为 MultiPolygon。不同驱动可能将空 Polygon 序列化为 null，按总清理数及保留编号判断。',
                   '- KML/KMZ 写入驱动拒绝写出自交面，因此先生成正常文件，再在 KML XML 坐标中注入已知自交面；客户端仍读取真实格式文件。',

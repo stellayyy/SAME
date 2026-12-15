@@ -1,0 +1,14 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "68562e57173d2b64682b"
+    ],
+    "outputName": "geoboundaries_1",
+    "fields": [
+      "shapeName",
+      "shapeISO"
+    ]
+  }
+}

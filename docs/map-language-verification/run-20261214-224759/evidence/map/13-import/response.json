@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "d0436515845c67129a75",
+      "name": "missing_crs.tif",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\map-language-verification\\run-20261214-224759\\project\\data\\rasters\\missing_crs.tif",
+      "kind": "raster",
+      "format": "TIF",
+      "source": "本地导入",
+      "fields": [
+        "1"
+      ],
+      "extent": "110.0000, 25.0000 ~ 120.0000, 35.0000",
+      "unit": "无 CRS",
+      "crs": "无 CRS",
+      "records": "8×8 · 1 波段",
+      "preview": [],
+      "warnings": [
+        "分辨率 1.25 × 1.25 m"
+      ],
+      "hasGeometry": false
+    }
+  ],
+  "errors": []
+}

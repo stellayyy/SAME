@@ -1,0 +1,15 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\kml\\project",
+  "task": {
+    "tool": "字段与空间单元匹配",
+    "dataIds": [
+      "97110fe3911166e6f383",
+      "b7dbbfe23c3a9818531d"
+    ],
+    "outputName": "kml_0",
+    "joinKeys": [
+      "state_id",
+      "state_id"
+    ]
+  }
+}

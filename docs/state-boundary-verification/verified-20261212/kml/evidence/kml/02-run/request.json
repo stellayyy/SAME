@@ -1,0 +1,35 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\kml\\project",
+  "task": {
+    "id": "kml_global",
+    "name": "kml · global",
+    "kind": "attribute",
+    "dataIds": [
+      "d8f7bbd360439fd852a1",
+      "e3ecb4d3bfd064581daa"
+    ],
+    "fields": [
+      "area_km2",
+      "area_km2"
+    ],
+    "selected": [
+      "r2",
+      "pearson",
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "slope",
+      "intercept"
+    ],
+    "outputs": [
+      "scatter",
+      "error_hist"
+    ],
+    "joinKeys": [
+      "state_id",
+      "state_id"
+    ]
+  }
+}

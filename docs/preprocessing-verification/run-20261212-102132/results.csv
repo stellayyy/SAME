@@ -1,0 +1,87 @@
+﻿format,operation,status,seconds,error
+shp,import_cli_and_metadata,PASS,1.9,
+shp,missing_values_cli,PASS,1.31,
+shp,unique_key_match,PASS,0.591,
+shp,repair_self_intersection,PASS,0.319,
+shp,repair_null_empty_geometries,PASS,0.338,
+shp,crs_reprojection,PASS,0.456,
+shp,reject_duplicate_key,PASS,0.163,
+shp,reject_missing_key,PASS,0.107,
+shp,full_chain_and_project_reload,PASS,6.134,
+shp,source_files_unchanged,PASS,0.002,
+gpkg,import_cli_and_metadata,PASS,0.524,
+gpkg,missing_values_cli,PASS,1.601,
+gpkg,unique_key_match,PASS,0.294,
+gpkg,repair_self_intersection,PASS,0.292,
+gpkg,repair_null_empty_geometries,PASS,0.226,
+gpkg,crs_reprojection,PASS,0.162,
+gpkg,reject_duplicate_key,PASS,0.165,
+gpkg,reject_missing_key,PASS,0.165,
+gpkg,full_chain_and_project_reload,PASS,2.414,
+gpkg,source_files_unchanged,PASS,0.001,
+geojson,import_cli_and_metadata,PASS,0.289,
+geojson,missing_values_cli,PASS,1.264,
+geojson,unique_key_match,PASS,0.398,
+geojson,repair_self_intersection,PASS,0.221,
+geojson,repair_null_empty_geometries,PASS,0.376,
+geojson,crs_reprojection,PASS,0.108,
+geojson,reject_duplicate_key,PASS,0.256,
+geojson,reject_missing_key,PASS,0.122,
+geojson,full_chain_and_project_reload,PASS,3.539,
+geojson,source_files_unchanged,PASS,0.001,
+kml,import_cli_and_metadata,PASS,1.279,
+kml,missing_values_cli,PASS,2.674,
+kml,unique_key_match,PASS,0.373,
+kml,repair_self_intersection,PASS,0.211,
+kml,repair_null_empty_geometries,PASS,0.463,
+kml,crs_reprojection,PASS,0.197,
+kml,reject_duplicate_key,PASS,0.443,
+kml,reject_missing_key,PASS,0.191,
+kml,full_chain_and_project_reload,PASS,4.042,
+kml,source_files_unchanged,PASS,0.001,
+kmz,import_cli_and_metadata,FAIL,0.356,"OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+"
+gml,import_cli_and_metadata,FAIL,0.218,"OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+"
+csv,import_cli_and_metadata,PASS,1.271,
+csv,missing_values_cli,PASS,1.74,
+csv,unique_key_match,PASS,0.223,
+csv,reject_duplicate_key,PASS,0.411,
+csv,reject_missing_key,PASS,0.394,
+csv,full_chain_and_project_reload,FAIL,0.988,"OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+"
+csv,source_files_unchanged,PASS,0.001,
+xlsx,import_cli_and_metadata,PASS,1.746,
+xlsx,missing_values_cli,PASS,1.517,
+xlsx,unique_key_match,PASS,0.128,
+xlsx,reject_duplicate_key,PASS,0.165,
+xlsx,reject_missing_key,PASS,0.148,
+xlsx,full_chain_and_project_reload,PASS,1.894,
+xlsx,source_files_unchanged,PASS,0.001,
+xlsm,import_cli_and_metadata,PASS,0.958,
+xlsm,missing_values_cli,PASS,1.086,
+xlsm,unique_key_match,PASS,0.096,
+xlsm,reject_duplicate_key,PASS,0.184,
+xlsm,reject_missing_key,PASS,0.158,
+xlsm,full_chain_and_project_reload,PASS,1.389,
+xlsm,source_files_unchanged,PASS,0.0,
+xls,import_cli_and_metadata,FAIL,0.007,No module named 'xlwt'
+all,production_code_unchanged,PASS,0.003,

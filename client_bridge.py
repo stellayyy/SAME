@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import sys
+import traceback
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -39,6 +40,14 @@ def source_id(source):
     return hashlib.sha256(str(Path(source.path).resolve()).encode("utf-8")).hexdigest()[:20]
 
 
+def is_vector_source(source):
+    return Path(source.path).suffix.lower() in {".shp", ".gpkg", ".geojson", ".json", ".kml", ".kmz", ".gml"}
+
+
+def vector_output_suffix(source):
+    return ".shp" if Path(source.path).suffix.lower() == ".shp" else ".gpkg"
+
+
 def source_payload(source):
     metadata = read_metadata(source.path)
     preview = metadata.get("preview", [])
@@ -57,9 +66,9 @@ def source_payload(source):
                 fields = [str(index) for index in range(1, dataset.count + 1)]
     return {"id": source_id(source), "name": Path(source.path).name, "path": source.path,
             "kind": KINDS.get(source.data_type, "geometry"), "format": Path(source.path).suffix[1:].upper(),
-            "source": "本地导入", "fields": fields, "extent": source.extent,
+            "source": source.source, "fields": fields, "extent": source.extent,
             "unit": source.crs, "crs": source.crs, "records": source.records,
-            "preview": preview, "warnings": source.warnings}
+            "preview": preview, "warnings": source.warnings, "hasGeometry": is_vector_source(source)}
 
 
 def load_project(store):
@@ -117,6 +126,9 @@ def preprocess_output_path(store, name, suffix):
 def write_vector_output(frame, target):
     if not hasattr(frame, "geometry"):
         raise ValueError("输入数据没有几何列 / The input has no geometry column")
+    if target.suffix.lower() == ".shp":
+        frame.to_file(target, driver="ESRI Shapefile", encoding="UTF-8", index=False)
+        return
     layer_name = target.stem
     # GDAL reserves the gpkg prefix for GeoPackage internal tables.
     if layer_name.casefold().startswith("gpkg"):
@@ -164,7 +176,7 @@ def preprocess_missing_values(store, source, task):
     if cleaned.empty:
         raise ValueError("筛选后没有剩余记录 / No records remain after filtering")
     is_vector = isinstance(frame, gpd.GeoDataFrame)
-    suffix = ".gpkg" if is_vector else ".csv"
+    suffix = vector_output_suffix(source) if is_vector else ".csv"
     target = preprocess_output_path(store, task.get("outputName") or f"{Path(source.path).stem}_complete", suffix)
     if is_vector:
         write_vector_output(cleaned, target)
@@ -220,7 +232,7 @@ def preprocess_attribute_match(store, sources, task):
 
     imported = store.import_source(str(target))
     return {
-        "message": f"空间单元匹配完成：参考数据 {len(left_frame)} 条、比较数据 {len(right_frame)} 条，匹配 {len(matched)} 条。",
+        "message": f"空间单元匹配完成：参考数据 {len(left_frame)} 条、比较数据 {len(right_frame)} 条，匹配 {len(matched)} 条；结果作为属性数据用于交叉验证。",
         "message_en": f"Spatial-unit matching complete: {len(matched)} matched records from {len(left_frame)} reference and {len(right_frame)} comparison rows.",
         "data": [source_payload(imported)],
         "details": {"reference_rows": len(left_frame), "comparison_rows": len(right_frame), "matched_rows": len(matched),
@@ -232,7 +244,7 @@ def preprocess_attribute_match(store, sources, task):
 def preprocess_vector_crs(store, source, task):
     import geopandas as gpd
 
-    if source.data_type != "几何数据":
+    if not is_vector_source(source):
         raise ValueError("坐标系转换目前仅支持矢量数据 / CRS transformation currently supports vector datasets only")
     target_crs = str(task.get("targetCrs", "")).strip()
     if not target_crs:
@@ -241,7 +253,7 @@ def preprocess_vector_crs(store, source, task):
     if not isinstance(frame, gpd.GeoDataFrame) or frame.crs is None:
         raise ValueError("输入矢量数据缺少 CRS，无法安全转换 / The vector input has no CRS and cannot be transformed safely")
     converted = frame.to_crs(target_crs)
-    target = preprocess_output_path(store, task.get("outputName") or f"{Path(source.path).stem}_reprojected", ".gpkg")
+    target = preprocess_output_path(store, task.get("outputName") or f"{Path(source.path).stem}_reprojected", vector_output_suffix(source))
     write_vector_output(converted, target)
     imported = store.import_source(str(target))
     return {
@@ -256,7 +268,7 @@ def preprocess_vector_repair(store, source, task):
     import geopandas as gpd
     from shapely import make_valid
 
-    if source.data_type != "几何数据":
+    if not is_vector_source(source):
         raise ValueError("矢量修复仅支持矢量数据 / Geometry repair supports vector datasets only")
     frame = read_table(source.path)
     if not isinstance(frame, gpd.GeoDataFrame):
@@ -271,7 +283,7 @@ def preprocess_vector_repair(store, source, task):
     frame = frame[frame.geometry.notna() & ~frame.geometry.is_empty].copy()
     if frame.empty:
         raise ValueError("修复并移除空几何后没有可用要素 / No usable features remain after geometry repair")
-    target = preprocess_output_path(store, task.get("outputName") or f"{Path(source.path).stem}_repaired", ".gpkg")
+    target = preprocess_output_path(store, task.get("outputName") or f"{Path(source.path).stem}_repaired", vector_output_suffix(source))
     write_vector_output(frame, target)
     imported = store.import_source(str(target))
     removed = original_count - len(frame)
@@ -297,6 +309,7 @@ def attribute_config(task, sources, directory):
             raise ValueError("至少选择两个不同字段 / Select at least two different fields")
         config.update(data_path=sources[0].path, variables=variables)
     else:
+        import geopandas as gpd
         import pandas as pd
         other = read_table(sources[1].path)
         keys = task.get("joinKeys", [])
@@ -305,6 +318,9 @@ def attribute_config(task, sources, directory):
         validate_unique_join_key(frame, keys[0], "参考数据")
         validate_unique_join_key(other, keys[1], "比较数据")
         left = pd.DataFrame({"join_key": frame[keys[0]].astype(str), "reference_Y": frame[fields[0]]})
+        geometry_name = frame.geometry.name if isinstance(frame, gpd.GeoDataFrame) else None
+        if geometry_name:
+            left[geometry_name] = frame.geometry.to_numpy()
         coordinates = task.get("coordinates", {})
         for coordinate in (coordinates.get("x"), coordinates.get("y")):
             if coordinate and coordinate in frame:
@@ -313,8 +329,13 @@ def attribute_config(task, sources, directory):
         joined = left.merge(right, how="inner", on="join_key", validate="one_to_one")
         if len(joined) < 2:
             raise ValueError("连接后有效空间单元不足两个 / Fewer than two matching spatial units")
-        target = directory / "paired_attributes.csv"
-        joined.to_csv(target, index=False, encoding="utf-8-sig")
+        if geometry_name:
+            joined = gpd.GeoDataFrame(joined, geometry=geometry_name, crs=frame.crs)
+            target = directory / "paired_attributes.gpkg"
+            write_vector_output(joined, target)
+        else:
+            target = directory / "paired_attributes.csv"
+            joined.to_csv(target, index=False, encoding="utf-8-sig")
         config.update(data_path=str(target), variables=["reference_Y", "comparison_X"],
                       join_summary={"reference_rows": len(frame), "comparison_rows": len(other), "matched": len(joined),
                                     "unmatched_reference": len(frame) - len(joined), "unmatched_comparison": len(other) - len(joined)})
@@ -341,6 +362,8 @@ def rscript_path(configured):
 def build_config(store, task, directory):
     kind = task["kind"]
     sources = selected_sources(store, task.get("dataIds", []))
+    if kind == "geometry" and any(Path(source.path).suffix.lower() != ".shp" for source in sources):
+        raise ValueError("几何数据任务仅支持 Shapefile（.shp）。其他矢量格式请新建属性数据任务并选择数值字段；历史结果保持不变。 / Geometry tasks support .shp only; create an attribute task for other vector formats.")
     compatible_types = {"属性数据", "几何数据"} if kind == "attribute" else {
         {"raster": "栅格数据", "geometry": "几何数据"}.get(kind, "")
     }
@@ -472,8 +495,8 @@ def vector_preview(store, task):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
 
     source = selected_sources(store, task.get("dataIds", []))[0]
-    if source.data_type != "几何数据":
-        raise ValueError("请选择几何数据以生成矢量预览")
+    if not is_vector_source(source):
+        raise ValueError("请选择带几何信息的属性数据或 Shapefile 以生成矢量预览")
     frame = read_vector_frame(source.path)
     frame = frame[frame.geometry.notna() & ~frame.geometry.is_empty]
     if frame.empty:
@@ -509,9 +532,17 @@ def report(store, task, result, config, directory):
 
 def run_task(store, task, configured_rscript):
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
-    directory = store.project_dir / "results" / run_id
+    directory = None
     config = {}
     try:
+        task_id = task["id"]
+        if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", task_id) or Path(task_id).is_reserved():
+            raise ValueError("无效的任务 ID / Invalid task ID")
+        results_root = store.project_dir / "results"
+        directory = results_root / task_id / run_id
+        if not directory.resolve().is_relative_to(results_root.resolve()):
+            directory = None
+            raise ValueError("结果目录超出项目范围 / Invalid results directory")
         directory.mkdir(parents=True)
         config = build_config(store, task, directory)
         rscript = rscript_path(configured_rscript)
@@ -568,7 +599,7 @@ def run_task(store, task, configured_rscript):
             "result": result,
         }
         try:
-            if directory.is_dir():
+            if directory is not None and directory.is_dir():
                 write_json(directory / "result.json", {**result, "configuration": config or {"task": task}})
         except OSError:
             pass
@@ -586,6 +617,16 @@ def dispatch(operation, payload):
         return load_project(store)
     if operation == "vectorPreview":
         return vector_preview(store, payload.get("task", {}))
+    if operation == "mapPreview":
+        from core.swipe import render_map
+        task = payload.get("task", {})
+        sources = selected_sources(store, task.get("dataIds", []))
+        return render_map(sources, store.project_dir / "results" / "previews" / "map", task)
+    if operation == "swipePreview":
+        from core.swipe import render_swipe
+        task = payload.get("task", {})
+        sources = selected_sources(store, task.get("dataIds", []))
+        return render_swipe(sources, store.project_dir / "results" / "previews" / "swipe", task)
     if operation == "import":
         imported, errors = [], []
         for path in payload["paths"]:
@@ -613,7 +654,7 @@ def dispatch(operation, payload):
             for sidecar in source_path.parent.glob(source_path.stem + ".*"):
                 if sidecar.is_file():
                     sidecar.unlink()
-        elif source.data_type == "几何数据" and source_path.suffix.lower() == ".gml":
+        elif source_path.suffix.lower() == ".gml":
             for extension in (".xsd", ".gfs"):
                 sidecar = source_path.with_suffix(extension)
                 if sidecar.is_file():
@@ -632,6 +673,49 @@ def dispatch(operation, payload):
         return {"saved": True}
     if operation == "run":
         return run_task(store, payload["task"], payload.get("rscript", ""))
+    if operation == "agent":
+        request = payload.get("task", payload)
+        action = request.get("action", "plan")
+        if action in {"discover", "confirm_candidates", "cancel_candidates", "retry_download", "retry_analysis"}:
+            from core.agent.raster_discovery import discover
+
+            return discover(store.project_dir, request)
+        from core.agent.raster_workflow import invoke_agent
+        if action in {"plan", "revise"}:
+            task = request["task"]
+            if task.get("kind") != "raster":
+                raise ValueError("当前 Agent 原型仅接入栅格交叉验证分支")
+            try:
+                import rasterio  # noqa: F401
+            except ImportError as error:
+                raise RuntimeError("当前 SAME 客户端 Python 环境缺少 rasterio。请关闭客户端，在 SAME.Client.exe 所在目录运行 setup_client.bat 安装依赖后重试。") from error
+            known_rasters = [source_payload(source) for source in store.sources if source.data_type == "栅格数据"]
+            if len(known_rasters) < 2:
+                raise ValueError("项目内至少需要两份已登记栅格数据")
+            from core.validation import GLOBAL_GROUPS, RASTER_LOCAL_METRICS
+            allowed_metrics = {"samples", *(key for group in GLOBAL_GROUPS.values() for key, _ in group[1]), *(key for key, _ in RASTER_LOCAL_METRICS)}
+            allowed_outputs = {"scatter", "difference"}
+            task_spec = {
+                "task": task,
+                "rscript": payload.get("rscript", ""),
+                "allowed_metrics": sorted(allowed_metrics),
+                "allowed_outputs": sorted(allowed_outputs),
+                "selected": task.get("selected", []),
+                "outputs": task.get("outputs", []),
+                "window_size": int(task.get("bandwidth", {}).get("window", 5)),
+                "current_data_ids": task.get("dataIds", []),
+                "current_data_names": task.get("dataNames", []),
+            }
+            return invoke_agent(str(store.project_dir), action, {
+                "request": request.get("request", ""), "threadId": request.get("threadId", ""), "task": task_spec,
+                "datasets": [{key: data[key] for key in ("id", "name", "kind", "format", "extent", "crs", "records", "fields")} for data in known_rasters],
+            })
+        if action in {"confirm", "cancel"}:
+            return invoke_agent(str(store.project_dir), action, {
+                "threadId": request.get("threadId", ""),
+                "request": request.get("request", ""),
+            })
+        raise ValueError("不支持的 Agent 操作")
     if operation == "categories":
         task = payload["task"]
         sources = selected_sources(store, task["dataIds"])
@@ -685,12 +769,22 @@ def dispatch(operation, payload):
 
 
 def main():
+    operation = sys.argv[1] if len(sys.argv) > 1 else ""
     try:
         payload = json.load(sys.stdin)
         with contextlib.redirect_stdout(sys.stderr):
-            result = dispatch(sys.argv[1], payload)
+            result = dispatch(operation, payload)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, default=str))
     except Exception as error:
+        if operation == "agent":
+            try:
+                log_path = ROOT / ".runtime" / "logs" / "agent-errors.log"
+                log_path.parent.mkdir(parents=True, exist_ok=True)
+                with log_path.open("a", encoding="utf-8") as log:
+                    log.write(f"\n[{datetime.now().isoformat(timespec='seconds')}] {type(error).__name__}: {error}\n")
+                    log.write(traceback.format_exc())
+            except OSError:
+                pass
         print(json.dumps({"error": str(error)}, ensure_ascii=False))
 
 

@@ -1,0 +1,11 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\kml\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "79090e8a21341a0eb12a"
+    ],
+    "outputName": "census_3",
+    "targetCrs": "EPSG:5070"
+  }
+}

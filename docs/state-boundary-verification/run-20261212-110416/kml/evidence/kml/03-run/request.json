@@ -1,0 +1,47 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\kml\\project",
+  "task": {
+    "id": "kml_gwr",
+    "name": "kml · gwr",
+    "kind": "attribute",
+    "dataIds": [
+      "33d58b387fc74b77aa97",
+      "33d58b387fc74b77aa97"
+    ],
+    "fields": [
+      "reference_area_km2",
+      "comparison_area_km2"
+    ],
+    "selected": [
+      "r2",
+      "pearson",
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "slope",
+      "intercept",
+      "local_r2",
+      "coefficient",
+      "local_corr",
+      "lrmse"
+    ],
+    "outputs": [
+      "scatter",
+      "error_hist",
+      "local_r2_hist",
+      "coefficient_hist",
+      "local_maps"
+    ],
+    "bandwidth": {
+      "strategy": "指定单值",
+      "kernel": "双平方核",
+      "neighborhood": "自适应邻居数",
+      "single": 35,
+      "crs": "EPSG:5070",
+      "p": 2,
+      "theta": 0
+    }
+  }
+}

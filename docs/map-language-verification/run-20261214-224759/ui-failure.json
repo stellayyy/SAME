@@ -1,0 +1,15 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Comparison Dataset'\n- 'Comparison dataset'\n              ^\n\n    at main (E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_map_language_ui.cjs:137:12)",
+  "checks": [
+    "project_open_is_lazy_no_hidden_layer_rendering",
+    "real_decoded_pngs_share_grid_without_false_country_overlap",
+    "uncheck_recomputes_extent_and_empty_selection_clears_images",
+    "raster_css_uses_same_geographic_canvas",
+    "actual_wuhan_raster_and_usa_geojson_display",
+    "missing_crs_shows_error_without_stale_centered_preview",
+    "explicit_failure_and_refresh_recovery",
+    "late_response_cannot_replace_new_layer_selection",
+    "english_phrases_are_not_fragmented_and_slash_labels_preserved"
+  ],
+  "errors": []
+}

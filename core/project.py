@@ -12,11 +12,11 @@ from .io.readers import read_metadata
 
 def _classify(suffix: str) -> tuple[str, str]:
     """按扩展名归类数据类型并返回对应图标。"""
-    if suffix in {".csv", ".xlsx", ".xls", ".xlsm"}:
+    if suffix in {".csv", ".xlsx", ".xls", ".xlsm", ".gpkg", ".geojson", ".json", ".kml", ".kmz", ".gml"}:
         return "属性数据", "▤"
     if suffix in {".tif", ".tiff", ".img", ".asc"}:
         return "栅格数据", "▦"
-    if suffix in {".gpkg", ".shp", ".geojson", ".json", ".kml", ".kmz", ".gml"}:
+    if suffix == ".shp":
         return "几何数据", "◫"
     return "其他数据", "•"
 
@@ -112,6 +112,7 @@ class ProjectStore:
                     source_path = Path(payload["path"])
                     if not source_path.is_absolute():
                         payload["path"] = str(self.project_dir / source_path)
+                    payload["data_type"], payload["icon"] = _classify(source_path.suffix.lower())
                     sources.append(DataSource(**payload))
                 return sources
             except (OSError, json.JSONDecodeError, TypeError, KeyError):
@@ -125,6 +126,7 @@ class ProjectStore:
                     source_path = Path(payload["path"])
                     if not source_path.is_absolute():
                         payload["path"] = str(self.project_dir / source_path)
+                    payload["data_type"], payload["icon"] = _classify(source_path.suffix.lower())
                     sources.append(DataSource(**payload))
                 except (TypeError, KeyError, ValueError):
                     continue
@@ -223,8 +225,8 @@ class ProjectStore:
         categories = {
             ".csv": "attributes", ".xlsx": "attributes", ".xls": "attributes", ".xlsm": "attributes",
             ".tif": "rasters", ".tiff": "rasters", ".img": "rasters", ".asc": "rasters",
-            ".shp": "geometry", ".gpkg": "geometry", ".geojson": "geometry", ".json": "geometry",
-            ".kml": "geometry", ".kmz": "geometry", ".gml": "geometry",
+            ".shp": "geometry", ".gpkg": "attributes", ".geojson": "attributes", ".json": "attributes",
+            ".kml": "attributes", ".kmz": "attributes", ".gml": "attributes",
         }
         category = categories.get(source_path.suffix.lower())
         if category is None:

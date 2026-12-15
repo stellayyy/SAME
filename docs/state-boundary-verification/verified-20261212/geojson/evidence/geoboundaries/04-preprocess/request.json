@@ -1,0 +1,11 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\geojson\\project",
+  "task": {
+    "tool": "坐标系转换",
+    "dataIds": [
+      "10792a9b598248092fc6"
+    ],
+    "outputName": "geoboundaries_3",
+    "targetCrs": "EPSG:5070"
+  }
+}

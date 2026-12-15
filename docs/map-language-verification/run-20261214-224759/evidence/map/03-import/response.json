@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "372432d4a5aa1c24fc8b",
+      "name": "Europe_control.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\map-language-verification\\run-20261214-224759\\project\\data\\attributes\\Europe_control.gpkg",
+      "kind": "attribute",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "state_id",
+        "area_km2"
+      ],
+      "extent": "0.0000, 5621521.4862 ~ 1113194.9079, 7361866.1131",
+      "unit": "EPSG:3857 · WGS 84 / Pseudo-Mercator",
+      "crs": "EPSG:3857 · WGS 84 / Pseudo-Mercator",
+      "records": "1 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "lazy_preview_no_warp_when_opening_project",
+    "empty_state_without_demo_geometry",
+    "import_real_wuhan_rasters_and_decode_backend_images",
+    "pointer_swipe_and_complementary_clipping_reset",
+    "real_common_extent_reload",
+    "import_real_geojson_kml_attributes_as_spatial_layers",
+    "explicit_failure_no_stale_images_and_retry",
+    "late_response_cannot_replace_new_selection"
+  ],
+  "errors": [],
+  "browser": "159.0.8154.59",
+  "nativeDialog": "File choice simulated; actual Python import and preview APIs and PNG decoding exercised."
+}

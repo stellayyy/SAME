@@ -1,0 +1,10 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project",
+  "task": {
+    "tool": "矢量修复",
+    "dataIds": [
+      "2486e4964d772bfc9cfd"
+    ],
+    "outputName": "geoboundaries_2"
+  }
+}

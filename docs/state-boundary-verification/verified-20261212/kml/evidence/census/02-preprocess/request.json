@@ -1,0 +1,14 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\kml\\project",
+  "task": {
+    "tool": "缺失值筛选",
+    "dataIds": [
+      "e95ba44eac176fe58801"
+    ],
+    "outputName": "census_1",
+    "fields": [
+      "NAME2",
+      "STUSPS"
+    ]
+  }
+}

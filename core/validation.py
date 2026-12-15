@@ -160,7 +160,7 @@ def run_attribute_statistics(config, output_path):
         raise ValueError("属性信息交叉验证至少需要选择两个数值字段")
     source = config.get("data_path") or config.get("shp_path")
     if not source or not Path(source).is_file():
-        raise ValueError("请选择已导入的属性数据 CSV 或兼容的历史矢量数据")
+        raise ValueError("请选择已导入的属性表（CSV/Excel）或包含数值字段的空间属性数据（GPKG/GeoJSON/KML/KMZ/GML）")
     columns = load_numeric_table(source, variables)
     directory = Path(config.get("output_dir") or Path(output_path).parent / "attribute")
     directory.mkdir(parents=True, exist_ok=True)

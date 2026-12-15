@@ -1,0 +1,2 @@
+E:\gis综合实习\客户端\gisshixi-main\desktop_client\12.11\SAME-main\client_bridge.py:539: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", task_id) or Path(task_id).is_reserved():

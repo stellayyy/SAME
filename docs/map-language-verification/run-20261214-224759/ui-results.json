@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "checks": [
+    "project_open_is_lazy_no_hidden_layer_rendering",
+    "real_decoded_pngs_share_grid_without_false_country_overlap",
+    "uncheck_recomputes_extent_and_empty_selection_clears_images",
+    "raster_css_uses_same_geographic_canvas",
+    "actual_wuhan_raster_and_usa_geojson_display",
+    "missing_crs_shows_error_without_stale_centered_preview",
+    "explicit_failure_and_refresh_recovery",
+    "late_response_cannot_replace_new_layer_selection",
+    "english_phrases_are_not_fragmented_and_slash_labels_preserved",
+    "dynamic_text_attributes_and_language_roundtrip_keep_latest_values",
+    "localized_metric_labels_preserve_original_field_identifiers",
+    "english_preprocessing_descriptions_and_font_are_consistent",
+    "zero_frontend_runtime_errors"
+  ],
+  "errors": [],
+  "browser": "159.0.8154.59",
+  "note": "Local frontend automated with Chrome; real Python mapPreview calls and actual PNG decoding; native WebView2 packaging validated separately."
+}

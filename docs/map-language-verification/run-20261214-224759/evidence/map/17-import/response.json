@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "b4e72d6d8e71f2d7fa36",
+      "name": "wh_cnviirs.tif",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\map-language-verification\\run-20261214-224759\\project\\data\\rasters\\wh_cnviirs.tif",
+      "kind": "raster",
+      "format": "TIF",
+      "source": "本地导入",
+      "fields": [
+        "1"
+      ],
+      "extent": "113.6943, 29.9689 ~ 115.0776, 31.3647",
+      "unit": "EPSG:4326",
+      "crs": "EPSG:4326",
+      "records": "332×335 · 1 波段",
+      "preview": [],
+      "warnings": [
+        "分辨率 0.00 × 0.00 m"
+      ],
+      "hasGeometry": false
+    }
+  ],
+  "errors": []
+}

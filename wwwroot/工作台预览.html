@@ -6,9 +6,11 @@
 <title>SAME 空间数据工作台</title>
 <link rel="stylesheet" href="preview.css">
 <link rel="stylesheet" href="map-workspace.css">
+<link rel="stylesheet" href="swipe-data.css">
 <link rel="stylesheet" href="vector-preview.css">
 <link rel="stylesheet" href="parameter-adjustment.css">
 <link rel="stylesheet" href="workbench-ui.css">
+<link rel="stylesheet" href="agent-chat.css">
 </head>
 <body>
 <header class="browser-caption" aria-label="SAME 窗口标题栏">
@@ -56,10 +58,11 @@
       </section>
       <section class="explorer-view" data-explorer-view="visual" hidden>
         <div class="tree-heading">拉帘对比</div>
+        <button class="secondary-button" id="visual-import" type="button">＋ 导入真实数据</button>
         <label class="field-label">数据类型<select id="visual-kind"><option value="raster">栅格</option><option value="vector">矢量</option></select></label>
         <label class="field-label"><span class="source-label"><i>A</i> 数据 A</span><select id="visual-a"></select></label>
         <label class="field-label"><span class="source-label"><i class="source-b">B</i> 数据 B</span><select id="visual-b"></select></label>
-        <label class="field-label vector-style" hidden>设色字段<select><option>选择字段</option><option>常住人口</option><option>人口数量</option></select></label>
+        <p class="explorer-note vector-style" hidden>支持 SHP 以及带几何信息的 GPKG、GeoJSON、KML/KMZ、GML 属性数据。使用统一描边，不对名称或类别代码进行数值设色。</p>
         <p class="explorer-note">选择两份数据后，在中央地图拖动分割线查看图层差异。拉帘用于视觉对照，定量结论请运行交叉验证。</p>
         <button class="tree-item current" data-open-doc="visual"><span class="tree-file-icon">◫</span><span>打开拉帘对比</span></button>
       </section>
@@ -94,7 +97,19 @@
       <section class="document-page map-document-page" id="page-data" hidden><div class="map-document-heading"><div><div class="page-kicker">地图文档 / 项目数据</div><h1 id="data-title">地图</h1><p id="data-subtitle"></p></div><button class="secondary-button" id="use-data">用于新建任务</button></div><div class="map-document-toolbar"><span class="map-toolbar-title">地图</span><button type="button" class="map-tool active" title="选择">↖</button><button type="button" class="map-tool" title="平移">✥</button><span class="map-toolbar-divider"></span><button type="button" class="map-tool" data-map-zoom="out" title="缩小">−</button><button type="button" class="map-tool" data-map-zoom="in" title="放大">＋</button><button type="button" class="map-tool" data-map-fit>全图</button><span class="map-toolbar-divider"></span><button type="button" class="map-tool" id="map-layer-toggle">隐藏图层</button><span class="map-toolbar-spacer"></span><span class="map-toolbar-hint" id="map-layer-count">当前地图图层</span></div><div class="map-workspace"><aside class="map-layer-panel" id="map-layer-panel"><div class="map-layer-heading"><strong>当前地图图层</strong><button type="button" class="map-tool" title="添加图层" id="map-add-layer">＋</button></div><div class="map-layer-list" id="map-layer-list"></div><p class="map-layer-note">项目数据保存在左侧项目目录。此处管理当前地图中的图层显示。</p></aside><div class="map-viewport" id="map-viewport"><div class="map-backdrop"><div class="map-streets"></div><div class="map-graticule"></div></div><div class="map-scene" id="map-scene"><div class="map-data-layers" id="map-data-layers"></div><div class="map-placeholder" id="map-placeholder"><span class="map-placeholder-mark">▦</span><strong>将项目数据添加到地图</strong><p>栅格图层会在此显示。滚轮缩放地图，按住拖动平移。</p><button type="button" class="secondary-button" id="map-add-first-layer">添加项目数据</button></div></div><div class="map-navigation"><button type="button" data-map-zoom="in" aria-label="放大">＋</button><button type="button" data-map-zoom="out" aria-label="缩小">−</button><button type="button" data-map-fit aria-label="缩放至全图">⌂</button></div><div class="map-attribution" id="map-attribution">待显示地图范围</div><div class="map-zoom-indicator" id="map-zoom-indicator">100%</div></div></div><div class="map-document-footer"><span id="map-status">选择左侧项目数据，在当前地图中添加或定位图层。</span><span class="map-scale-indicator" id="map-scale-indicator">比例尺 —</span></div><div id="data-table" class="map-attribute-table" hidden><div class="card-heading"><div><h2 id="data-preview-heading"></h2><p id="data-preview-description"></p></div></div><div class="table-scroll"><table class="data-table"><thead id="data-columns"></thead><tbody id="data-rows"></tbody></table></div></div><div class="metadata-grid" id="metadata-grid"></div></section>
       <section class="document-page" id="page-task" hidden><div class="page-kicker">项目任务 / 交叉验证</div><div class="page-title-row"><div><h1 id="task-title">交叉验证任务</h1><p id="task-description"></p></div><span class="status-chip" id="task-status">任务草稿</span></div><div class="surface-card"><div class="card-heading"><div><h2>比较数据与字段</h2><p>数据类型决定可选输入和算法分支</p></div><span class="branch-chip" id="task-branch"></span></div><div class="form-grid" id="task-inputs"></div><div class="form-hint" id="task-validation">选择参考数据和比较数据后，可继续配置指标。</div></div><div class="surface-card"><div class="card-heading"><div><h2>指标与图件</h2><p>本次任务只运行已选择且当前分支支持的项目</p></div></div><div id="task-metrics"></div></div><div class="surface-card bandwidth-card" id="bandwidth-card" hidden><div class="card-heading"><div><h2>地理加权回归参数</h2><p>仅在启用地理加权回归时需要设置</p></div></div><div class="form-grid" id="bandwidth-fields"></div></div><div class="task-actions"><span id="task-selection-note"></span><button class="primary-button" id="run-task">运行交叉验证</button></div></section>
       <section class="document-page" id="page-preprocess" hidden><div class="page-kicker">项目工具</div><div class="page-title-row"><div><h1>数据预处理</h1><p>按属性、栅格和几何数据分类选择操作；处理结果作为新数据登记回项目</p></div><span class="status-chip">工具已接入</span></div><div class="process-layout"><div class="surface-card"><div class="card-heading"><div><h2>预处理工具</h2><p>按数据类型分组，选择对应的预处理操作</p></div></div><div id="process-tools"></div></div><div class="surface-card process-detail"><h2 id="process-title">选择预处理操作</h2><p id="process-detail-text">选择操作、输入数据和参数，运行后将生成项目派生数据。</p><label class="field-label" id="process-input-field">输入数据<select id="process-input"></select></label><div id="process-options" class="process-options"></div><label class="field-label">输出名称<input id="process-output" placeholder="输入处理结果名称"></label><button class="primary-button" id="run-process">运行预处理</button><p class="muted-note" id="process-status">原始数据不会被覆盖。</p></div></div><div class="surface-card"><div class="card-heading"><div><h2>处理历史</h2><p>处理产物和来源关系记录在项目中</p></div></div><div id="process-history"></div></div></section>
-      <section class="document-page" id="page-visual" hidden><div class="page-kicker">可视化</div><div class="page-title-row"><div><h1>拉帘式图层对比</h1><p>左右图层共用地图范围，可拖动中央分割线浏览</p></div><span class="status-chip">视觉对照</span></div><div class="surface-card swipe-card"><div class="swipe-toolbar"><span id="swipe-caption">请选择数据 A 和数据 B</span><div><button class="small-button" id="swipe-reset">复位分割线</button><button class="small-button" id="swipe-extent">显示全部范围</button></div></div><div class="swipe-map" id="swipe-map"><div class="map-grid"></div><div class="swipe-layer layer-b"><div class="map-polygons polygon-b"></div></div><div class="swipe-layer layer-a" id="swipe-layer-a"><div class="map-polygons polygon-a"></div></div><span class="map-source source-a" id="source-label-a">A</span><span class="map-source source-b" id="source-label-b">B</span><div class="swipe-line" id="swipe-line"></div><input type="range" min="2" max="98" value="50" id="swipe-position" aria-label="拉帘分割位置"></div><p class="muted-note">拉帘只帮助观察图层差异，不替代交叉验证指标。</p></div></section>
+      <section class="document-page" id="page-visual" hidden>
+        <div class="page-kicker">可视化</div><div class="page-title-row"><div><h1>拉帘式图层对比</h1><p>真实图层统一坐标系与联合范围后显示；拖动分割线浏览</p></div><span class="status-chip">视觉对照</span></div>
+        <div class="surface-card swipe-card">
+          <div class="swipe-toolbar"><span id="swipe-caption">请选择数据 A 和数据 B</span><div><button class="small-button" id="swipe-retry">重新加载</button><button class="small-button" id="swipe-reset">复位分割线</button><button class="small-button" id="swipe-extent">显示全部范围</button></div></div>
+          <div class="swipe-map" id="swipe-map"><div class="map-grid"></div>
+            <div class="swipe-layer layer-b" id="swipe-layer-b"><img id="swipe-image-b" hidden alt="数据 B 真实预览"></div>
+            <div class="swipe-layer layer-a" id="swipe-layer-a"><img id="swipe-image-a" hidden alt="数据 A 真实预览"></div>
+            <span class="map-source source-a" id="source-label-a">A</span><span class="map-source source-b" id="source-label-b">B</span>
+            <div id="swipe-status" role="status">请先导入两份空间数据，并选择数据 A 和数据 B。</div>
+            <div class="swipe-line" id="swipe-line" hidden></div><input type="range" min="2" max="98" value="50" id="swipe-position" aria-label="拉帘分割位置" disabled>
+          </div><p class="muted-note" id="swipe-note">拉帘只帮助观察图层差异，不替代交叉验证指标。</p>
+        </div>
+      </section>
       <section class="document-page" id="page-report" hidden><div class="page-kicker">结果与报告</div><div class="page-title-row"><div><h1>运行结果与报告</h1><p id="report-run-title">查看运行状态、计算结果及失败诊断</p></div><span id="report-status" class="status-chip" hidden></span><button class="secondary-button" id="export-report" disabled>导出报告</button></div><div id="report-empty" class="empty-state"><strong>尚无运行记录</strong><p>任务运行后会保存成功结果或失败诊断。</p></div><div id="report-content" hidden><div class="report-tabs"><button class="report-tab active" data-report-tab="summary">结果摘要</button><button class="report-tab" data-report-tab="baseline">基础报告</button><button class="report-tab" data-report-tab="ai">AI 解读</button></div><div id="report-summary"></div><div id="report-baseline" hidden></div><div id="report-ai" hidden></div></div></section>
       <section class="document-page" id="page-history" hidden><div class="page-kicker">项目记录</div><div class="page-title-row"><div><h1>历史运行</h1><p>运行参数、算法分支、状态与关联报告可从此处追溯</p></div></div><div class="surface-card"><div id="history-list" class="history-list"></div></div></section>
       <section class="document-page" id="page-outputs" hidden><div class="page-kicker">项目文件</div><div class="page-title-row"><div><h1>结果文件</h1><p>列出预处理与交叉验证运行产生的图件和数据</p></div></div><div class="surface-card"><div id="output-list"></div></div></section>
@@ -105,7 +120,20 @@
   <aside class="side-panel" id="right-panel">
     <div class="side-panel-heading"><div class="panel-tabs"><button data-panel-tab="manual">参数调整</button><button class="selected" data-panel-tab="agent">智能体</button></div><button id="panel-close" class="icon-button" aria-label="收起右侧栏" title="收起右侧栏">×</button></div>
     <section class="side-content" id="manual-content" hidden><div id="manual-parameters" class="manual-parameters"></div><div class="panel-footer"><button class="primary-button" id="manual-run">运行当前任务</button></div></section>
-    <section class="side-content agent-content" id="agent-content"><div class="agent-scroll"><div class="agent-project-line" id="agent-project-line"></div><div class="panel-heading"><span class="section-icon">⌁</span><h2>工作流进度</h2></div><ol class="agent-steps" id="agent-steps"></ol><div class="agent-context" id="agent-context"></div><div class="panel-heading conversation-heading"><span class="section-icon">▤</span><h2>需求对话</h2></div><div class="messages" id="agent-messages"></div><button class="secondary-button agent-advance" id="agent-advance">明确需求</button></div><form class="compose" id="agent-compose"><textarea id="agent-input" placeholder="描述数据需求、比较目标或补充口径…" aria-label="描述智能体任务需求"></textarea><button class="primary-button" type="submit">发送</button></form></section>
+    <section class="side-content agent-content" id="agent-content">
+      <section class="agent-workflow" aria-label="工作流进度">
+        <div class="agent-project-line" id="agent-project-line"></div>
+        <div class="panel-heading agent-workflow-heading"><button id="agent-workflow-toggle" class="section-icon-toggle" type="button" aria-expanded="true" aria-label="收起工作流" title="收起工作流"><span class="section-icon">⌁</span></button><h2>工作流进度</h2><small id="agent-workflow-position"></small></div>
+        <ol class="agent-steps" id="agent-steps"></ol>
+        <div class="agent-context" id="agent-context"></div>
+      </section>
+      <div id="agent-workflow-resize" class="agent-workflow-resize" role="separator" aria-orientation="horizontal" aria-label="调整工作流与对话区域高度" tabindex="0"></div>
+      <section class="agent-conversation">
+        <div class="panel-heading conversation-heading"><button id="agent-conversation-toggle" class="section-icon-toggle" type="button" aria-expanded="true" aria-label="收起对话" title="收起对话"><span class="section-icon">▤</span></button><h2>需求对话</h2><button id="agent-cancel-operation" type="button" class="secondary-button" hidden>取消当前操作</button></div>
+        <div class="messages" id="agent-messages" aria-live="polite"></div>
+      </section>
+      <form class="compose" id="agent-compose"><textarea id="agent-input" placeholder="描述数据需求、比较目标或补充口径…" aria-label="描述智能体任务需求"></textarea><button class="primary-button" type="submit">发送</button></form>
+    </section>
   </aside>
 </div>
 <div id="data-context-menu" class="data-context-menu" role="menu" hidden><button type="button" role="menuitem" data-data-action="preprocess">预处理</button><button type="button" role="menuitem" data-data-action="delete">删除</button></div>

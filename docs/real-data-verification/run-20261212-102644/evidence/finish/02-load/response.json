@@ -1,0 +1,825 @@
+{
+  "tasks": [
+    {
+      "id": "atlanta_hom_shp_geometry",
+      "name": "atlanta_hom_shp · geometry",
+      "kind": "geometry",
+      "dataIds": [
+        "f814be82fbeb617eb9b9",
+        "a0566e7dfe850424148f"
+      ],
+      "fields": [
+        "STATE_NAME",
+        "STATE_NAME"
+      ],
+      "selected": [
+        "matched_pairs",
+        "a_match_rate",
+        "b_match_rate",
+        "median_polygon_iou",
+        "median_centroid_distance_m",
+        "median_abs_relative_area_error",
+        "median_abs_relative_perimeter_error",
+        "gw_polygon_iou"
+      ],
+      "outputs": [
+        "figures"
+      ],
+      "geometry": {
+        "mappings": [
+          {
+            "enabled": true,
+            "a_value": "Alabama",
+            "b_value": "Alabama",
+            "label": "Alabama"
+          },
+          {
+            "enabled": true,
+            "a_value": "Georgia",
+            "b_value": "Georgia",
+            "label": "Georgia"
+          },
+          {
+            "enabled": true,
+            "a_value": "North Carolina",
+            "b_value": "North Carolina",
+            "label": "North Carolina"
+          },
+          {
+            "enabled": true,
+            "a_value": "South Carolina",
+            "b_value": "South Carolina",
+            "label": "South Carolina"
+          },
+          {
+            "enabled": true,
+            "a_value": "Tennessee",
+            "b_value": "Tennessee",
+            "label": "Tennessee"
+          }
+        ],
+        "crs": "EPSG:26916",
+        "thresholds": "0.1,0.5,0.9",
+        "minimumArea": 0,
+        "bandwidth": 500000,
+        "radius": 3
+      }
+    },
+    {
+      "id": "atlanta_hom_shp_global",
+      "name": "atlanta_hom_shp · global",
+      "kind": "attribute",
+      "dataIds": [
+        "a0566e7dfe850424148f",
+        "a0566e7dfe850424148f"
+      ],
+      "fields": [
+        "HR7983",
+        "HR8995"
+      ],
+      "selected": [
+        "me",
+        "mae",
+        "mse",
+        "rmse",
+        "mre",
+        "r2",
+        "slope",
+        "intercept",
+        "pearson",
+        "spearman"
+      ],
+      "outputs": [
+        "scatter"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261212-102650-d35483",
+      "taskId": "atlanta_hom_shp_geometry",
+      "taskName": "atlanta_hom_shp · geometry",
+      "kind": "geometry",
+      "dataNames": [
+        "atl_hom",
+        "atlanta_hom_shp_3_07cdf88c"
+      ],
+      "selected": [
+        "matched_pairs",
+        "a_match_rate",
+        "b_match_rate",
+        "median_polygon_iou",
+        "median_centroid_distance_m",
+        "median_abs_relative_area_error",
+        "median_abs_relative_perimeter_error",
+        "gw_polygon_iou"
+      ],
+      "createdAt": "2026-12-12T10:26:56",
+      "preview": false,
+      "status": "success",
+      "configuration": {
+        "analysis_type": "geometry",
+        "selected_metrics": [
+          "matched_pairs",
+          "a_match_rate",
+          "b_match_rate",
+          "median_polygon_iou",
+          "median_centroid_distance_m",
+          "median_abs_relative_area_error",
+          "median_abs_relative_perimeter_error",
+          "gw_polygon_iou"
+        ],
+        "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483",
+        "write_scatter_plot": false,
+        "write_figures": true,
+        "write_error_histogram": false,
+        "write_local_r2_histogram": false,
+        "write_coefficient_histogram": false,
+        "write_local_maps": false,
+        "write_difference": false,
+        "write_shp": true,
+        "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atl_hom.shp",
+        "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+        "category_field_a": "STATE_NAME",
+        "category_field_b": "STATE_NAME",
+        "category_mappings": [
+          {
+            "enabled": true,
+            "a_value": "Alabama",
+            "b_value": "Alabama",
+            "label": "Alabama"
+          },
+          {
+            "enabled": true,
+            "a_value": "Georgia",
+            "b_value": "Georgia",
+            "label": "Georgia"
+          },
+          {
+            "enabled": true,
+            "a_value": "North Carolina",
+            "b_value": "North Carolina",
+            "label": "North Carolina"
+          },
+          {
+            "enabled": true,
+            "a_value": "South Carolina",
+            "b_value": "South Carolina",
+            "label": "South Carolina"
+          },
+          {
+            "enabled": true,
+            "a_value": "Tennessee",
+            "b_value": "Tennessee",
+            "label": "Tennessee"
+          }
+        ],
+        "projected_crs": "EPSG:26916",
+        "thresholds": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "min_area_m2": 0.0,
+        "compute_gw": true,
+        "bandwidth_m": 500000.0,
+        "radius_factor": 3.0
+      },
+      "result": {
+        "status": "success",
+        "engine": "外接矩形法几何交叉验证",
+        "metrics": {
+          "categories": 5,
+          "candidate_pairs": 218,
+          "recommended_threshold": 0.1,
+          "matched_pairs": 90,
+          "a_match_rate": 1.0,
+          "median_polygon_iou": 1.0,
+          "median_abs_relative_perimeter_error": 0.0,
+          "b_match_rate": 1.0,
+          "median_centroid_distance_m": 0.0,
+          "median_abs_relative_area_error": 0.0,
+          "gw_polygon_iou": 1.0
+        },
+        "message": "几何交叉验证完成：5 类，推荐阈值 0.1，用时 4.3 秒",
+        "diagnostics": {},
+        "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\.runtime\\analysis_result.json",
+        "local_values": [],
+        "local_columns": {},
+        "pairwise_metrics": {},
+        "raster_names": [],
+        "raster_display_names": [],
+        "local_statistics": {},
+        "output_shp": "",
+        "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483",
+        "artifacts": {
+          "overall_summary": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\tables\\overall_threshold_summary.csv",
+          "category_summary": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\tables\\category_threshold_summary.csv",
+          "matches": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\tables\\all_categories_matches.csv",
+          "metadata": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\tables\\run_metadata.json",
+          "gw_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\tables\\best_threshold_gw_metrics.csv",
+          "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\report.html",
+          "figure_polygon_iou": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\figures\\overall_3x3_polygon_iou.png",
+          "figure_centroid_distance_m": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\figures\\overall_3x3_centroid_distance_m.png",
+          "figure_absolute_relative_area_error": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\figures\\overall_3x3_absolute_relative_area_error.png",
+          "figure_absolute_relative_perimeter_error": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483\\figures\\overall_3x3_absolute_relative_perimeter_error.png"
+        },
+        "pairs": [],
+        "metrics_by_pair": {},
+        "shp_by_pair": {},
+        "figures_by_pair": {},
+        "configuration": {
+          "analysis_type": "geometry",
+          "selected_metrics": [
+            "matched_pairs",
+            "a_match_rate",
+            "b_match_rate",
+            "median_polygon_iou",
+            "median_centroid_distance_m",
+            "median_abs_relative_area_error",
+            "median_abs_relative_perimeter_error",
+            "gw_polygon_iou"
+          ],
+          "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_geometry\\20261212-102650-d35483",
+          "write_scatter_plot": false,
+          "write_figures": true,
+          "write_error_histogram": false,
+          "write_local_r2_histogram": false,
+          "write_coefficient_histogram": false,
+          "write_local_maps": false,
+          "write_difference": false,
+          "write_shp": true,
+          "geometry_a": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atl_hom.shp",
+          "geometry_b": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+          "category_field_a": "STATE_NAME",
+          "category_field_b": "STATE_NAME",
+          "category_mappings": [
+            {
+              "enabled": true,
+              "a_value": "Alabama",
+              "b_value": "Alabama",
+              "label": "Alabama"
+            },
+            {
+              "enabled": true,
+              "a_value": "Georgia",
+              "b_value": "Georgia",
+              "label": "Georgia"
+            },
+            {
+              "enabled": true,
+              "a_value": "North Carolina",
+              "b_value": "North Carolina",
+              "label": "North Carolina"
+            },
+            {
+              "enabled": true,
+              "a_value": "South Carolina",
+              "b_value": "South Carolina",
+              "label": "South Carolina"
+            },
+            {
+              "enabled": true,
+              "a_value": "Tennessee",
+              "b_value": "Tennessee",
+              "label": "Tennessee"
+            }
+          ],
+          "projected_crs": "EPSG:26916",
+          "thresholds": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "min_area_m2": 0.0,
+          "compute_gw": true,
+          "bandwidth_m": 500000.0,
+          "radius_factor": 3.0
+        }
+      }
+    },
+    {
+      "id": "20261212-102657-1a4b60",
+      "taskId": "atlanta_hom_shp_global",
+      "taskName": "atlanta_hom_shp · global",
+      "kind": "attribute",
+      "dataNames": [
+        "atlanta_hom_shp_3_07cdf88c",
+        "atlanta_hom_shp_3_07cdf88c"
+      ],
+      "selected": [
+        "me",
+        "mae",
+        "mse",
+        "rmse",
+        "mre",
+        "r2",
+        "slope",
+        "intercept",
+        "pearson",
+        "spearman"
+      ],
+      "createdAt": "2026-12-12T10:26:59",
+      "preview": false,
+      "status": "success",
+      "configuration": {
+        "analysis_type": "attribute",
+        "selected_metrics": [
+          "me",
+          "mae",
+          "mse",
+          "rmse",
+          "mre",
+          "r2",
+          "slope",
+          "intercept",
+          "pearson",
+          "spearman"
+        ],
+        "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60",
+        "write_scatter_plot": true,
+        "write_figures": false,
+        "write_error_histogram": false,
+        "write_local_r2_histogram": false,
+        "write_coefficient_histogram": false,
+        "write_local_maps": false,
+        "write_difference": false,
+        "write_shp": true,
+        "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+        "variables": [
+          "HR7983",
+          "HR8995"
+        ],
+        "coordinate_x": "",
+        "coordinate_y": "",
+        "coordinate_crs": "",
+        "gwr_enabled": false
+      },
+      "result": {
+        "status": "success",
+        "engine": "属性信息交叉验证 / Python",
+        "metrics": {
+          "samples": 90,
+          "dropped": 0,
+          "me": 1.5313313666666666,
+          "mae": 3.404257188888889,
+          "mse": 18.80675898038232,
+          "rmse": 4.336676028986062,
+          "mre": 0.4770639790716914,
+          "r2": 0.431318310797369,
+          "slope": 0.6364935185606432,
+          "intercept": 5.048459273884418,
+          "pearson": 0.6567482857209216,
+          "spearman": 0.5926410667983701
+        },
+        "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+        "diagnostics": {},
+        "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\.runtime\\analysis_result.json",
+        "local_values": [],
+        "local_columns": {},
+        "pairwise_metrics": {
+          "HR7983__vs__HR8995": {
+            "samples": 90,
+            "dropped": 0,
+            "me": 1.5313313666666666,
+            "mae": 3.404257188888889,
+            "mse": 18.80675898038232,
+            "rmse": 4.336676028986062,
+            "mre": 0.4770639790716914,
+            "r2": 0.431318310797369,
+            "slope": 0.6364935185606432,
+            "intercept": 5.048459273884418,
+            "pearson": 0.6567482857209216,
+            "spearman": 0.5926410667983701
+          }
+        },
+        "raster_names": [],
+        "raster_display_names": [],
+        "local_statistics": {},
+        "output_shp": "",
+        "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60",
+        "artifacts": {
+          "HR7983__vs__HR8995__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\scatter_1.png",
+          "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\global_metrics.json",
+          "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\scatter_1.png",
+          "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\report.html"
+        },
+        "pairs": [
+          {
+            "key": "HR7983__vs__HR8995",
+            "label": "HR7983 ~ HR8995",
+            "y": "HR7983",
+            "x": "HR8995"
+          }
+        ],
+        "metrics_by_pair": {
+          "HR7983__vs__HR8995": {
+            "samples": 90,
+            "dropped": 0,
+            "me": 1.5313313666666666,
+            "mae": 3.404257188888889,
+            "mse": 18.80675898038232,
+            "rmse": 4.336676028986062,
+            "mre": 0.4770639790716914,
+            "r2": 0.431318310797369,
+            "slope": 0.6364935185606432,
+            "intercept": 5.048459273884418,
+            "pearson": 0.6567482857209216,
+            "spearman": 0.5926410667983701
+          }
+        },
+        "shp_by_pair": {},
+        "figures_by_pair": {
+          "HR7983__vs__HR8995": {
+            "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60\\scatter_1.png"
+          }
+        },
+        "configuration": {
+          "analysis_type": "attribute",
+          "selected_metrics": [
+            "me",
+            "mae",
+            "mse",
+            "rmse",
+            "mre",
+            "r2",
+            "slope",
+            "intercept",
+            "pearson",
+            "spearman"
+          ],
+          "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\results\\atlanta_hom_shp_global\\20261212-102657-1a4b60",
+          "write_scatter_plot": true,
+          "write_figures": false,
+          "write_error_histogram": false,
+          "write_local_r2_histogram": false,
+          "write_coefficient_histogram": false,
+          "write_local_maps": false,
+          "write_difference": false,
+          "write_shp": true,
+          "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+          "variables": [
+            "HR7983",
+            "HR8995"
+          ],
+          "coordinate_x": "",
+          "coordinate_y": "",
+          "coordinate_crs": "",
+          "gwr_enabled": false
+        }
+      }
+    }
+  ],
+  "preprocessHistory": [
+    {
+      "id": "atlanta_hom_shp-2",
+      "category": "geometry",
+      "tool": "缺失值筛选",
+      "inputNames": [],
+      "outputNames": [
+        "atlanta_hom_shp_1_7d196890.shp"
+      ],
+      "outputs": [
+        {
+          "id": "1f890ec801aaa24eec13",
+          "name": "atlanta_hom_shp_1_7d196890.shp",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_1_7d196890.shp",
+          "kind": "geometry",
+          "format": "SHP",
+          "source": "本地导入",
+          "fields": [
+            "NAME",
+            "STATE_NAME",
+            "STATE_FIPS",
+            "CNTY_FIPS",
+            "FIPS",
+            "STFIPS",
+            "COFIPS",
+            "FIPSNO",
+            "HR7983",
+            "HR8587",
+            "HR8995",
+            "HC7983",
+            "HC8587",
+            "HC8995",
+            "PO7983",
+            "PO8587",
+            "PO8995",
+            "PE77",
+            "PE82",
+            "PE87",
+            "RDAC80",
+            "RDAC85",
+            "RDAC90"
+          ],
+          "extent": "-86.4990, 32.1346 ~ -82.4865, 35.2925",
+          "unit": "GCS_WGS_1984",
+          "crs": "GCS_WGS_1984",
+          "records": "90 要素",
+          "preview": [],
+          "warnings": [],
+          "hasGeometry": true
+        }
+      ],
+      "createdAt": "2026-12-12T02:26:46.655899+00:00",
+      "status": "complete",
+      "details": {
+        "input_rows": 90,
+        "removed_rows": 0,
+        "retained_rows": 90,
+        "fields": [
+          "HR7983",
+          "HR8995"
+        ]
+      },
+      "message": "缺失值筛选完成：检查 2 个字段，移除 0 条，保留 90 条。"
+    },
+    {
+      "id": "atlanta_hom_shp-3",
+      "category": "geometry",
+      "tool": "矢量修复",
+      "inputNames": [],
+      "outputNames": [
+        "atlanta_hom_shp_2_0bba3a6a.shp"
+      ],
+      "outputs": [
+        {
+          "id": "a3f369ec07439069d9c5",
+          "name": "atlanta_hom_shp_2_0bba3a6a.shp",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_2_0bba3a6a.shp",
+          "kind": "geometry",
+          "format": "SHP",
+          "source": "本地导入",
+          "fields": [
+            "NAME",
+            "STATE_NAME",
+            "STATE_FIPS",
+            "CNTY_FIPS",
+            "FIPS",
+            "STFIPS",
+            "COFIPS",
+            "FIPSNO",
+            "HR7983",
+            "HR8587",
+            "HR8995",
+            "HC7983",
+            "HC8587",
+            "HC8995",
+            "PO7983",
+            "PO8587",
+            "PO8995",
+            "PE77",
+            "PE82",
+            "PE87",
+            "RDAC80",
+            "RDAC85",
+            "RDAC90"
+          ],
+          "extent": "-86.4990, 32.1346 ~ -82.4865, 35.2925",
+          "unit": "GCS_WGS_1984",
+          "crs": "GCS_WGS_1984",
+          "records": "90 要素",
+          "preview": [],
+          "warnings": [],
+          "hasGeometry": true
+        }
+      ],
+      "createdAt": "2026-12-12T02:26:47.625801+00:00",
+      "status": "complete",
+      "details": {
+        "repaired_geometries": 0,
+        "null_geometries_removed": 0,
+        "empty_geometries_removed": 0,
+        "retained_features": 90,
+        "removed_features": 0
+      },
+      "message": "矢量修复完成：修复 0 个无效几何，移除 0 个空值和 0 个空几何，输出 90 个要素。"
+    },
+    {
+      "id": "atlanta_hom_shp-4",
+      "category": "geometry",
+      "tool": "坐标系转换",
+      "inputNames": [],
+      "outputNames": [
+        "atlanta_hom_shp_3_07cdf88c.shp"
+      ],
+      "outputs": [
+        {
+          "id": "a0566e7dfe850424148f",
+          "name": "atlanta_hom_shp_3_07cdf88c.shp",
+          "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+          "kind": "geometry",
+          "format": "SHP",
+          "source": "本地导入",
+          "fields": [
+            "NAME",
+            "STATE_NAME",
+            "STATE_FIPS",
+            "CNTY_FIPS",
+            "FIPS",
+            "STFIPS",
+            "COFIPS",
+            "FIPSNO",
+            "HR7983",
+            "HR8587",
+            "HR8995",
+            "HC7983",
+            "HC8587",
+            "HC8995",
+            "PO7983",
+            "PO8587",
+            "PO8995",
+            "PE77",
+            "PE82",
+            "PE87",
+            "RDAC80",
+            "RDAC85",
+            "RDAC90"
+          ],
+          "extent": "546701.5383, 3558123.3207 ~ 918701.8807, 3909527.6489",
+          "unit": "NAD_1983_UTM_Zone_16N",
+          "crs": "NAD_1983_UTM_Zone_16N",
+          "records": "90 要素",
+          "preview": [],
+          "warnings": [],
+          "hasGeometry": true
+        }
+      ],
+      "createdAt": "2026-12-12T02:26:48.702247+00:00",
+      "status": "complete",
+      "details": {
+        "source_crs": "EPSG:4326",
+        "target_crs": "EPSG:26916",
+        "feature_count": 90
+      },
+      "message": "坐标系转换完成：EPSG:4326 → EPSG:26916，共 90 个要素。"
+    }
+  ],
+  "activeTaskId": "atlanta_hom_shp_geometry",
+  "currentDataId": "",
+  "activeReportId": "20261212-102650-d35483",
+  "project": "真实数据全流程试验",
+  "projectLocation": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project",
+  "data": [
+    {
+      "id": "f814be82fbeb617eb9b9",
+      "name": "atl_hom.shp",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atl_hom.shp",
+      "kind": "geometry",
+      "format": "SHP",
+      "source": "本地导入",
+      "fields": [
+        "NAME",
+        "STATE_NAME",
+        "STATE_FIPS",
+        "CNTY_FIPS",
+        "FIPS",
+        "STFIPS",
+        "COFIPS",
+        "FIPSNO",
+        "HR7983",
+        "HR8587",
+        "HR8995",
+        "HC7983",
+        "HC8587",
+        "HC8995",
+        "PO7983",
+        "PO8587",
+        "PO8995",
+        "PE77",
+        "PE82",
+        "PE87",
+        "RDAC80",
+        "RDAC85",
+        "RDAC90"
+      ],
+      "extent": "-86.4990, 32.1346 ~ -82.4865, 35.2925",
+      "unit": "GCS_WGS_1984",
+      "crs": "GCS_WGS_1984",
+      "records": "90 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    },
+    {
+      "id": "1f890ec801aaa24eec13",
+      "name": "atlanta_hom_shp_1_7d196890.shp",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_1_7d196890.shp",
+      "kind": "geometry",
+      "format": "SHP",
+      "source": "本地导入",
+      "fields": [
+        "NAME",
+        "STATE_NAME",
+        "STATE_FIPS",
+        "CNTY_FIPS",
+        "FIPS",
+        "STFIPS",
+        "COFIPS",
+        "FIPSNO",
+        "HR7983",
+        "HR8587",
+        "HR8995",
+        "HC7983",
+        "HC8587",
+        "HC8995",
+        "PO7983",
+        "PO8587",
+        "PO8995",
+        "PE77",
+        "PE82",
+        "PE87",
+        "RDAC80",
+        "RDAC85",
+        "RDAC90"
+      ],
+      "extent": "-86.4990, 32.1346 ~ -82.4865, 35.2925",
+      "unit": "GCS_WGS_1984",
+      "crs": "GCS_WGS_1984",
+      "records": "90 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    },
+    {
+      "id": "a3f369ec07439069d9c5",
+      "name": "atlanta_hom_shp_2_0bba3a6a.shp",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_2_0bba3a6a.shp",
+      "kind": "geometry",
+      "format": "SHP",
+      "source": "本地导入",
+      "fields": [
+        "NAME",
+        "STATE_NAME",
+        "STATE_FIPS",
+        "CNTY_FIPS",
+        "FIPS",
+        "STFIPS",
+        "COFIPS",
+        "FIPSNO",
+        "HR7983",
+        "HR8587",
+        "HR8995",
+        "HC7983",
+        "HC8587",
+        "HC8995",
+        "PO7983",
+        "PO8587",
+        "PO8995",
+        "PE77",
+        "PE82",
+        "PE87",
+        "RDAC80",
+        "RDAC85",
+        "RDAC90"
+      ],
+      "extent": "-86.4990, 32.1346 ~ -82.4865, 35.2925",
+      "unit": "GCS_WGS_1984",
+      "crs": "GCS_WGS_1984",
+      "records": "90 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    },
+    {
+      "id": "a0566e7dfe850424148f",
+      "name": "atlanta_hom_shp_3_07cdf88c.shp",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project\\data\\geometry\\atlanta_hom_shp_3_07cdf88c.shp",
+      "kind": "geometry",
+      "format": "SHP",
+      "source": "本地导入",
+      "fields": [
+        "NAME",
+        "STATE_NAME",
+        "STATE_FIPS",
+        "CNTY_FIPS",
+        "FIPS",
+        "STFIPS",
+        "COFIPS",
+        "FIPSNO",
+        "HR7983",
+        "HR8587",
+        "HR8995",
+        "HC7983",
+        "HC8587",
+        "HC8995",
+        "PO7983",
+        "PO8587",
+        "PO8995",
+        "PE77",
+        "PE82",
+        "PE87",
+        "RDAC80",
+        "RDAC85",
+        "RDAC90"
+      ],
+      "extent": "546701.5383, 3558123.3207 ~ 918701.8807, 3909527.6489",
+      "unit": "NAD_1983_UTM_Zone_16N",
+      "crs": "NAD_1983_UTM_Zone_16N",
+      "records": "90 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "message": "空间单元匹配完成：参考数据 49 条、比较数据 49 条，匹配 49 条；结果作为属性数据用于交叉验证。",
+  "message_en": "Spatial-unit matching complete: 49 matched records from 49 reference and 49 comparison rows.",
+  "data": [
+    {
+      "id": "5d548bf3e3c1131dd50c",
+      "name": "kml_0_b3f9060a.gpkg",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\verified-20261212\\kml\\project\\data\\attributes\\kml_0_b3f9060a.gpkg",
+      "kind": "attribute",
+      "format": "GPKG",
+      "source": "本地导入",
+      "fields": [
+        "fid",
+        "join_key",
+        "reference_state_name",
+        "reference_area_km2",
+        "reference_source_name",
+        "comparison_state_name",
+        "comparison_area_km2",
+        "comparison_source_name"
+      ],
+      "extent": "-2356113.7429, 269573.5586 ~ 2258200.1769, 3172567.9206",
+      "unit": "EPSG:5070 · NAD83 / Conus Albers",
+      "crs": "EPSG:5070 · NAD83 / Conus Albers",
+      "records": "49 要素",
+      "preview": [],
+      "warnings": [],
+      "hasGeometry": true
+    }
+  ],
+  "details": {
+    "reference_rows": 49,
+    "comparison_rows": 49,
+    "matched_rows": 49,
+    "unmatched_reference": 0,
+    "unmatched_comparison": 0,
+    "join_keys": [
+      "state_id",
+      "state_id"
+    ],
+    "reference_geometry_preserved": true
+  }
+}

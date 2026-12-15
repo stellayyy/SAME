@@ -1,0 +1,8 @@
+{
+  "error": "ValueError(\"Unknown format code 'f' for object of type 'str'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_state_boundary_pairs.py\", line 281, in main\n    report(out, summaries, metadata)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_state_boundary_pairs.py\", line 222, in report\n    lines.append(f\"| {label} | 49 | {metrics['r2']:.9f} | {metrics['rmse']:.6f} | {metrics['mae']:.6f} | {item['gwr_metrics']['local_r2_median']:.9f} |\")\n                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Unknown format code 'f' for object of type 'str'\n",
+  "completed_pairs": [
+    "geojson",
+    "kml"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "key": "f450a8db3845868bdd412723",
+  "crs": "EPSG:4326",
+  "bounds": [
+    113.86399999999999,
+    29.628125000000004,
+    131.33599999999998,
+    41.571875
+  ],
+  "width": 1024,
+  "height": 700,
+  "layers": [
+    {
+      "name": "polygon.geojson",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\f450a8db3845868bdd412723-a.png",
+      "url": "https://same-results.local/previews/swipe/f450a8db3845868bdd412723-a.png",
+      "bounds": [
+        114.2,
+        30.2,
+        114.6,
+        30.7
+      ],
+      "featureCount": 1,
+      "displayedCount": 1
+    },
+    {
+      "name": "disjoint.geojson",
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\f450a8db3845868bdd412723-b.png",
+      "url": "https://same-results.local/previews/swipe/f450a8db3845868bdd412723-b.png",
+      "bounds": [
+        130.0,
+        40.0,
+        131.0,
+        41.0
+      ],
+      "featureCount": 1,
+      "displayedCount": 1
+    }
+  ],
+  "stretch": null,
+  "overlap": false,
+  "note": "可见图层统一坐标系和联合范围；栅格默认第 1 波段、共用 2%–98% 拉伸；矢量最多显示 5000 要素。",
+  "note_en": "Visible layers share one CRS and union extent. Rasters use band 1 with a shared 2%–98% stretch; vectors display up to 5,000 features."
+}

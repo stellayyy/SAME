@@ -1,0 +1,116 @@
+{
+  "status": "success",
+  "engine": "属性信息交叉验证 / Python",
+  "metrics": {
+    "samples": 49,
+    "dropped": 0,
+    "me": 3671.307412516025,
+    "mae": 4135.34948743745,
+    "mse": 217057723.6760132,
+    "rmse": 14732.879001607704,
+    "mre": 0.03500556061727307,
+    "r2": 0.9865175360684519,
+    "slope": 0.999901183487638,
+    "intercept": 3687.0473013560695,
+    "pearson": 0.9932358914520012
+  },
+  "message": "已完成 1 组属性配对；未调用 GWR，不涉及带宽。",
+  "diagnostics": {},
+  "output_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\.runtime\\analysis_result.json",
+  "local_values": [],
+  "local_columns": {},
+  "pairwise_metrics": {
+    "reference_Y__vs__comparison_X": {
+      "samples": 49,
+      "dropped": 0,
+      "me": 3671.307412516025,
+      "mae": 4135.34948743745,
+      "mse": 217057723.6760132,
+      "rmse": 14732.879001607704,
+      "mre": 0.03500556061727307,
+      "r2": 0.9865175360684519,
+      "slope": 0.999901183487638,
+      "intercept": 3687.0473013560695,
+      "pearson": 0.9932358914520012
+    }
+  },
+  "raster_names": [],
+  "raster_display_names": [],
+  "local_statistics": {},
+  "output_shp": "",
+  "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88",
+  "artifacts": {
+    "reference_Y__vs__comparison_X__scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\scatter_1.png",
+    "global_metrics": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\global_metrics.json",
+    "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\scatter_1.png",
+    "report": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\report.html"
+  },
+  "pairs": [
+    {
+      "key": "reference_Y__vs__comparison_X",
+      "label": "reference_Y ~ comparison_X",
+      "y": "reference_Y",
+      "x": "comparison_X"
+    }
+  ],
+  "metrics_by_pair": {
+    "reference_Y__vs__comparison_X": {
+      "samples": 49,
+      "dropped": 0,
+      "me": 3671.307412516025,
+      "mae": 4135.34948743745,
+      "mse": 217057723.6760132,
+      "rmse": 14732.879001607704,
+      "mre": 0.03500556061727307,
+      "r2": 0.9865175360684519,
+      "slope": 0.999901183487638,
+      "intercept": 3687.0473013560695,
+      "pearson": 0.9932358914520012
+    }
+  },
+  "shp_by_pair": {},
+  "figures_by_pair": {
+    "reference_Y__vs__comparison_X": {
+      "scatter": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\scatter_1.png"
+    }
+  },
+  "configuration": {
+    "analysis_type": "attribute",
+    "selected_metrics": [
+      "r2",
+      "pearson",
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "slope",
+      "intercept"
+    ],
+    "output_dir": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88",
+    "write_scatter_plot": true,
+    "write_figures": true,
+    "write_error_histogram": true,
+    "write_local_r2_histogram": false,
+    "write_coefficient_histogram": false,
+    "write_local_maps": false,
+    "write_difference": false,
+    "write_shp": true,
+    "data_path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\state-boundary-verification\\run-20261212-110416\\geojson\\project\\results\\geojson_global\\20261212-110437-283a88\\paired_attributes.gpkg",
+    "variables": [
+      "reference_Y",
+      "comparison_X"
+    ],
+    "join_summary": {
+      "reference_rows": 49,
+      "comparison_rows": 49,
+      "matched": 49,
+      "unmatched_reference": 0,
+      "unmatched_comparison": 0
+    },
+    "coordinate_x": "coord_",
+    "coordinate_y": "coord_",
+    "coordinate_crs": "",
+    "gwr_enabled": false
+  }
+}

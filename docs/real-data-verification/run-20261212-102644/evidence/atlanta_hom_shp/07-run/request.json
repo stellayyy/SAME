@@ -1,0 +1,31 @@
+{
+  "project": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\real-data-verification\\run-20261212-102644\\project",
+  "task": {
+    "id": "atlanta_hom_shp_global",
+    "name": "atlanta_hom_shp · global",
+    "kind": "attribute",
+    "dataIds": [
+      "a0566e7dfe850424148f",
+      "a0566e7dfe850424148f"
+    ],
+    "fields": [
+      "HR7983",
+      "HR8995"
+    ],
+    "selected": [
+      "me",
+      "mae",
+      "mse",
+      "rmse",
+      "mre",
+      "r2",
+      "slope",
+      "intercept",
+      "pearson",
+      "spearman"
+    ],
+    "outputs": [
+      "scatter"
+    ]
+  }
+}

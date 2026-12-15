@@ -1,0 +1,5 @@
+{
+  "error": "AssertionError('Missing or duplicate state keys')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_state_boundary_pairs.py\", line 264, in main\n    scope, metadata = preflight(args.inputs, out)\n                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_state_boundary_pairs.py\", line 87, in preflight\n    require(codes.is_unique and set(scope).issubset(set(codes)), \"Missing or duplicate state keys\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\tools\\verify_real_workflow.py\", line 24, in require\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Missing or duplicate state keys\n",
+  "completed_pairs": []
+}

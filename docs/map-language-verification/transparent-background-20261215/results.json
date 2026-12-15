@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "checks": [
+    "real_geojson_kml_map_images_decode_and_keep_shared_grid",
+    "map_transparent_background_no_decorations_preserved_sidebar_green",
+    "map_transparent_background_no_decorations_preserved_sidebar_blue",
+    "map_transparent_background_no_decorations_preserved_sidebar_dark",
+    "real_geojson_kml_swipe_images_decode",
+    "swipe_transparent_background_no_grid_green",
+    "swipe_transparent_background_no_grid_blue",
+    "swipe_transparent_background_no_grid_dark",
+    "swipe_clipping_and_reset_unchanged",
+    "all_four_map_and_swipe_pngs_have_transparent_background_and_visible_features",
+    "zero_frontend_runtime_errors"
+  ],
+  "images": [
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\map\\5d1f5a397f2e127dfaab673b-0.png",
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\map\\5d1f5a397f2e127dfaab673b-1.png",
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\15cb394fd797cb3696c340a1-a.png",
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "E:\\gis综合实习\\客户端\\gisshixi-main\\desktop_client\\12.11\\SAME-main\\docs\\swipe-verification\\run-20261214-224917\\project\\results\\previews\\swipe\\15cb394fd797cb3696c340a1-b.png",
+      "alpha_min": 0,
+      "alpha_max": 255
+    }
+  ],
+  "errors": []
+}
