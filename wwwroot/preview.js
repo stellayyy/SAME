@@ -36,7 +36,7 @@ if(localStorage.getItem('same-language-default-zh-v1')!=='1'){
   localStorage.setItem('same-language-default-zh-v1','1');
 }
 function makeTask(id,name,kind,dataIds,selected,stage,chat){
-  return {id,name,kind,folder:'',agentDiscovery:null,dataIds,fields:dataIds.map(dataId=>data.find(source=>source.id===dataId)?.fields[0]||''),joinKeys:['',''],coordinates:{x:'',y:'',crs:'EPSG:4326'},selected:new Set(selected),outputs:new Set(kind==='attribute'?['scatter']:kind==='geometry'?['report','figures']:[]),bandwidth:{kernel:'双平方核',neighborhood:'自适应邻居数',strategy:'自动选择',approach:'AICc（修正 AIC）',single:'35',min:'20',max:'60',step:'5',p:'2',theta:'0',crs:'EPSG:32650',radius:'3',window:'5',resampling:'bilinear',epsilon:'1e-12',backend:'Python / NumPy',localRasters:true},geometry:{minimumArea:'0',thresholds:'0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9',mappings:[],bandwidth:'5000',radius:'3',crs:'EPSG:32650'},applyParametersToFuture:false,stage,chat};
+  return {id,name,kind,folder:'',agentDiscovery:null,dataIds,fields:dataIds.map(dataId=>data.find(source=>source.id===dataId)?.fields[0]||''),joinKeys:['',''],coordinates:{x:'',y:'',crs:'EPSG:4326'},selected:new Set(selected),outputs:new Set(kind==='attribute'?['scatter']:kind==='geometry'?['report','figures']:[]),bandwidth:{kernel:'双平方核',neighborhood:'固定距离',strategy:'自动选择',approach:'AICc（修正 AIC）',single:'35',min:kind==='raster'?'5':'20',max:kind==='raster'?'25':'60',step:kind==='raster'?'2':'5',p:'2',theta:'0',crs:'EPSG:32650',radius:'3',window:'5',resampling:'bilinear',epsilon:'1e-12',backend:'Python / NumPy',localRasters:true,metric:''},geometry:{minimumArea:'0',thresholds:'0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9',mappings:[],bandwidth:'5000',radius:'3',crs:'EPSG:32650'},applyParametersToFuture:false,stage,chat};
 }
 function emptyAgentDiscovery(){return {chat:[],result:null,selectedIds:[],progress:null,progressId:''};}
 function mergeChatHistories(first,second){
@@ -73,11 +73,11 @@ if(localStorage.getItem('same-agent-panel-layout-default-v2')!=='1'){
 }
 const state = {
   project:'未命名项目', data, projectLocation:'',tasks:[],
-  runs:[], activeTaskId:'',activeSection:'project',activeDoc:'overview',
+  runs:[],bandwidthGifs:[], activeTaskId:'',activeSection:'project',activeDoc:'overview',
   agentDiscovery:emptyAgentDiscovery(),
   agentWorkflowHidden:localStorage.getItem('same-agent-workflow-hidden')==='true',
   agentConversationHidden:localStorage.getItem('same-agent-conversation-hidden')==='true',
-  currentDataId:'',pane:'agent',visual:{kind:'raster',a:'',b:'',position:50},
+  currentDataId:'',pane:'agent',visual:{kind:'raster',a:'',b:'',position:50,tab:'swipe',bandwidthId:''},
   map:{visibleIds:new Set(),scale:1,offsetX:0,offsetY:0,dragStart:null,request:0,previewKey:'',preview:null,error:''},
   processCategory:'raster',processTool:'栅格对齐',processDataIds:[],processOptions:{referenceId:'',resampling:'bilinear',fields:[],joinKeyA:'',joinKeyB:'',targetCrs:''},preprocessHistory:[],theme:localStorage.getItem('same-theme')||'green',language:localStorage.getItem('same-language')||'zh-CN',
   widths:{explorer:Number(localStorage.getItem('same-explorer-width'))||250,panel:Number(localStorage.getItem('same-panel-width'))||330},
@@ -87,7 +87,7 @@ const dataKinds=['attribute','raster','geometry'];
 const definitions={
   overview:{id:'overview',label:'项目概览',icon:'▦',page:'overview',pinned:true},
   preprocess:{id:'preprocess',label:'数据预处理',icon:'◫',page:'preprocess'},
-  visual:{id:'visual',label:'拉帘对比',icon:'◧',page:'visual'},
+  visual:{id:'visual',label:'可视化',icon:'◧',page:'visual'},
   report:{id:'report',label:'运行结果与报告',icon:'▤',page:'report'},
   history:{id:'history',label:'历史运行',icon:'◷',page:'history'},
   outputs:{id:'outputs',label:'结果文件',icon:'⇩',page:'outputs'},
@@ -111,6 +111,12 @@ Object.assign(englishText,{
   '参数调整':'Parameter Tuning','数据处理工具':'Preprocessing Tools','可用':'Available','缺失值筛选':'Missing-Value Filtering','矢量修复':'Vector Geometry Repair','项目工具':'Project Tools','统一输入条件，处理结果作为新数据登记回项目':'Standardize inputs and register processed outputs as new project datasets.','工具已接入':'Tools Connected','原始数据不会被覆盖。':'Source datasets are never overwritten.','左右图层共用地图范围，可拖动中央分割线浏览':'Both layers share the same map extent. Drag the divider to compare them.','视觉对照':'Visual Comparison','双语切换将在统一术语和翻译校对后加入。':'English and Chinese interface translations are available in Settings.','界面评审客户端 · 算法服务待接入':'Interface review client · algorithm service pending','创建任务':'Create Task','数据类型':'Data Type','矢量':'Vector','数据 A':'Dataset A','数据 B':'Dataset B','选择字段':'Select a field','查看全部':'View All','低　━━━━　高':'Low　━━━━　High','已切换为':'Switched to ',' · 青绿色强调':' · teal accents',' · 蓝色强调':' · blue accents',' · 靛蓝强调':' · indigo accents','右侧辅助面板，':'right auxiliary panel, ',' 项':' items','从数据值生成映射':'Generate mappings from data values','已按相同类别值生成映射，请核对后确认':'Mappings were generated from shared category values. Review them before confirming.','请启动更新后的 SAME.Client.exe':'Please launch the updated SAME.Client.exe.','全屏':'Full Screen','退出全屏':'Exit Full Screen','多源空间数据对照':'Multi-Source Spatial Data Comparison','缺失值筛选':'Missing-Value Filtering','栅格重采样方法':'Raster Resampling Method','参考栅格':'Reference Raster','重采样方法':'Resampling Method','最近邻（类别数据）':'Nearest Neighbor (categorical data)','双线性（连续数据）':'Bilinear (continuous data)','三次卷积（连续数据）':'Cubic (continuous data)','平均值':'Average','选择要检查缺失值的字段':'Select fields to check for missing values','第二份数据':'Second Dataset','参考数据连接键':'Reference Dataset Join Key','比较数据连接键':'Comparison Dataset Join Key','目标坐标系 CRS':'Target Coordinate Reference System (CRS)','请选择栅格数据':'Select raster datasets','请选择属性表或矢量数据':'Select an attribute table or vector dataset','请选择矢量数据':'Select a vector dataset','请选择项目数据':'Select project data','选择参考栅格':'Select a reference raster','缺失值筛选完成':'Missing-value filtering complete','空间单元匹配完成':'Spatial-unit matching complete','坐标系转换完成':'CRS transformation complete','矢量修复完成':'Vector geometry repair complete','栅格预处理完成':'Raster preprocessing complete','处理历史':'Processing History','尚无预处理记录。':'No preprocessing history yet.','来源':'Source','产物':'Output','运行时间':'Run Time','失败':'Failed','完成':'Complete','移除':'Removed','保留':'Retained','修复':'Repaired','要素':'features','条':'rows','个':'','未知操作':'Unknown operation','缺少输出名称':'Output name is required','请至少选择两份栅格数据':'Select at least two raster datasets.','请选择一份数据':'Select a dataset.','请选择第二份数据':'Select a second dataset.','请至少勾选一个字段':'Select at least one field.','请填写目标坐标系':'Enter a target coordinate reference system.','请选择连接键':'Select join keys for both datasets.','请选择参考栅格':'Select a reference raster.'
 });
 englishText['参数调整']='Parameter Tuning';delete englishText['人工调参'];delete englishText['个'];
+Object.assign(englishText,{
+  '可视化工具':'Visualization Tools',
+  '打开可视化':'Open Visualization',
+  '通过拉帘对比与带宽变化查看空间数据和局部指标':'Explore spatial data and local metrics with swipe comparison and bandwidth animation.',
+  'GIF 文件已生成，但客户端无法加载。请检查项目结果目录或重新生成。':'The GIF was generated, but the client could not load it. Check the project results folder or regenerate it.'
+});
 Object.assign(englishText,{
   '栅格对齐统一栅格坐标系、分辨率与研究范围。':'Align raster coordinate systems, resolution, and spatial extent.','缺失值筛选按选定字段移除含空值记录。':'Remove records with missing values in selected fields.','字段与空间单元匹配按唯一连接键合并两份数据，仅保留匹配记录。':'Join two datasets using unique keys and retain matched records only.','坐标系转换将矢量数据转换到指定坐标参考系。':'Reproject vector data to the specified coordinate reference system.','矢量修复修复无效几何，并移除空几何。':'Repair invalid geometries and remove empty geometries.','输入栅格（可多选）':'Input rasters (select multiple)','请输入处理结果名称':'Enter an output name','正在执行本地预处理…':'Running local preprocessing…','来源：':'Source: ','产物：':'Output: ','参数调整':'Parameter Tuning','SAME · 本地算法工作台':'SAME · Local Analysis Workbench','就绪':'Ready','数据':'data','匹配':'matched','筛选':'filtering','坐标参考系':'coordinate reference system','空':'Empty','当前':'Current','待执行':'Pending','开始':'Start'
 });
@@ -408,7 +414,7 @@ function activateDocument(doc){
   if(doc.id==='settings')renderSettings();
   $$('.document-page').forEach(page=>page.hidden=page.id!=='page-'+state.activeDoc);
   if(doc.id==='data'){state.currentDataId=doc.dataId;renderData();}
-  if(doc.id==='visual')renderVisualSources();
+  if(doc.id==='visual'){renderVisualSources();setVisualTab(state.visual.tab||'swipe');}
   if(window.innerWidth<=820)showExplorer(false);
   renderExplorer();renderTabs();
   $('.document-tab.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -653,9 +659,38 @@ function renderMetrics(){
 function gwrIsSelected(item=activeTask()){
   return Boolean(item&&((item.kind==='attribute'&&metricDefinitions.attribute.find(group=>group.group==='gwr').items.some(([key])=>item.selected.has(key)))||(item.kind==='geometry'&&metricDefinitions.geometry.find(group=>group.group==='geometry-gwr').items.some(([key])=>item.selected.has(key)))));
 }
+const bandwidthMetricKeys={attribute:['local_r2','coefficient','local_corr','lme','lmae','lmre','lrmse'],raster:['lme','lmae','lmse','lrmse','lmre','local_corr','coefficient_origin','local_r2_origin']};
+function bandwidthExploreEnabled(item=activeTask()){return Boolean(item&&bandwidthMetricKeys[item.kind]?.some(key=>item.selected.has(key)));}
+function bandwidthMetricLabel(item,key){for(const group of metricDefinitions[item.kind]||[])for(const [metric,label] of group.items)if(metric===key)return label;return key;}
 function renderBandwidth(){
-  const item=activeTask();const card=$('#bandwidth-card'),root=$('#bandwidth-fields');root.replaceChildren();card.hidden=!gwrIsSelected(item);if(card.hidden)return;
-  if(item.kind==='geometry')appendGeometryBandwidthFields(root,item);else appendBandwidthFields(root,item);
+  const item=activeTask();const card=$('#bandwidth-card'),root=$('#bandwidth-fields');root.replaceChildren();card.hidden=!(gwrIsSelected(item)||bandwidthExploreEnabled(item));
+  const button=$('#generate-bandwidth-gif');if(button)button.remove();
+  if(card.hidden)return;
+  if(item.kind==='geometry')appendGeometryBandwidthFields(root,item);
+  else if(item.kind==='attribute'){
+    appendBandwidthFields(root,item);
+  }
+  if(item.kind!=='geometry'){
+    const choices=bandwidthMetricKeys[item.kind].filter(key=>item.selected.has(key));
+    if(!choices.length)return;
+    if(!choices.includes(item.bandwidth.metric))item.bandwidth.metric=choices[0];
+    const section=makeElement('section','','bandwidth-gif-config');
+    const heading=makeElement('div','','bandwidth-gif-heading');
+    heading.append(makeElement('h3',item.kind==='attribute'?'GIF 带宽区间（米）':'GIF 带宽区间（像元窗口）'));
+    const actionButton=makeElement('button','生成带宽变化 GIF','secondary-button');actionButton.type='button';actionButton.id='generate-bandwidth-gif';actionButton.addEventListener('click',generateBandwidthGif);heading.append(actionButton);
+    const fields=makeElement('div','','bandwidth-gif-fields');
+    if(item.kind==='attribute'){
+      if(item.bandwidth.strategy!=='搜索区间')fields.append(makeNumberField('起始带宽（米）',item.bandwidth,'min'),makeNumberField('结束带宽（米）',item.bandwidth,'max'),makeNumberField('步长（米）',item.bandwidth,'step'));
+    }else{
+      appendSelectField(fields,'栅格计算后端','backend',['Python / NumPy','R / terra'],item.bandwidth);
+      fields.append(makeNumberField('窗口起始值（奇数像元）',item.bandwidth,'min'),makeNumberField('窗口结束值（奇数像元）',item.bandwidth,'max'),makeNumberField('窗口步长（正偶数）',item.bandwidth,'step'));
+      appendSelectField(fields,'栅格重采样方法','resampling',['bilinear','near','cubic','average'],item.bandwidth);
+      fields.append(makeNumberField('相对误差零值阈值',item.bandwidth,'epsilon'));
+    }
+    appendSelectField(fields,'GIF 指标','metric',choices.map(key=>bandwidthMetricLabel(item,key)),item.bandwidth);
+    const metricField=fields.lastElementChild;metricField.querySelector('select').replaceChildren(...choices.map(key=>new Option(bandwidthMetricLabel(item,key),key)));metricField.querySelector('select').value=item.bandwidth.metric;
+    section.append(heading,fields);root.append(section);
+  }
 }
 function appendBandwidthFields(root,item){
   item.bandwidth??={kernel:'双平方核',neighborhood:'自适应邻居数',strategy:'自动选择',approach:'AICc（修正 AIC）',single:'35',min:'20',max:'60',step:'5',p:'2',theta:'0',crs:'EPSG:32650'};
@@ -698,6 +733,14 @@ function issueForTask(item){
   if(item.kind==='attribute'&&gwrIsSelected(item)&&item.bandwidth.strategy==='搜索区间'){
     if(!(Number(item.bandwidth.min)>0&&Number(item.bandwidth.max)>0&&Number(item.bandwidth.step)>0))return '请输入有效的带宽区间和搜索步长';
     if(Number(item.bandwidth.min)>Number(item.bandwidth.max))return '带宽下限需小于或等于上限';
+  }
+  if(item.kind==='attribute'&&bandwidthExploreEnabled(item)){
+    if(!(Number.isInteger(Number(item.bandwidth.min))&&Number.isInteger(Number(item.bandwidth.max))&&Number.isInteger(Number(item.bandwidth.step))&&Number(item.bandwidth.min)>0&&Number(item.bandwidth.max)>=Number(item.bandwidth.min)&&Number(item.bandwidth.step)>0))return '属性 GIF 带宽区间需使用正整数米数';
+  }
+  if(item.kind==='attribute'&&bandwidthExploreEnabled(item)&&item.bandwidth.metric&&!bandwidthMetricKeys.attribute.includes(item.bandwidth.metric))return '请选择有效的属性局部指标';
+  if(item.kind==='raster'&&bandwidthExploreEnabled(item)){
+    const start=Number(item.bandwidth.min),end=Number(item.bandwidth.max),step=Number(item.bandwidth.step);
+    if(!(Number.isInteger(start)&&Number.isInteger(end)&&Number.isInteger(step)&&start>=3&&end>=start&&start%2===1&&end%2===1&&step>0&&step%2===0))return '栅格带宽区间需使用不小于 3 的奇数起止值和正偶数步长';
   }
   if(item.kind==='raster'&&Number(item.bandwidth.window)<3)return '局部窗口至少为 3 个像元';
   if(item.kind==='geometry'&&gwrIsSelected(item)&&!(Number(item.geometry.bandwidth)>0&&Number(item.geometry.radius)>0))return '地理加权带宽和搜索半径倍数必须大于 0';
@@ -826,6 +869,27 @@ function renderVisualSources(){
   }
   $('.vector-style').hidden=$('#visual-kind').value!=='vector';drawSwipe();
 }
+function setVisualTab(tab){
+  state.visual.tab=tab==='bandwidth'?'bandwidth':'swipe';
+  $$('[data-visual-tab]').forEach(button=>button.classList.toggle('active',button.dataset.visualTab===state.visual.tab));
+  $('#visual-swipe-panel').hidden=state.visual.tab!=='swipe';$('#visual-bandwidth-panel').hidden=state.visual.tab!=='bandwidth';
+  if(state.visual.tab==='bandwidth')renderBandwidthGifs();
+}
+function renderBandwidthGifs(){
+  const select=$('#bandwidth-gif-select'),image=$('#bandwidth-gif-image'),status=$('#bandwidth-gif-status');if(!select||!image||!status)return;
+  select.replaceChildren();
+  const records=state.bandwidthGifs.filter(record=>record?.url||record?.path);
+  if(!records.length){select.append(new Option('暂无带宽 GIF',''));image.hidden=true;image.removeAttribute('src');status.hidden=false;status.textContent='请先在具体任务中设置区间并生成 GIF。';return;}
+  for(const record of records){const unit=record.mode==='raster'?'像元':'米';const label=`${record.taskName||'任务'} · ${record.metric||'局部指标'} · ${record.bandwidths?.[0]??''}–${record.bandwidths?.at(-1)??''} ${unit}`;select.add(new Option(label,record.id));}
+  if(!records.some(record=>record.id===state.visual.bandwidthId))state.visual.bandwidthId=records[0].id;
+  select.value=state.visual.bandwidthId;const record=records.find(value=>value.id===state.visual.bandwidthId)||records[0];
+  image.onload=()=>{image.hidden=false;status.hidden=true;};
+  image.onerror=()=>{image.hidden=true;status.hidden=false;status.textContent='GIF 文件已生成，但客户端无法加载。请检查项目结果目录或重新生成。';};
+  image.hidden=true;status.hidden=false;status.textContent='正在加载带宽变化 GIF…';
+  const imageUrl=new URL(record.url||'',window.location.href);imageUrl.searchParams.set('v',record.id||String(Date.now()));
+  image.alt=record.taskName||'带宽变化 GIF';image.src=imageUrl.href;
+  select.onchange=()=>{state.visual.bandwidthId=select.value;renderBandwidthGifs();};
+}
 function drawSwipe(){
   const a=getData(state.visual.a),b=getData(state.visual.b),ready=Boolean(a&&b&&a.id!==b.id);
   if(ready)$('#swipe-caption').setAttribute('translate','no');else $('#swipe-caption').removeAttribute('translate');
@@ -902,9 +966,9 @@ function processSelect(root,title,id,options,value){
   select.value=value||'';label.append(select);root.append(label);return select;
 }
 function renderProcess(){
-  const root=$('#process-tools'),sidebar=$('#process-tree');root.replaceChildren();sidebar.replaceChildren();
+  const root=$('#process-tools'),sidebar=$('#process-tree'),rightStack=makeElement('div','','process-tool-stack');root.replaceChildren();sidebar.replaceChildren();
   for(const category of dataKinds){
-    const group=makeElement('section','','process-tool-group'),treeGroup=makeElement('details','','data-group');treeGroup.open=true;
+    const group=makeElement('section','','process-tool-group'),treeGroup=makeElement('details','','data-group');group.dataset.category=category;treeGroup.open=true;
     group.append(makeElement('h3',processCategoryLabels[category]+'预处理'));treeGroup.append(makeElement('summary',processCategoryLabels[category]+'预处理'));
     for(const tool of processToolDefinitions.filter(item=>item.category===category)){
       const selected=state.processCategory===category&&state.processTool===tool.name;
@@ -914,8 +978,9 @@ function renderProcess(){
       const entry=makeElement('button','','tree-item'+(selected?' selected':''));entry.type='button';entry.dataset.openDoc='preprocess';entry.dataset.processTool=tool.name;entry.dataset.processCategory=category;
       entry.append(makeElement('span','◈','tree-file-icon'),makeElement('span',tool.name));treeGroup.append(entry);
     }
-    root.append(group);sidebar.append(treeGroup);
+    if(category==='attribute')root.append(group);else rightStack.append(group);sidebar.append(treeGroup);
   }
+  if(rightStack.childElementCount)root.append(rightStack);
   const tool=processToolDefinition(),available=processSources(),select=$('#process-input');
   select.multiple=Boolean(tool.multiple);select.replaceChildren(new Option('请选择项目数据',''));
   for(const item of available){const option=new Option(item.name,item.id);option.setAttribute('translate','no');select.add(option);}
@@ -1126,6 +1191,21 @@ async function runConfiguration(){
     try{await saveProjectState();}catch(error){setStatus('运行记录已保留在当前界面，但保存项目记录失败：'+error.message);}
     renderAll();openDocument('run',run.id,{runId:run.id});setStatus(runStatusLabel(run));
   }finally{taskRunning=false;agentCancelRequested=false;updateTaskValidation();updateAgent();}
+}
+async function generateBandwidthGif(){
+  const item=activeTask();if(!item||taskRunning||agentBusy)return;
+  const issue=issueForTask(item);if(issue){setStatus(issue);return;}
+  const button=$('#generate-bandwidth-gif');if(button)button.disabled=true;
+  taskRunning=true;setStatus('正在生成带宽区间 GIF…');
+  try{
+    await saveProjectState();
+    const result=await desktopRequest('bandwidthGif',serializeTask(item),7200000);
+    const record={...result,id:'bandwidth-'+Date.now(),taskId:item.id,taskName:item.name,createdAt:new Date().toISOString()};
+    state.bandwidthGifs=[record,...state.bandwidthGifs.filter(value=>value.id!==record.id)].slice(0,100);
+    state.visual.bandwidthId=record.id;item.bandwidth.lastGif=record.id;
+    await saveProjectState();state.visual.tab='bandwidth';activateSection('visual',true);setVisualTab('bandwidth');setStatus('带宽变化 GIF 已生成');
+  }catch(error){setStatus('带宽 GIF 生成失败：'+(error.message||String(error)));}
+  finally{taskRunning=false;renderBandwidth();updateTaskValidation();}
 }
 function renderHistory(){
   const root=$('#history-list');root.replaceChildren();
@@ -1716,7 +1796,7 @@ function renderSettings(){
   if(state.projectLocation)summary.replaceChildren(makeElement('span',state.language==='en'?'Project: ':'项目：'),makeLiteral('span',state.project+' · '+state.projectLocation));
   else summary.textContent='请先新建或打开项目。';
 }
-function renderAll(){renderExplorer();renderTask();renderProcess();renderVisualSources();renderHistory();renderOutputs();renderReport();renderSettings();renderManual();updateAgent();renderTabs();resizeSides();}
+function renderAll(){renderExplorer();renderTask();renderProcess();renderVisualSources();renderBandwidthGifs();renderHistory();renderOutputs();renderReport();renderSettings();renderManual();updateAgent();renderTabs();resizeSides();}
 function openProjectDialog(){if(taskRunning||agentBusy){setStatus('任务运行时不能切换项目');return;}$('#project-input').value='';const current=state.projectLocation;$('#project-location').value=current?current.replace(/[\\/][^\\/]+[\\/]?$/,''):'';$('#project-dialog').showModal();}
 async function browseProjectLocation(){
   const button=$('#browse-project-location');button.disabled=true;
@@ -1733,9 +1813,9 @@ async function openProject(){
 }
 function loadProjectState(project){
   state.map={visibleIds:new Set(),scale:1,offsetX:0,offsetY:0,dragStart:null,request:(state.map.request||0)+1,previewKey:'',preview:null,error:''};
-  state.visual={kind:'raster',a:'',b:'',position:50,request:(state.visual.request||0)+1,ready:false};
+  state.visual={kind:'raster',a:'',b:'',position:50,tab:'swipe',bandwidthId:'',request:(state.visual.request||0)+1,ready:false};
   state.project=project.project;state.projectLocation=project.projectLocation;state.data.splice(0,state.data.length,...project.data);
-  state.tasks=(project.tasks||[]).map(normalizeTask);state.runs=project.runs||[];
+  state.tasks=(project.tasks||[]).map(normalizeTask);state.runs=project.runs||[];state.bandwidthGifs=Array.isArray(project.bandwidthGifs)?project.bandwidthGifs:[];
   state.preprocessHistory=Array.isArray(project.preprocessHistory)?project.preprocessHistory:[];
   state.activeTaskId=project.activeTaskId||state.tasks[0]?.id||'';
   const current=state.tasks.find(task=>task.id===state.activeTaskId);
@@ -1769,7 +1849,7 @@ let saveQueue=Promise.resolve();
 function saveProjectState(){
   clearTimeout(saveTimer);if(!state.projectLocation)return Promise.resolve();
   const current=activeTask();if(current)current.agentDiscovery=state.agentDiscovery;
-  const payload={tasks:state.tasks.map(serializeTask),runs:state.runs,preprocessHistory:state.preprocessHistory,activeTaskId:state.activeTaskId,currentDataId:state.currentDataId,activeReportId:state.activeReportId};
+  const payload={tasks:state.tasks.map(serializeTask),runs:state.runs,bandwidthGifs:state.bandwidthGifs,preprocessHistory:state.preprocessHistory,activeTaskId:state.activeTaskId,currentDataId:state.currentDataId,activeReportId:state.activeReportId};
   saveQueue=saveQueue.catch(()=>{}).then(()=>desktopRequest('save',payload));return saveQueue;
 }
 function scheduleSave(){clearTimeout(saveTimer);if(state.projectLocation&&!taskRunning)saveTimer=setTimeout(()=>saveProjectState().catch(error=>setStatus(error.message)),400);}
@@ -1863,6 +1943,7 @@ function bindEvents(){
     const docButton=event.target.closest('[data-open-doc]');if(docButton){if(docButton.dataset.processTool){selectProcessTool(docButton.dataset.processTool,docButton.dataset.processCategory);renderProcess();}openDocument(docButton.dataset.openDoc,docButton.textContent.trim(),{tab:docButton.dataset.settingsTab});}
   });
   $('#visual-kind').addEventListener('change',renderVisualSources);
+  $$('[data-visual-tab]').forEach(button=>button.addEventListener('click',()=>setVisualTab(button.dataset.visualTab)));
   $('#visual-import').addEventListener('click',importSwipeData);
   $('#swipe-retry').addEventListener('click',()=>{state.visual.previewKey='';drawSwipe();});
   $('#swipe-position').addEventListener('input',event=>{state.visual.position=Number(event.target.value);drawSwipe();});

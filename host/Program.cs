@@ -362,19 +362,22 @@ internal sealed class ClientWindow : Form
             SetResultsMapping();
             return result;
         }
-        if (method is "run" or "preprocess" or "categories" or "map" or "agent")
+        if (method is "run" or "bandwidthGif" or "preprocess" or "categories" or "map" or "agent")
         {
             if (!running.IsEmpty) throw new InvalidOperationException("已有任务正在运行。可先点击“取消当前操作”，等待任务退出后重试。");
             var progress = method switch
             {
                 "run" => "正在执行已确认的本地交叉验证算法",
+                "bandwidthGif" => "正在生成带宽区间探索 GIF",
                 "preprocess" => "正在执行本地数据预处理",
                 "categories" => "正在读取类别值",
                 "map" => "正在生成地图图层",
                 _ => AgentProgress(StringValue(payload, "action"))
             };
             Post(new { type = "progress", message = progress });
-            return await Python(method, new { project = projectPath, task = payload, rscript = rscriptPath }, requestId);
+            var pythonResult = await Python(method, new { project = projectPath, task = payload, rscript = rscriptPath }, requestId);
+            if (method == "bandwidthGif") SetResultsMapping();
+            return pythonResult;
         }
         if (method == "save")
         {

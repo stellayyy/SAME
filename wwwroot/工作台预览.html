@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="parameter-adjustment.css">
 <link rel="stylesheet" href="workbench-ui.css">
 <link rel="stylesheet" href="agent-chat.css">
+<link rel="stylesheet" href="bandwidth-visual.css">
 </head>
 <body>
 <header class="browser-caption" aria-label="SAME 窗口标题栏">
@@ -57,14 +58,14 @@
         <div id="process-tree"></div>
       </section>
       <section class="explorer-view" data-explorer-view="visual" hidden>
-        <div class="tree-heading">拉帘对比</div>
+        <div class="tree-heading">可视化工具</div>
         <button class="secondary-button" id="visual-import" type="button">＋ 导入真实数据</button>
         <label class="field-label">数据类型<select id="visual-kind"><option value="raster">栅格</option><option value="vector">矢量</option></select></label>
         <label class="field-label"><span class="source-label"><i>A</i> 数据 A</span><select id="visual-a"></select></label>
         <label class="field-label"><span class="source-label"><i class="source-b">B</i> 数据 B</span><select id="visual-b"></select></label>
         <p class="explorer-note vector-style" hidden>支持 SHP 以及带几何信息的 GPKG、GeoJSON、KML/KMZ、GML 属性数据。使用统一描边，不对名称或类别代码进行数值设色。</p>
         <p class="explorer-note">选择两份数据后，在中央地图拖动分割线查看图层差异。拉帘用于视觉对照，定量结论请运行交叉验证。</p>
-        <button class="tree-item current" data-open-doc="visual"><span class="tree-file-icon">◫</span><span>打开拉帘对比</span></button>
+        <button class="tree-item current" data-open-doc="visual"><span class="tree-file-icon">◫</span><span>打开可视化</span></button>
       </section>
       <section class="explorer-view" data-explorer-view="results" hidden>
         <div class="tree-heading">分析运行</div><div id="run-tree"></div>
@@ -98,7 +99,9 @@
       <section class="document-page" id="page-task" hidden><div class="page-kicker">项目任务 / 交叉验证</div><div class="page-title-row"><div><h1 id="task-title">交叉验证任务</h1><p id="task-description"></p></div><span class="status-chip" id="task-status">任务草稿</span></div><div class="surface-card"><div class="card-heading"><div><h2>比较数据与字段</h2><p>数据类型决定可选输入和算法分支</p></div><span class="branch-chip" id="task-branch"></span></div><div class="form-grid" id="task-inputs"></div><div class="form-hint" id="task-validation">选择参考数据和比较数据后，可继续配置指标。</div></div><div class="surface-card"><div class="card-heading"><div><h2>指标与图件</h2><p>本次任务只运行已选择且当前分支支持的项目</p></div></div><div id="task-metrics"></div></div><div class="surface-card bandwidth-card" id="bandwidth-card" hidden><div class="card-heading"><div><h2>地理加权回归参数</h2><p>仅在启用地理加权回归时需要设置</p></div></div><div class="form-grid" id="bandwidth-fields"></div></div><div class="task-actions"><span id="task-selection-note"></span><button class="primary-button" id="run-task">运行交叉验证</button></div></section>
       <section class="document-page" id="page-preprocess" hidden><div class="page-kicker">项目工具</div><div class="page-title-row"><div><h1>数据预处理</h1><p>按属性、栅格和几何数据分类选择操作；处理结果作为新数据登记回项目</p></div><span class="status-chip">工具已接入</span></div><div class="process-layout"><div class="surface-card"><div class="card-heading"><div><h2>预处理工具</h2><p>按数据类型分组，选择对应的预处理操作</p></div></div><div id="process-tools"></div></div><div class="surface-card process-detail"><h2 id="process-title">选择预处理操作</h2><p id="process-detail-text">选择操作、输入数据和参数，运行后将生成项目派生数据。</p><label class="field-label" id="process-input-field">输入数据<select id="process-input"></select></label><div id="process-options" class="process-options"></div><label class="field-label">输出名称<input id="process-output" placeholder="输入处理结果名称"></label><button class="primary-button" id="run-process">运行预处理</button><p class="muted-note" id="process-status">原始数据不会被覆盖。</p></div></div><div class="surface-card"><div class="card-heading"><div><h2>处理历史</h2><p>处理产物和来源关系记录在项目中</p></div></div><div id="process-history"></div></div></section>
       <section class="document-page" id="page-visual" hidden>
-        <div class="page-kicker">可视化</div><div class="page-title-row"><div><h1>拉帘式图层对比</h1><p>真实图层统一坐标系与联合范围后显示；拖动分割线浏览</p></div><span class="status-chip">视觉对照</span></div>
+        <div class="page-kicker">可视化</div><div class="page-title-row"><div><h1>可视化</h1><p>通过拉帘对比与带宽变化查看空间数据和局部指标</p></div><span class="status-chip">空间展示</span></div>
+        <div class="visual-tabs"><button class="visual-tab active" data-visual-tab="swipe" type="button">拉帘对比</button><button class="visual-tab" data-visual-tab="bandwidth" type="button">带宽变化</button></div>
+        <div id="visual-swipe-panel">
         <div class="surface-card swipe-card">
           <div class="swipe-toolbar"><span id="swipe-caption">请选择数据 A 和数据 B</span><div><button class="small-button" id="swipe-retry">重新加载</button><button class="small-button" id="swipe-reset">复位分割线</button><button class="small-button" id="swipe-extent">显示全部范围</button></div></div>
           <div class="swipe-map" id="swipe-map"><div class="map-grid"></div>
@@ -109,6 +112,8 @@
             <div class="swipe-line" id="swipe-line" hidden></div><input type="range" min="2" max="98" value="50" id="swipe-position" aria-label="拉帘分割位置" disabled>
           </div><p class="muted-note" id="swipe-note">拉帘只帮助观察图层差异，不替代交叉验证指标。</p>
         </div>
+        </div>
+        <div id="visual-bandwidth-panel" hidden><div class="surface-card bandwidth-viewer"><div class="card-heading"><div><h2>带宽区间 GIF</h2><p>属性单位为米；栅格单位为像元窗口。动画帧使用同一色标，便于比较空间变化。</p></div></div><label class="field-label">选择动画<select id="bandwidth-gif-select"><option value="">暂无带宽 GIF</option></select></label><div class="bandwidth-gif-stage"><img id="bandwidth-gif-image" hidden alt="带宽变化 GIF"><div id="bandwidth-gif-status" class="empty-state">请先在具体任务中设置区间并生成 GIF。</div></div></div></div>
       </section>
       <section class="document-page" id="page-report" hidden><div class="page-kicker">结果与报告</div><div class="page-title-row"><div><h1>运行结果与报告</h1><p id="report-run-title">查看运行状态、计算结果及失败诊断</p></div><span id="report-status" class="status-chip" hidden></span><button class="secondary-button" id="export-report" disabled>导出报告</button></div><div id="report-empty" class="empty-state"><strong>尚无运行记录</strong><p>任务运行后会保存成功结果或失败诊断。</p></div><div id="report-content" hidden><div class="report-tabs"><button class="report-tab active" data-report-tab="summary">结果摘要</button><button class="report-tab" data-report-tab="baseline">基础报告</button><button class="report-tab" data-report-tab="ai">AI 解读</button></div><div id="report-summary"></div><div id="report-baseline" hidden></div><div id="report-ai" hidden></div></div></section>
       <section class="document-page" id="page-history" hidden><div class="page-kicker">项目记录</div><div class="page-title-row"><div><h1>历史运行</h1><p>运行参数、算法分支、状态与关联报告可从此处追溯</p></div></div><div class="surface-card"><div id="history-list" class="history-list"></div></div></section>

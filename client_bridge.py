@@ -530,6 +530,138 @@ def report(store, task, result, config, directory):
     result.setdefault("artifacts", {})["report"] = str(target)
 
 
+ATTRIBUTE_BANDWIDTH_METRICS = {
+    "local_r2", "coefficient", "local_corr", "lme", "lmae", "lmre", "lrmse"
+}
+RASTER_BANDWIDTH_METRICS = {
+    "lme", "lmae", "lmse", "lrmse", "lmre", "local_corr", "coefficient_origin", "local_r2_origin"
+}
+
+
+def bandwidth_candidates(task, kind):
+    bandwidth = task.get("bandwidth", {})
+    start_key = "windowStart" if kind == "raster" else "exploreMin"
+    end_key = "windowEnd" if kind == "raster" else "exploreMax"
+    step_key = "windowStep" if kind == "raster" else "exploreStep"
+    lower = positive(bandwidth.get(start_key, bandwidth.get("min", 5 if kind == "raster" else 100)), "bandwidth start")
+    upper = positive(bandwidth.get(end_key, bandwidth.get("max", 25 if kind == "raster" else 1000)), "bandwidth end")
+    step = positive(bandwidth.get(step_key, bandwidth.get("step", 2 if kind == "raster" else 100)), "bandwidth step")
+    if lower > upper:
+        raise ValueError("带宽起始值不能大于结束值 / Bandwidth start must not exceed end")
+    if kind == "attribute":
+        lower, upper, step = int(lower), int(upper), int(step)
+        if lower <= 0 or upper <= 0 or step <= 0:
+            raise ValueError("属性带宽必须是正整数米数 / Attribute bandwidths must be positive integer metres")
+        candidates = list(range(lower, upper + 1, step))
+    else:
+        lower, upper, step = int(lower), int(upper), int(step)
+        if lower < 3 or upper < 3 or lower % 2 == 0 or upper % 2 == 0 or step <= 0 or step % 2:
+            raise ValueError("栅格带宽区间的起止值必须是不小于 3 的奇数，步长必须为正偶数 / Raster window bounds must be odd integers >= 3 and the step must be a positive even integer")
+        candidates = list(range(lower, upper + 1, step))
+    if not candidates or len(candidates) > 101:
+        raise ValueError("带宽区间至少需要一个候选值且不能超过 101 个 / Bandwidth range must contain 1 to 101 candidates")
+    return candidates
+
+
+def bandwidth_metric(task, kind):
+    allowed = ATTRIBUTE_BANDWIDTH_METRICS if kind == "attribute" else RASTER_BANDWIDTH_METRICS
+    metric = task.get("bandwidth", {}).get("metric", "")
+    if metric not in allowed:
+        metric = next((key for key in task.get("selected", []) if key in allowed), "")
+    if not metric:
+        raise ValueError("请先选择一个局部指标作为带宽动画指标 / Select a local metric for the bandwidth animation")
+    return metric
+
+
+def artifact_for_metric(result, metric):
+    for name, path in (result.get("artifacts") or {}).items():
+        if not path or Path(path).suffix.lower() not in {".tif", ".tiff"}:
+            continue
+        if name.endswith("__" + metric) or Path(path).stem.endswith("_" + metric):
+            return str(path)
+    raise ValueError(f"未找到局部指标 {metric} 的 GeoTIFF 产物 / Local metric GeoTIFF not found: {metric}")
+
+
+def compact_raster_preview(source_path, target_path, maximum_dimension=1200):
+    import numpy as np
+    import rasterio
+    from rasterio.enums import Resampling
+
+    with rasterio.open(source_path) as source:
+        scale = min(1.0, maximum_dimension / max(source.width, source.height))
+        width = max(1, round(source.width * scale))
+        height = max(1, round(source.height * scale))
+        values = source.read(1, out_shape=(height, width), resampling=Resampling.nearest, masked=True)
+        nodata = source.nodata if source.nodata is not None else -9999.0
+        data = np.asarray(values.filled(nodata), dtype="float32")
+        profile = source.profile.copy()
+        profile.update(driver="GTiff", width=width, height=height,
+                       transform=source.transform * source.transform.scale(source.width / width, source.height / height),
+                       count=1, dtype="float32", nodata=nodata, compress="LZW")
+    target_path = Path(target_path)
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(target_path, "w", **profile) as target:
+        target.write(data, 1)
+    return str(target_path)
+
+
+def run_bandwidth_gif(store, task, configured_rscript):
+    from core.bandwidth_visualization import METRIC_LABELS, create_bandwidth_gif
+
+    kind = task.get("kind")
+    if kind not in {"attribute", "raster"}:
+        raise ValueError("带宽区间动画目前仅支持属性和栅格任务 / Bandwidth animation supports attribute and raster tasks only")
+    candidates = bandwidth_candidates(task, kind)
+    metric = bandwidth_metric(task, kind)
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
+    directory = store.project_dir / "results" / "bandwidth_gifs" / f"{task.get('id', 'task')}-{run_id}"
+    directory.mkdir(parents=True, exist_ok=True)
+    rscript = rscript_path(configured_rscript)
+    metadata = {"task_name": task.get("name", kind), "metric_label": METRIC_LABELS.get(metric, metric)}
+
+    if kind == "attribute":
+        config = build_config(store, task, directory)
+        config["bandwidth_mode"] = "距离（米）"
+        config["auto_bandwidth"] = False
+        config["bandwidth"] = candidates[0]
+        runner = RRunner(ROOT / "core/algorithms/scripts/attribute/gwr_bandwidth.R", rscript)
+        curve = runner.run({**config, "bandwidths": candidates}, directory / "bandwidth_search.json")
+        if curve.get("status") != "success":
+            raise ValueError(curve.get("message", "属性带宽探索失败 / Attribute bandwidth exploration failed"))
+        source_path = config.get("data_path") or config.get("shp_path")
+        metadata.update(coordinate_x=config.get("coordinate_x", ""), coordinate_y=config.get("coordinate_y", ""), coordinate_crs=config.get("coordinate_crs", ""))
+        output = directory / f"{metric}.gif"
+        frames = create_bandwidth_gif(curve, kind, metric, source_path, output, metadata)
+        result = {"status": "success", "mode": kind, "metric": metric, "bandwidths": candidates, "frames": frames,
+                  "path": str(output), "url": "https://same-results.local/" + output.relative_to(store.project_dir / "results").as_posix(),
+                  "bandwidth_search": str(directory / "bandwidth_search.json")}
+    else:
+        config = build_config(store, task, directory)
+        config.update(selected_metrics=[metric], write_scatter_plot=False, write_difference=False, write_local_rasters=True)
+        previews = []
+        for candidate in candidates:
+            frame_directory = directory / f"window-{candidate}"
+            frame_directory.mkdir(parents=True, exist_ok=True)
+            frame_config = {**config, "output_dir": str(frame_directory), "window_size": candidate}
+            frame_result = asdict(AnalysisEngine(frame_directory, rscript).run(frame_config))
+            if frame_result.get("status") != "success":
+                raise ValueError(frame_result.get("message", f"栅格窗口 {candidate} 像元计算失败 / Raster window {candidate} failed"))
+            source_preview = artifact_for_metric(frame_result, metric)
+            compact_preview = directory / "previews" / f"window-{candidate}.tif"
+            previews.append(compact_raster_preview(source_preview, compact_preview))
+            resolved_frame_directory = frame_directory.resolve()
+            if resolved_frame_directory.is_relative_to(directory.resolve()) and resolved_frame_directory != directory.resolve():
+                shutil.rmtree(resolved_frame_directory)
+        output = directory / f"{metric}.gif"
+        frames = create_bandwidth_gif({"bandwidths": candidates, "previews": previews}, kind, metric, "", output, metadata)
+        result = {"status": "success", "mode": kind, "metric": metric, "bandwidths": candidates, "frames": frames,
+                  "path": str(output), "url": "https://same-results.local/" + output.relative_to(store.project_dir / "results").as_posix(),
+                  "previews": previews}
+    write_json(directory / "metadata.json", result)
+    result["metadata"] = str(directory / "metadata.json")
+    return result
+
+
 def run_task(store, task, configured_rscript):
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:6]
     directory = None
@@ -668,11 +800,13 @@ def dispatch(operation, payload):
         return {"removed": identifier}
     if operation == "save":
         current = json.loads(store.manifest_path.read_text(encoding="utf-8"))
-        current["client_state"] = {key: value for key, value in payload["state"].items() if key in {"tasks", "runs", "preprocessHistory", "activeTaskId", "currentDataId", "activeReportId"}}
+        current["client_state"] = {key: value for key, value in payload["state"].items() if key in {"tasks", "runs", "bandwidthGifs", "preprocessHistory", "activeTaskId", "currentDataId", "activeReportId"}}
         write_json(store.manifest_path, current)
         return {"saved": True}
     if operation == "run":
         return run_task(store, payload["task"], payload.get("rscript", ""))
+    if operation == "bandwidthGif":
+        return run_bandwidth_gif(store, payload["task"], payload.get("rscript", ""))
     if operation == "agent":
         request = payload.get("task", payload)
         action = request.get("action", "plan")
