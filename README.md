@@ -2,6 +2,12 @@
 
 SAME（Spatial Assessment of Multi-source Equivalence）桌面客户端源码。Windows 客户端使用 WinForms 与 WebView2，项目、界面和算法代码分别位于 `host`、`wwwroot` 和 `core`。
 
+## 最新发布与精简仓库（2026-12-18）
+
+已同步属性/栅格带宽区间 GIF、可视化页面与最新预处理排版。当前软件构建及本次实际验证见 [发布说明](docs/releases/20261218/README.md)，保留材料见 [文档索引](docs/README.md)，移出文件与回退方式见 [归档说明](docs/repository-audit/archive-20261218.md)。
+
+最新工作树已移出重复完整试验工程、旧 EXE、大型下载副本和非软件学术报告；真实验证结论、来源许可、失败根因和小样例保留。旧历史没有重写。只需最新版时可下载 ZIP，或使用 `git clone --depth 1 https://github.com/stellayyy/SAME.git`；已有完整克隆的 `.git` 占用不会随普通删除提交自动缩小。
+
 ## 运行客户端
 
 解压或克隆仓库后，在 Windows 上双击 `SAME.Client.exe`。需要安装 Microsoft Edge WebView2 Runtime。导入数据、运行算法和预处理需要先运行 `setup_client.bat` 安装 Python 依赖。属性 GWR 和部分栅格算法还需要相应的 R 包，详见 `使用说明.txt`。
@@ -35,6 +41,8 @@ SAME（Spatial Assessment of Multi-source Equivalence）桌面客户端源码。
 ## 真实图层拉帘对比（2026-12-12）
 
 在“可视化 → 拉帘对比”点击“导入真实数据”，或选择项目内已有的两份栅格/空间矢量数据。GPKG、GeoJSON、KML/KMZ、GML 虽归类为属性数据，只要带有几何信息也可选择；普通 CSV/Excel 不作为地图图层。
+
+属性或栅格任务勾选局部指标后，任务页“指标与图件”下方会显示带宽区间参数。属性带宽使用米，栅格带宽使用不小于 3 的奇数像元窗口；点击“生成带宽变化 GIF”，可在“可视化 → 带宽变化”查看统一色标的逐档动画。该功能不适用于几何任务。
 
 双图层经过统一 CRS、联合范围和同尺寸网格渲染后，再按左右互补区域裁剪，不使用示例多边形或独立拉伸的截图。默认共同 CRS 为 EPSG:4326；栅格第 1 波段共用 2%–98% 拉伸并保留 NoData 透明区；矢量使用统一描边，最多显示 5000 个要素。缺少 CRS 会明确报错，不静默猜测；图层加载失败可“重新加载”，切换选择不会被旧请求覆盖。
 

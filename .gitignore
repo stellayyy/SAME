@@ -16,3 +16,15 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Generated experiment projects: promote only reviewed summaries/fixtures deliberately.
+/docs/*-verification/run-*/
+/docs/**/project/
+/docs/**/reloaded-project.json
+/docs/state-boundary-verification/*/*/prepared/
+/docs/real-data-verification/downloads/
+/docs/real-data-verification/diagnosis/before-build/
+/docs/real-data-verification/diagnosis/baseline/
+/docs/real-data-verification/restore-round.ps1
+/docs/*实习报告*
+/docs/*开题报告*

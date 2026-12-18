@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-18T21:59:29.786756+08:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "attribute_end_to_end_gif",
+      "status": "PASS",
+      "bandwidths": [
+        100000,
+        200000,
+        300000
+      ],
+      "metric": "local_r2",
+      "frames": 3,
+      "gif": "attribute.gif",
+      "sha256": "2067b569a864ee3fa2994c395ee8cbe3475e8d30e505121b4750ebf27ff759d4",
+      "configuration": {
+        "id": "attribute_bandwidth",
+        "name": "Atlanta real attribute bandwidth",
+        "kind": "attribute",
+        "dataIds": [
+          "28323dcfe43175da076b",
+          "e433a823d7b206a62713"
+        ],
+        "fields": [
+          "HR7983",
+          "HR8995"
+        ],
+        "joinKeys": [
+          "FIPS",
+          "FIPS"
+        ],
+        "selected": [
+          "local_r2"
+        ],
+        "outputs": [],
+        "bandwidth": {
+          "strategy": "指定单值",
+          "single": 100000,
+          "crs": "EPSG:26916",
+          "kernel": "双平方核",
+          "neighborhood": "距离（米）",
+          "metric": "local_r2",
+          "exploreMin": 100000,
+          "exploreMax": 300000,
+          "exploreStep": 100000
+        }
+      }
+    },
+    {
+      "name": "raster_end_to_end_gif",
+      "status": "PASS",
+      "bandwidths": [
+        3,
+        5,
+        7
+      ],
+      "metric": "lmae",
+      "frames": 3,
+      "gif": "raster.gif",
+      "sha256": "b2332807da00c59a425c99670adeadf1f193768d8130a095dd30a75bf035dd2d",
+      "configuration": {
+        "id": "raster_bandwidth",
+        "name": "Synthetic raster bandwidth control",
+        "kind": "raster",
+        "dataIds": [
+          "0716a23ca849de84b354",
+          "2b499c8801fc741fd4a2"
+        ],
+        "fields": [
+          "1",
+          "1"
+        ],
+        "selected": [
+          "lmae"
+        ],
+        "outputs": [],
+        "bandwidth": {
+          "metric": "lmae",
+          "backend": "Python / NumPy",
+          "windowStart": 3,
+          "windowEnd": 7,
+          "windowStep": 2
+        }
+      }
+    },
+    {
+      "name": "all_invalid_values_rejected_with_reason",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0
+  },
+  "scope": "Real Atlanta GeoJSON/KML attributes; synthetic 20x20 rasters; no large-file performance claim.",
+  "production_sha256": {
+    "client_bridge.py": "ff6612a239b16779b95f31ebd4db827f5895601b75c741ec1ddfe425927eef4a",
+    "core/bandwidth_visualization.py": "52b0efe7e02b89b4dfdeee9673ef103ea9059a43a9a603876744b68b220bed7c",
+    "wwwroot/preview.js": "943ebc98669692d65f021932fec933abc2163e7d5dfa70e625e691e9a95d6f30"
+  }
+}

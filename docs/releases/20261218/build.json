@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-18",
+  "command": ".\\build-client.ps1",
+  "configuration": "Release",
+  "warnings": 0,
+  "errors": 0,
+  "client_bytes": 51257942,
+  "client_sha256": "892eb105b656013d13429bcbdb08986ead8047493e96faf9bc5d981ef32bcd11",
+  "embedded_host_matches_built_assembly": true,
+  "host_assembly_sha256": "5eb590800d130edbd5e8425b3e3560692b42e430eff599609301346cfd106d0a",
+  "bundle_entry_count": 257,
+  "source_sha256": {
+    "host/Program.cs": "f0f617ccb1f955e8c9aa6ff3a8e4cb0da80cea5ef0c1b362b2d19f87a092ca1b",
+    "client_bridge.py": "ff6612a239b16779b95f31ebd4db827f5895601b75c741ec1ddfe425927eef4a",
+    "core/bandwidth_visualization.py": "52b0efe7e02b89b4dfdeee9673ef103ea9059a43a9a603876744b68b220bed7c",
+    "wwwroot/preview.js": "943ebc98669692d65f021932fec933abc2163e7d5dfa70e625e691e9a95d6f30",
+    "wwwroot/preview.css": "32e96c597a172bf445b21b041a8b016b526fc57ea8d98a4858d71d8177244d40",
+    "wwwroot/bandwidth-visual.css": "cda824bcede5b5605b173e2cbdd9329fa08e563d57765b8068579cf02527aca5",
+    "wwwroot/工作台预览.html": "1881741049cc0e1f3031dd4eb2cfffd113f57803a905943f03f8afe80e1f70c4"
+  }
+}

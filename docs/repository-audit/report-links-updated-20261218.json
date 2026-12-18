@@ -1,0 +1,22 @@
+[
+  {
+    "file": "docs/real-data-verification/report.html",
+    "old": "restore-round.ps1",
+    "new": "../repository-audit/archive-20261218.md#已归档文件"
+  },
+  {
+    "file": "docs/real-data-verification/report.html",
+    "old": "downloads/energy_2006_2019.xlsm",
+    "new": "../repository-audit/archive-20261218.md#已归档文件"
+  },
+  {
+    "file": "docs/real-data-verification/report.html",
+    "old": "downloads/tag_data_book.xlsm",
+    "new": "../repository-audit/archive-20261218.md#已归档文件"
+  },
+  {
+    "file": "docs/preprocessing-verification/README.md",
+    "old": "run-20261208-201949/project/project.same.json",
+    "new": "../repository-audit/archive-20261218.md#已归档文件"
+  }
+]

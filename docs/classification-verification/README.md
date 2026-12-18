@@ -1,3 +1,5 @@
+> 2026-12-18 整理：最近历史基准为 119/119，三组摘要与代码哈希均保留。共享多格式 fixtures 位于 run-20261212-104721/fixtures/。 [结果入口](run-20261212-104721/results.json)。重复完整工程已转本机归档，本文原有日期与验收结论不变。[归档与恢复](../repository-audit/archive-20261218.md)。
+
 # SHP 专属几何数据分类：修改与验收报告
 
 日期：2026-12-12。仅修改实际存在的 `E:\gis综合实习\客户端\gisshixi-main\desktop_client\12.11\SAME-main`。用户消息中带反斜杠转义的 `desktop\_client` 并非另一个已存在的工作目录。

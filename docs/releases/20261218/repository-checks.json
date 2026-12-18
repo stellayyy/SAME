@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-18T22:09:27.473955+08:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "removed_files_match_verified_archive_manifest",
+      "status": "PASS",
+      "files": 4950,
+      "bytes": 462352786
+    },
+    {
+      "name": "no_private_environment_generated_builds_or_academic_reports_in_release",
+      "status": "PASS",
+      "files_before_this_receipt": 1249
+    },
+    {
+      "name": "retained_report_local_links_resolve",
+      "status": "PASS",
+      "documents": 83,
+      "local_links": 127,
+      "excluded_original_webpage_snapshots": [
+        "docs/real-data-verification/energy-source.html",
+        "docs/real-data-verification/gas-gov-source.html",
+        "docs/real-data-verification/nhc-source.html"
+      ],
+      "limitation": "External URLs, anchors and assets inside unchanged third-party source webpage snapshots are not revalidated."
+    },
+    {
+      "name": "client_html_local_assets_exist",
+      "status": "PASS",
+      "assets": 10
+    },
+    {
+      "name": "build_source_and_exe_hashes_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "syntax_and_authoritative_source_match",
+      "status": "PASS",
+      "python_ast_files": 53,
+      "node_syntax_files": 6,
+      "latest_product_files_byte_equal": 49
+    },
+    {
+      "name": "saved_classification_verification",
+      "status": "PASS",
+      "checks": 119
+    },
+    {
+      "name": "saved_classification-ui_verification",
+      "status": "PASS",
+      "checks": 13
+    },
+    {
+      "name": "saved_bandwidth-verified_verification",
+      "status": "PASS",
+      "checks": 3
+    },
+    {
+      "name": "saved_ui_verification",
+      "status": "PASS",
+      "checks": 6
+    },
+    {
+      "name": "git_whitespace_check",
+      "status": "PASS",
+      "command": "git -c core.whitespace=blank-at-eol,space-before-tab,cr-at-eol diff --cached --check",
+      "note": "Preserve exact development/evidence bytes: accept Windows CRLF line endings and the development module trailing blank line; still reject other trailing spaces and spaces before tabs."
+    }
+  ],
+  "limitations": [
+    "Current source and small representative datasets were checked; full historical 317-artifact audit was not repeated after archival.",
+    "No Git history rewrite; old objects remain available in full clones."
+  ]
+}

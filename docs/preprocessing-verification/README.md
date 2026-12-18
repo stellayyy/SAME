@@ -1,3 +1,5 @@
+> 2026-12-18 整理：最近历史基准为 89/89，保留早期失败摘要及 KML 空几何用例；重复 fixtures 改用 ../classification-verification/run-20261212-104721/fixtures/。 [结果入口](run-20261212-102310/results.json)。重复完整工程已转本机归档，本文原有日期与验收结论不变。[归档与恢复](../repository-audit/archive-20261218.md)。
+
 # 多格式预处理试验交付说明
 
 验证日期：2026-12-08。代码目录：`SAME-main`。最终结果：**89 项通过，0 项失败**。
@@ -49,7 +51,7 @@
 - [最终完整报告](run-20261208-201949/report.md)
 - [逐项结果 JSON（含字段、输出、环境、警告）](run-20261208-201949/results.json)
 - [可筛选结果 CSV](run-20261208-201949/results.csv)
-- [可用客户端打开的独立试验项目](run-20261208-201949/project/project.same.json)
+- [历史独立试验项目（已归档，恢复后方可打开）](../repository-audit/archive-20261218.md#已归档文件)
 - [首轮失败报告](run-20261208-201502/report.md)
 - [同一数据更换输出名的根因对照](run-20261208-201502/diagnosis/root-cause.json)
 - [修复前 client_bridge.py 备份](run-20261208-201502/diagnosis/backup/client_bridge.py)

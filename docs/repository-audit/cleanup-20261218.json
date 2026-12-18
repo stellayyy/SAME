@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-18",
+  "baseline": "72c022078c71f718991f4b933039334769e5ac4f",
+  "archive_file": "SAME-before-cleanup-72c0220.zip",
+  "archive_sha256": "2f32380c3bc641fdffc0e1bb93d81ce378482622d34b7861ec5be0371a50cdda",
+  "archive_bytes": 309932235,
+  "archive_all_member_hashes_verified": true,
+  "archive_extracted_fixture_count": 61,
+  "removed_files": 4950,
+  "removed_bytes": 462352786,
+  "removed_groups": {
+    "docs/classification-verification": 875,
+    "docs/preprocessing-verification": 919,
+    "docs/real-data-verification": 2912,
+    "docs/state-boundary-verification": 170,
+    "docs/swipe-verification": 72,
+    "docs/开题报告正文-异源同质空间数据精细尺度交叉检验平台开发.docx": 1,
+    "docs/开题报告正文-异源同质空间数据精细尺度交叉检验平台开发.md": 1
+  },
+  "baseline_files": 6172,
+  "baseline_bytes": 547921027,
+  "synchronized_files": [
+    "core/bandwidth_visualization.py",
+    "host/Program.cs",
+    "wwwroot/bandwidth-visual.css",
+    "wwwroot/preview.css",
+    "wwwroot/preview.js",
+    "wwwroot/工作台预览.html",
+    "client_bridge.py",
+    "README.md",
+    "SAME.Client.exe",
+    "使用说明.txt"
+  ],
+  "representative_outputs": [
+    {
+      "retained_as": "docs/examples/preprocessed/gpkg_complete_c96cf09d.gpkg",
+      "original_archive_member": "docs/classification-verification/run-20261212-104721/project/data/attributes/gpkg_complete_c96cf09d.gpkg",
+      "sha256": "928f605965fbaf8e8f8f2cc5accfa67f8823031a6e8266161fa572c08d154ea5"
+    },
+    {
+      "retained_as": "docs/examples/preprocessed/csv_complete_9a1116c5.csv",
+      "original_archive_member": "docs/classification-verification/run-20261212-104721/project/data/attributes/csv_complete_9a1116c5.csv",
+      "sha256": "730dec5fec279f4f4d77f111ba75ab74b4771354e38c3b2c0692ae5fb30cf5e0"
+    }
+  ],
+  "history_rewritten": false,
+  "client_sha256": "892eb105b656013d13429bcbdb08986ead8047493e96faf9bc5d981ef32bcd11",
+  "client_bytes": 51257942,
+  "new_verification": {
+    "classification_backend": 119,
+    "classification_ui": 13,
+    "bandwidth_workflow": 3,
+    "release_ui": 6,
+    "failed": 0
+  },
+  "software_commit": "d7a8d03bc2f3b651058e94f0a818a10f6ce6e6a0"
+}

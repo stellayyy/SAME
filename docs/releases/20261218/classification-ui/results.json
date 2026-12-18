@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "browser": "159.0.8154.59",
+  "checks": [
+    {
+      "format": "SHP",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "GPKG",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "GEOJSON",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "JSON",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "KML",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "KMZ",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "GML",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "CSV",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "XLSX",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "XLS",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "XLSM",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "format": "TIF",
+      "operation": "table_and_map_visibility",
+      "status": "PASS"
+    },
+    {
+      "operation": "task_and_preprocessing_routing",
+      "status": "PASS",
+      "evidence": {
+        "geometry": [
+          "SHP"
+        ],
+        "attribute": [
+          "CSV",
+          "GEOJSON",
+          "GML",
+          "GPKG",
+          "JSON",
+          "KML",
+          "KMZ",
+          "SHP",
+          "XLS",
+          "XLSM",
+          "XLSX"
+        ],
+        "excel": [
+          "XLS",
+          "XLSM",
+          "XLSX"
+        ],
+        "crs": [
+          "GEOJSON",
+          "GML",
+          "GPKG",
+          "JSON",
+          "KML",
+          "KMZ"
+        ],
+        "repair": [
+          "GEOJSON",
+          "GML",
+          "GPKG",
+          "JSON",
+          "KML",
+          "KMZ"
+        ],
+        "missing": [
+          "CSV",
+          "GEOJSON",
+          "GML",
+          "GPKG",
+          "JSON",
+          "KML",
+          "KMZ",
+          "XLS",
+          "XLSM",
+          "XLSX"
+        ],
+        "legacyIssue": "几何数据任务仅支持 .shp；其他矢量格式请新建属性数据任务并选择数值字段。历史结果不变。"
+      }
+    }
+  ],
+  "errors": []
+}
