@@ -93,14 +93,16 @@ def _layer_plan(store, reference, key_hint, input_paths):
             matches.append(suggestions[0])
 
     primary = next((key for key in (*ADMIN_KEYS, key_hint) if key in possible), "")
-    plan = {"mode": "manual", "table_key": primary,
+    plan = {"mode": "manual", "table_key": primary, "has_matching_boundaries": bool(matches),
             "table_fields": [key for key in columns if key in possible], "boundaries": boundaries,
             "description": "请选择边界来源和连接字段。"}
     if len(matches) == 1:
         identifier, name, key, boundary_key = matches[0]
         plan.update(mode="project", table_key=key, boundary_key=boundary_key, boundary_id=identifier,
                     description=f"使用项目边界 {name}，以 {key} 对应 {boundary_key}。")
-    elif not matches:
+    elif matches:
+        plan["description"] = "有多个项目边界可配对，请在确认前选择边界来源和连接字段。"
+    else:
         key = next((key for key in ADMIN_KEYS if key in possible
                     and possible[key].str.fullmatch(r"[0-9]{6}").all()), None)
         if key:

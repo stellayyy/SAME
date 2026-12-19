@@ -147,15 +147,66 @@ class AttributeState(TypedDict, total=False):
     followup_map: bool
 
 
+def _optional_question_fields(question):
+    if re.search(r"年份|时间|范围|层级|地区|行政区|空间|全国|省级|国家|指标|year|period|region|scope|indicator", question, re.I):
+        return set()
+    options = {"measurement_basis": r"口径|现价|不变价|名义|实际|basis", "unit": r"单位|币种|unit|currency"}
+    return {key for key, pattern in options.items() if re.search(pattern, question, re.I)}
+
+
 def _requirements(state, model):
+    previous = state.get("previous") or {}
+    prior = previous.get("requirements", previous)
+    request = state["request"]
+    answer = request.rsplit("\n补充：", 1)[-1]
+    parsed = model.attribute_query(request, prior)
+    # Keep established conditions even when the parser returns only the new fields.
+    raw = {key: value for key, value in prior.items()
+           if key not in {"question", "needs_clarification", "clarification_question", "flexible_fields"}}
+    for key, value in parsed.items():
+        if value not in (None, "", [], "unspecified") or key not in raw:
+            raw[key] = value
+    if parsed.get("scope") in {"all", "count_from_available"} and parsed.get("scope") != prior.get("scope"):
+        raw["spatial_units"] = parsed.get("spatial_units") or []
+    if parsed.get("scope") in {"all", "explicit_units"} and parsed.get("requested_unit_count") is None:
+        raw.pop("requested_unit_count", None)
+
+    flexible = set(prior.get("flexible_fields", []))
+    flexibility = r"(?:都可以|没关系|不限|均可|无偏好)"
+    for key, terms in (("measurement_basis", r"口径|价格基准"), ("unit", r"单位|币种")):
+        if re.search(rf"(?:{terms})\s*{flexibility}", answer):
+            flexible.add(key)
+        elif parsed.get(key) and parsed[key] != prior.get(key):
+            flexible.discard(key)
+    if re.fullmatch(rf"\s*{flexibility}\s*[。.]?\s*", answer):
+        flexible.update(_optional_question_fields(previous.get("question", "")))
+    for key in flexible:
+        raw[key] = None
+    raw["flexible_fields"] = sorted(flexible)
+
+    def ask(question):
+        return {"query": {"question": question, "requirements": raw}, "status": "needs_input"}
+
     try:
-        raw = model.attribute_query(state["request"], state.get("previous"))
+        year_reply = re.fullmatch(r"\s*(\d{4})\s*年?\s*[。.]?\s*", answer)
+        if year_reply and previous.get("question") and re.search(r"年份|统计年|所属年", previous["question"]):
+            year = int(year_reply[1])
+            raw.update(year=year, time_value=year, time_reference="observation_year")
+        elif parsed.get("year") is None and parsed.get("time_reference") == "observation_year" and parsed.get("time_value") is not None:
+            raw["year"] = parsed["time_value"]
         if raw.get("year") is None and raw.get("time_reference") == "observation_year":
             raw["year"] = raw.get("time_value")
-        if raw.get("needs_clarification"):
-            return {"query": {"question": str(raw.get("clarification_question") or "请补充属性数据需求的指标、空间范围或时间口径。")}, "status": "needs_input"}
+        for key in ("year", "requested_unit_count"):
+            value = raw.get(key)
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                raw[key] = int(value)
         if raw.get("time_reference") == "publication_year":
-            return {"query": {"question": "你提到的年份是数据所属年份还是资料出版年份？请确认数据要比较的统计年份。"}, "status": "needs_input"}
+            return ask("你提到的年份是数据所属年份还是资料出版年份？请确认数据要比较的统计年份。")
+        if raw.get("needs_clarification"):
+            question = str(raw.get("clarification_question") or "请补充属性数据需求的指标、空间范围或时间口径。")
+            requested_options = _optional_question_fields(question)
+            if not requested_options or not requested_options.issubset(flexible):
+                return ask(question)
         indicator_text = str(raw.get("indicator", "")).strip().lower()
         is_gdp = indicator_text in {"nominal_gdp", "gdp", "地区生产总值", "地区生产总值(gdp)", "地区生产总值（gdp）"}
         indicator_name = str(raw.get("indicator", "地区生产总值"))
@@ -168,20 +219,18 @@ def _requirements(state, model):
         )
         if domestic_scope:
             if not is_gdp:
-                return {"query": {"question": "当前已登记的国内统计门户适配器支持 GDP 样例。该指标已完成需求解析，但尚无匹配的来源适配器。",
-                                   "requirements": raw}, "status": "needs_input"}
+                return ask("当前已登记的国内统计门户适配器支持 GDP 样例。该指标已完成需求解析，但尚无匹配的来源适配器。")
             raw["indicator"] = "nominal_gdp"
             query = domestic.domestic_query(raw)
             return {"query": {**query, "indicator_name": indicator_name,
                                "time_reference": raw.get("time_reference", "observation_year"),
                                "publication_year": raw.get("publication_year")}}
         if not is_gdp:
-            return {"query": {"question": "已提取该属性数据需求，但当前登记的门户和数据解析流程尚未覆盖此指标。请先导入两份数据，或选择已接入的 GDP 样例流程。",
-                               "requirements": raw}, "status": "needs_input"}
+            return ask("已提取该属性数据需求，但当前登记的门户和数据解析流程尚未覆盖此指标。请先导入两份数据，或选择已接入的 GDP 样例流程。")
         raw["indicator"] = "nominal_gdp"
         query = query_gdp(raw)
     except ValueError as error:
-        return {"query": {"question": str(error)}, "status": "needs_input"}
+        return ask(str(error))
     return {"query": {**query, "schema_key": "attribute.gdp", "unit": "来源定义",
                        "country_names": [COUNTRIES[code][1] for code in query["countries"]]}}
 
@@ -321,8 +370,11 @@ def _plan(state, model):
                 gwr_note = f"当前带宽策略下 GWR 至少需要 {minimum} 条有效配对，本次有 {valid} 条。"
                 if auto_adaptive and valid >= MIN_GWR_SAMPLES:
                     gwr_note += "指定邻居带宽后可加入 GWR。"
-            elif not (geometry_ready or has_coordinates) and any(layer["mode"] == "manual" for layer in spatial["layers"]):
-                gwr_note = "补齐边界来源和连接字段后，可在对话中要求加入 GWR。"
+            elif not (geometry_ready or has_coordinates) and any(
+                layer["mode"] == "manual" and not layer.get("has_matching_boundaries")
+                for layer in spatial["layers"]
+            ):
+                gwr_note = "尚未能为属性数据匹配所需边界，本次先列出全局指标。补齐边界后可重新生成计划。"
             else:
                 requests_gwr = True
         available_metrics = list(METRICS) + (list(GWR_METRICS) if requests_gwr else [])
@@ -399,6 +451,8 @@ def _plan(state, model):
             summary += " 确认后先分别准备各数据源的地图图层，再执行交叉验证。"
         if uses_gwr:
             summary += " 本次包含地理加权回归（GWR）。"
+            if spatial_required and any(layer["mode"] == "manual" for layer in spatial["layers"]):
+                summary += " 请先在计划卡中选择边界来源和连接字段，再确认运行。"
         elif gwr_note:
             summary += " " + gwr_note
         plan = {"kind": "attribute", "data_ids": ids, "fields": fields, "join_keys": [] if same_table else keys,
@@ -527,6 +581,8 @@ def invoke_attribute(project: Path, payload, rscript="", model=None, reader=read
                 saved = graph.get_state({"configurable": {"thread_id": old_id}}).values
                 if saved.get("task", {}).get("id") == task["id"]:
                     previous = saved.get("query", {})
+                    if saved.get("status") == "needs_input" and saved.get("request"):
+                        request = saved["request"] + "\n补充：" + request
             state = graph.invoke({"project": str(project), "request": request, "task": task,
                                   "previous": previous,
                                   "local_requests": [text[:1500] for text in (payload.get("localRequests") or [])[-8:]
