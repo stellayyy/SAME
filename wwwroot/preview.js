@@ -1380,7 +1380,7 @@ function renderReport(){
   $('#export-report').disabled=!result.artifacts?.report;
 }
 function renderConfiguration(root,configuration){
-  const labels={data_names:'参与比较的数据',data_ids:'数据记录',fields:'比较字段',join_keys:'空间单元配对字段',selected_metrics:'计算指标',outputs:'生成图件',analysis_type:'分析类型',gwr_enabled:'局部分析',bandwidth:'带宽设置',window_size:'局部窗口',window:'局部窗口',bandwidth_strategy:'带宽策略',strategy:'带宽策略',bandwidth_min:'带宽下限',bandwidth_max:'带宽上限',min:'带宽下限',max:'带宽上限',step:'搜索步长',kernel:'核函数',adaptive:'自适应带宽',crs:'坐标系',nodata:'NoData处理',resampling:'重采样方法',output_dir:'结果目录',data_path:'分析数据文件',comparison_rows:'比较表记录数',reference_rows:'参考表记录数',matched:'配对记录数',unmatched_reference:'未匹配参考记录数',unmatched_comparison:'未匹配比较记录数',join_keys_inferred:'自动识别连接键',coordinate_x:'X 坐标字段',coordinate_y:'Y 坐标字段',coordinate_crs:'坐标系',gwr_bandwidth_used:'实际使用带宽',gwr_projection_method:'投影选择方式',gwr_valid_samples:'GWR 有效样本数',gwr_distinct_locations:'不同空间位置数'};
+  const labels={data_names:'参与比较的数据',data_ids:'数据记录',fields:'比较字段',join_keys:'空间单元配对字段',selected_metrics:'计算指标',outputs:'生成图件',analysis_type:'分析类型',gwr_enabled:'局部分析',bandwidth:'带宽设置',window_size:'局部窗口',window:'局部窗口',bandwidth_strategy:'带宽策略',strategy:'带宽策略',bandwidth_min:'带宽下限',bandwidth_max:'带宽上限',min:'带宽下限',max:'带宽上限',step:'搜索步长',kernel:'核函数',adaptive:'自适应带宽',crs:'坐标系',nodata:'NoData处理',resampling:'重采样方法',output_dir:'结果目录',data_path:'分析数据文件',comparison_rows:'比较表记录数',reference_rows:'参考表记录数',matched:'配对记录数',unmatched_reference:'未匹配参考记录数',unmatched_comparison:'未匹配比较记录数',join_keys_inferred:'自动识别连接键',coordinate_x:'X 坐标字段',coordinate_y:'Y 坐标字段',coordinate_crs:'坐标系',bandwidth_mode:'邻域类型',bandwidth_approach:'自动选择准则',gwr_bandwidth_used:'实际使用带宽',gwr_projection_method:'投影选择方式',gwr_valid_samples:'GWR 有效样本数',gwr_distinct_locations:'不同空间位置数'};
   const rows=[];
   const visit=(value,path)=>{
     if(value===null||value===undefined||value===''||(Array.isArray(value)&&value.length===0))return;
@@ -1395,7 +1395,14 @@ function renderConfiguration(root,configuration){
       return;
     }
     const key=path.at(-1)||'配置项';
+    if((key==='coordinate_x'||key==='coordinate_y')&&value==='coord_')return;
+    if(key==='coordinate_crs'&&![configuration.coordinate_x,configuration.coordinate_y].every(axis=>axis&&axis!=='coord_'))return;
     let display=typeof value==='boolean'?(value?'是':'否'):String(value);
+    if((key==='gwr_bandwidth_used'||key==='bandwidth')&&configuration.gwr_enabled&&Number.isFinite(Number(value))){
+      const units={'距离（米）':'米','最近邻个数':'个邻居'};
+      const unit=units[configuration.bandwidth_mode];
+      if(unit)display=Number(value).toLocaleString(state.language,{maximumFractionDigits:unit==='米'?2:0})+' '+translateValue(unit);
+    }
     if(key.endsWith('_path')||key==='output_dir')display=display.split(/[\\/]/).filter(Boolean).at(-1)||display;
     rows.push([labels[key]||key.replaceAll('_',' '),display]);
   };

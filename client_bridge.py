@@ -407,8 +407,9 @@ def attribute_config(task, sources, directory):
         config["coordinate_prefix"] = "coord_"
     coordinates = task.get("coordinates", {})
     prefix = config.pop("coordinate_prefix", "")
-    config.update(coordinate_x=prefix + coordinates.get("x", ""), coordinate_y=prefix + coordinates.get("y", ""),
-                  coordinate_crs=coordinates.get("crs", ""))
+    x, y = coordinates.get("x"), coordinates.get("y")
+    config.update(coordinate_x=prefix + x if x else "", coordinate_y=prefix + y if y else "",
+                  coordinate_crs=coordinates.get("crs", "") if x and y else "")
     return config
 
 
@@ -627,10 +628,28 @@ def report(store, task, result, config, directory):
         "min": "带宽下限", "max": "带宽上限", "step": "搜索步长", "kernel": "核函数",
         "adaptive": "自适应带宽", "crs": "坐标系", "nodata": "NoData 处理",
         "resampling": "重采样方法", "output_dir": "结果目录", "bandwidth_strategy": "带宽策略",
+        "bandwidth_mode": "邻域类型", "bandwidth_approach": "自动选择准则",
         "gwr_bandwidth_used": "实际使用带宽", "gwr_projection_method": "投影选择方式",
         "gwr_valid_samples": "GWR 有效样本数", "gwr_distinct_locations": "不同空间位置数",
     }
-    config_entries = configuration_rows(config)
+    display_config = dict(config)
+    if config.get("gwr_enabled"):
+        for axis in ("coordinate_x", "coordinate_y"):
+            if display_config.get(axis) == "coord_":
+                display_config.pop(axis)
+        if not (display_config.get("coordinate_x") and display_config.get("coordinate_y")):
+            display_config.pop("coordinate_crs", None)
+        unit = {"距离（米）": "米", "最近邻个数": "个邻居"}.get(config.get("bandwidth_mode"))
+        for key in ("bandwidth", "gwr_bandwidth_used"):
+            value = display_config.get(key)
+            if unit and value is not None:
+                try:
+                    number = float(value)
+                except (TypeError, ValueError):
+                    continue
+                precision = 0 if unit == "个邻居" else 2
+                display_config[key] = f"{number:,.{precision}f} {unit}"
+    config_entries = configuration_rows(display_config)
     config_html = "<p>本次运行没有需要展示的额外参数。</p>" if not config_entries else "<table><tr><th>配置项</th><th>内容</th></tr>" + "".join(
         "<tr><th>" + html.escape(config_labels.get(key, key.replace("_", " "))) + "</th><td>" + html.escape(value) + "</td></tr>"
         for key, value in config_entries
