@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from itertools import combinations
 from pathlib import Path
 from typing import TypedDict
@@ -27,17 +28,34 @@ class RasterAgentState(TypedDict, total=False):
     status: str
 
 
+def _has_explicit_metric_selection(text, available):
+    text = str(text or "").lower()
+    if any((bool(re.search(rf"(?<![a-z0-9_]){re.escape(token.lower())}(?![a-z0-9_])", text))
+            if token.isascii() and token.replace("_", "").isalnum() else token.lower() in text)
+           for token in available):
+        return True
+    return any(token in text for token in ("只算", "仅算", "只计算", "仅计算", "保留", "排除", "不要算", "不计算",
+                                             "相关指标", "误差指标", "回归指标", "局部指标"))
+
+
 def _make_plan(state: RasterAgentState, planner=None) -> dict:
     task = state["task"]
-    plan = (planner or DeepSeekClient().plan)(state["request"], state["datasets"], {
+    plan = (planner or DeepSeekClient().raster_plan)(state["request"], state["datasets"], {
         "allowed_metrics": task["allowed_metrics"],
+        "available_metrics": task["allowed_metrics"],
         "allowed_outputs": task["allowed_outputs"],
         "selected": task.get("selected", []),
         "outputs": task.get("outputs", []),
         "window_size": task.get("window_size", 5),
+        "bandwidth_options": task.get("bandwidth_options", {}),
+        "default_all_metrics": True,
         "current_data_ids": task.get("task", {}).get("dataIds", []),
         "current_data_names": task.get("task", {}).get("dataNames", []),
     })
+    if not _has_explicit_metric_selection(state["request"], task["allowed_metrics"]):
+        plan["selected_metrics"] = list(task["allowed_metrics"])
+        plan["summary"] = (f"当前算法支持 {len(task['allowed_metrics'])} 项指标，已默认全部纳入。是否同意全部计算？"
+                            "你可以直接说明需要排除或保留的指标。 " + str(plan.get("summary") or "")).strip()
     return {"plan": plan}
 
 
@@ -56,6 +74,8 @@ def _validate_plan(state: RasterAgentState) -> dict:
         raise ValueError("计划包含不支持的输出项")
     if not metrics and not outputs:
         raise ValueError("计划至少需要一个指标或输出项")
+    if not metrics:
+        raise ValueError("计划必须至少选择一项当前可用指标")
     if not isinstance(window, int) or window < 3 or window % 2 == 0:
         raise ValueError("局部窗口必须是大于等于 3 的奇数")
     dataset_names = {item["id"]: item["name"] for item in state["datasets"]}

@@ -25,6 +25,33 @@ def render_map(sources, directory, options):
     return render_spatial(sources, directory, options, "map")
 
 
+def _graduated_style(frame, style):
+    import pandas as pd
+
+    from .symbology import classify, sequential_colors
+
+    field = style["field"]
+    method = style.get("method", "分位数")
+    count = style.get("classes", 5)
+    if method not in {"自然间断点", "等间隔", "分位数"} or type(count) is not int or not 2 <= count <= 9:
+        raise ValueError("分层设色需要有效的分级方法和 2–9 个等级。")
+    if field not in frame.columns or field == frame.geometry.name:
+        raise ValueError(f"图层中找不到属性字段「{field}」。")
+    if pd.api.types.is_bool_dtype(frame[field]):
+        raise ValueError(f"字段「{field}」需要数值。")
+    numeric = pd.to_numeric(frame[field], errors="coerce")
+    values = [float(value) if pd.notna(value) and math.isfinite(value) else None for value in numeric]
+    breaks, indices = classify(values, method, count)
+    if not breaks:
+        raise ValueError(f"字段「{field}」没有可用于分层设色的数值。")
+    colors = sequential_colors(len(breaks) - 1) if len(breaks) > 2 else ["#41b6c4"]
+    legend = [{"color": color, "min": low, "max": high}
+              for color, low, high in zip(colors, breaks, breaks[1:])]
+    missing_color = "#cbd5d8"
+    return ([missing_color if index is None else colors[index] for index in indices],
+            {"field": field, "classes": legend, "missingColor": missing_color if None in indices else None})
+
+
 def render_spatial(sources, directory, options, view):
     from matplotlib import colormaps
     from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -41,6 +68,12 @@ def render_spatial(sources, directory, options, view):
     bands = options.get("bands") or [1] * len(sources)
     if len(bands) != len(sources):
         raise ValueError("请为每份数据指定预览波段 / Specify a preview band for each dataset")
+    styles = (options.get("styles") or [None] * len(sources)) if view == "map" else [None] * len(sources)
+    if not isinstance(styles, list) or len(styles) != len(sources) or any(
+        style is not None and (not isinstance(style, dict) or not isinstance(style.get("field"), str))
+        for style in styles
+    ):
+        raise ValueError("图层设色参数无效。")
     fingerprints = []
     for source in sources:
         path = Path(source.path).resolve()
@@ -50,7 +83,10 @@ def render_spatial(sources, directory, options, view):
         if path.suffix.lower() == ".shp":
             files += [related for related in path.parent.glob(path.stem + ".*") if related.is_file() and related != path]
         fingerprints.append([(str(item), item.stat().st_mtime_ns, item.stat().st_size) for item in sorted(files)])
-    key = hashlib.sha256(json.dumps([3, view, fingerprints, crs.to_string(), width, height, bands]).encode()).hexdigest()[:24]
+    cache_options = [3, view, fingerprints, crs.to_string(), width, height, bands]
+    if any(styles):
+        cache_options.append(styles)
+    key = hashlib.sha256(json.dumps(cache_options, sort_keys=True).encode()).hexdigest()[:24]
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     manifest = directory / (key + ".json")
@@ -135,12 +171,23 @@ def render_spatial(sources, directory, options, view):
         else:
             frame = layer["frame"]
             result.update(featureCount=len(frame), displayedCount=min(len(frame), 5000))
+            colors = "#6eb6ad"
+            if styles[index]:
+                try:
+                    colors, legend = _graduated_style(frame, styles[index])
+                    colors = np.asarray(colors)
+                    result["legend"] = legend
+                except ValueError as error:
+                    result["styleError"] = str(error)
             if len(frame) > 5000:
-                frame = frame.sample(n=5000, random_state=0)
+                sample = np.sort(np.random.default_rng(0).choice(len(frame), 5000, replace=False))
+                frame = frame.iloc[sample]
+                if isinstance(colors, np.ndarray):
+                    colors = colors[sample]
             figure = Figure(figsize=(width / 100, height / 100), dpi=100)
             FigureCanvasAgg(figure)
             axis = figure.add_axes([0, 0, 1, 1])
-            frame.plot(ax=axis, color="#6eb6ad", edgecolor="#225957", linewidth=0.6, markersize=12)
+            frame.plot(ax=axis, color=colors, edgecolor="#225957", linewidth=0.6, markersize=12)
             axis.set_xlim(bounds[0], bounds[2])
             axis.set_ylim(bounds[1], bounds[3])
             axis.set_aspect("auto")

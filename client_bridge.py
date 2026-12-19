@@ -19,7 +19,7 @@ for variable in ("PROJ_DATA", "PROJ_LIB", "GDAL_DATA"):
     os.environ.pop(variable, None)
 
 from core.engine import AnalysisEngine
-from core.io.readers import read_attributes, read_metadata, read_vector_frame
+from core.io.readers import read_attribute_page, read_attributes, read_metadata, read_vector_frame
 from core.project import ProjectStore
 from core.algorithms.r_runner import RRunner
 from core.diagnostics import AlgorithmExecutionError, exception_diagnostics
@@ -113,6 +113,25 @@ def validate_unique_join_key(frame, key, label):
     normalized = values.astype(str)
     if values.isna().any() or normalized.str.strip().eq("").any() or normalized.duplicated().any():
         raise ValueError(f"{label}连接键含空值或重复值 / Join key contains missing or duplicate values: {key}")
+
+
+def infer_unique_join_keys(reference, comparison):
+    """Choose a shared, semantically named key only when it is unique in both tables."""
+    preferred_keys = (
+        "region_year", "country_year", "unit_year", "spatial_unit_year",
+        "region_code", "country_code", "unit_code", "spatial_unit_code",
+        "region_id", "country_id", "unit_id", "spatial_unit_id",
+    )
+    for key in preferred_keys:
+        if key not in reference.columns or key not in comparison.columns:
+            continue
+        try:
+            validate_unique_join_key(reference, key, "参考数据")
+            validate_unique_join_key(comparison, key, "比较数据")
+        except ValueError:
+            continue
+        return [key, key]
+    return []
 
 
 def preprocess_output_path(store, name, suffix):
@@ -241,6 +260,47 @@ def preprocess_attribute_match(store, sources, task):
     }
 
 
+def preprocess_boundary_join(store, sources, task):
+    from core.agent.tools.attribute.spatial_data import prepare_spatial_dataset
+
+    mode = task.get("boundaryMode")
+    if mode not in {"project", "datav"} or len(sources) != (2 if mode == "project" else 1):
+        raise ValueError("请选择 CSV 属性表和对应边界来源。")
+    table = sources[0]
+    if mode == "project" and (sources[1].path == table.path or not is_vector_source(sources[1])):
+        raise ValueError("请选择项目内的矢量边界。")
+    table_key = task.get("tableKey")
+    boundary_key = task.get("boundaryKey") if mode == "project" else "adcode"
+    fields = task.get("keepFields")
+    if not isinstance(table_key, str) or not table_key or not isinstance(boundary_key, str) or not boundary_key:
+        raise ValueError("请选择两侧的连接字段。")
+    if fields is not None and (not isinstance(fields, list) or not all(isinstance(field, str) for field in fields)):
+        raise ValueError("保留字段设置无效。")
+
+    joined, details = prepare_spatial_dataset(
+        table.path, table_key, fields=fields, boundary_path=sources[1].path if mode == "project" else None,
+        boundary_key=boundary_key, cache_dir=store.project_dir / "data" / "original" / "datav_boundaries",
+    )
+    return archive_boundary_join(store, joined, details, task.get("outputName") or f"{Path(table.path).stem}_boundaries")
+
+
+def archive_boundary_join(store, joined, details, output_name):
+    target = preprocess_output_path(store, output_name, ".gpkg")
+    write_vector_output(joined, target)
+    imported = store.import_source(str(target))
+    if imported.reader == "fallback":
+        raise ValueError("生成的 GPKG 无法登记为项目图层。")
+    metadata = store.project_dir / "data" / "metadata" / f"{Path(imported.path).stem}.json"
+    details["output"] = str(Path(imported.path).relative_to(store.project_dir))
+    details["created_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
+    write_json(metadata, details)
+    details["metadata"] = str(metadata)
+    count, repaired = details["matched_rows"], len(details["repaired_codes"])
+    return {"message": f"已连接 {count} 条属性记录，修复 {repaired} 个边界，已生成 GPKG 图层。",
+            "message_en": f"Joined {count} records, repaired {repaired} boundaries, and added a GPKG layer.",
+            "data": [source_payload(imported)], "details": details}
+
+
 def preprocess_vector_crs(store, source, task):
     import geopandas as gpd
 
@@ -313,6 +373,10 @@ def attribute_config(task, sources, directory):
         import pandas as pd
         other = read_table(sources[1].path)
         keys = task.get("joinKeys", [])
+        inferred_join_keys = False
+        if len(keys) != 2:
+            keys = infer_unique_join_keys(frame, other)
+            inferred_join_keys = bool(keys)
         if len(keys) != 2 or keys[0] not in frame or keys[1] not in other:
             raise ValueError("不同属性表必须选择唯一的连接键，不能默认按行配对 / Select unique join keys for both tables")
         validate_unique_join_key(frame, keys[0], "参考数据")
@@ -336,9 +400,10 @@ def attribute_config(task, sources, directory):
         else:
             target = directory / "paired_attributes.csv"
             joined.to_csv(target, index=False, encoding="utf-8-sig")
-        config.update(data_path=str(target), variables=["reference_Y", "comparison_X"],
+        config.update(data_path=str(target), variables=["reference_Y", "comparison_X"], join_keys=keys,
                       join_summary={"reference_rows": len(frame), "comparison_rows": len(other), "matched": len(joined),
-                                    "unmatched_reference": len(frame) - len(joined), "unmatched_comparison": len(other) - len(joined)})
+                                    "unmatched_reference": len(frame) - len(joined), "unmatched_comparison": len(other) - len(joined),
+                                    "join_keys_inferred": inferred_join_keys})
         config["coordinate_prefix"] = "coord_"
     coordinates = task.get("coordinates", {})
     prefix = config.pop("coordinate_prefix", "")
@@ -388,19 +453,16 @@ def build_config(store, task, directory):
         config["gwr_enabled"] = bool(set(selected) & local)
         if config["gwr_enabled"]:
             strategy = bandwidth.get("strategy", "自动选择")
-            config.update(kernel=bandwidth.get("kernel", "bisquare"), bandwidth_mode="最近邻个数" if bandwidth.get("neighborhood") == "自适应邻居数" else "距离（米）",
-                          bandwidth=positive(bandwidth.get("single", 35), "bandwidth"), auto_bandwidth=strategy == "自动选择",
+            config.update(kernel=bandwidth.get("kernel", "bisquare"),
+                          bandwidth_mode="最近邻个数" if bandwidth.get("neighborhood", "自适应邻居数") == "自适应邻居数" else "距离（米）",
+                          auto_bandwidth=strategy == "自动选择", bandwidth_strategy=strategy,
                           bandwidth_approach=bandwidth.get("approach", "AICc"), p=positive(bandwidth.get("p", 2), "p"),
-                          theta_degrees=float(bandwidth.get("theta", 0)), crs=bandwidth.get("crs") or "EPSG:32650")
+                          theta_degrees=float(bandwidth.get("theta", 0)), crs=bandwidth.get("crs") or "")
+            if strategy == "指定单值":
+                config["bandwidth"] = positive(bandwidth.get("single"), "bandwidth")
             if not math.isfinite(config["theta_degrees"]):
                 raise ValueError("Invalid rotation angle")
             config.update(task.get("figureOptions", {}))
-            if config["bandwidth_mode"] == "最近邻个数" and not config["auto_bandwidth"] and config["bandwidth"] != int(config["bandwidth"]):
-                raise ValueError("自适应邻居带宽必须是整数 / Adaptive neighbor bandwidth must be an integer")
-            from pyproj import CRS
-            crs = CRS(config["crs"])
-            if not crs.is_projected or any(axis.unit_conversion_factor != 1 for axis in crs.axis_info):
-                raise ValueError("请使用以米为单位的投影 CRS / Use a projected CRS in metres")
         return config
     if kind == "raster":
         window = positive(bandwidth.get("window", 25), "window", integer=True)
@@ -519,14 +581,62 @@ def vector_preview(store, task):
 def report(store, task, result, config, directory):
     rows = []
     groups = result.get("metrics_by_pair") or result.get("pairwise_metrics") or {"Summary": result.get("metrics", {})}
+    metric_labels = {
+        "samples": "有效样本数", "dropped": "剔除样本数", "me": "ME · 平均误差",
+        "mae": "MAE · 平均绝对误差", "mse": "MSE · 均方误差", "rmse": "RMSE · 均方根误差",
+        "mre": "MRE · 平均相对误差", "pearson": "Pearson 相关系数", "spearman": "Spearman 秩相关系数",
+        "r2": "R² 决定系数", "aicc": "AICc · 模型诊断量", "lme": "局部 ME",
+        "lmae": "局部 MAE", "lmse": "局部 MSE", "lrmse": "局部 RMSE",
+        "gwr_r2": "GWR R²", "local_r2_median": "局部 R² 中位数", "local_corr_median": "局部相关系数中位数",
+        "coefficient_median": "局部回归系数中位数", "lme_median": "局部 ME 中位数",
+        "lmae_median": "局部 MAE 中位数", "lmre_median": "局部 MRE 中位数", "lrmse_median": "局部 RMSE 中位数",
+    }
+    selected_metrics = set(config.get("selected_metrics") or ())
+    always_display = {"samples", "dropped"}
     for label, metrics in groups.items():
-        rows.append("<h2>" + html.escape(label) + "</h2><table><tr><th>Metric / 指标</th><th>Value / 数值</th></tr>")
+        if not isinstance(metrics, dict):
+            continue
+        rows.append("<h2>" + html.escape(label) + "</h2><table><tr><th>评价指标</th><th>结果</th></tr>")
         for name, value in metrics.items():
-            rows.append("<tr><td>" + html.escape(name) + "</td><td>" + html.escape(str(value)) + "</td></tr>")
+            if selected_metrics and name.removesuffix("_median") not in selected_metrics and name not in always_display:
+                continue
+            if value is None or value == {} or value == []:
+                continue
+            display = format(value, ".7g") if isinstance(value, float) else str(value)
+            rows.append("<tr><td>" + html.escape(metric_labels.get(name, name.replace("_", " "))) + "</td><td>" + html.escape(display) + "</td></tr>")
         rows.append("</table>")
-    details = html.escape(json.dumps(config, ensure_ascii=False, indent=2))
+    def configuration_rows(value, parent=""):
+        output = []
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if child is None or child == "" or child == [] or child == {}:
+                    continue
+                output.extend(configuration_rows(child, key))
+        elif isinstance(value, (list, tuple)):
+            if value:
+                output.append((parent, "、".join(map(str, value))))
+        else:
+            output.append((parent, "是" if value is True else "否" if value is False else str(value)))
+        return output
+
+    config_labels = {
+        "data_names": "参与比较的数据", "data_ids": "数据记录", "fields": "比较字段",
+        "join_keys": "空间单元配对字段", "selected_metrics": "计算指标", "outputs": "生成图件",
+        "analysis_type": "分析类型", "gwr_enabled": "局部分析", "bandwidth": "带宽设置",
+        "window_size": "局部窗口", "window": "局部窗口", "strategy": "带宽策略",
+        "min": "带宽下限", "max": "带宽上限", "step": "搜索步长", "kernel": "核函数",
+        "adaptive": "自适应带宽", "crs": "坐标系", "nodata": "NoData 处理",
+        "resampling": "重采样方法", "output_dir": "结果目录", "bandwidth_strategy": "带宽策略",
+        "gwr_bandwidth_used": "实际使用带宽", "gwr_projection_method": "投影选择方式",
+        "gwr_valid_samples": "GWR 有效样本数", "gwr_distinct_locations": "不同空间位置数",
+    }
+    config_entries = configuration_rows(config)
+    config_html = "<p>本次运行没有需要展示的额外参数。</p>" if not config_entries else "<table><tr><th>配置项</th><th>内容</th></tr>" + "".join(
+        "<tr><th>" + html.escape(config_labels.get(key, key.replace("_", " "))) + "</th><td>" + html.escape(value) + "</td></tr>"
+        for key, value in config_entries
+    ) + "</table>"
     target = directory / "report.html"
-    target.write_text('<!doctype html><meta charset="utf-8"><title>SAME Report</title><style>body{font:15px/1.6 "Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:40px auto;color:#172c32}h1,h2{color:#103d42}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c5d2d6;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>' + html.escape(task["name"]) + '</h1><p>SAME · ' + html.escape(store.project_name) + '</p><p>' + html.escape(result.get("message", "")) + '</p>' + "".join(rows) + '<h2>Configuration / 运行参数</h2><pre>' + details + '</pre>', encoding="utf-8")
+    target.write_text('<!doctype html><meta charset="utf-8"><title>SAME 报告</title><style>body{font:15px/1.65 "Microsoft YaHei",Segoe UI,sans-serif;max-width:1000px;margin:40px auto;padding:0 22px;color:#172c32;background:#f7f9f8}h1,h2{color:#103d42}h1{font-size:28px}h2{margin-top:30px;font-size:19px}table{border-collapse:collapse;width:100%;margin:12px 0 22px;background:white;border-radius:8px;overflow:hidden}td,th{border:1px solid #d8e1df;padding:10px 12px;text-align:left}th{background:#edf3f1;font-weight:650}p{color:#405550}</style><h1>' + html.escape(task["name"]) + '</h1><p>项目：' + html.escape(store.project_name) + '</p><p>' + html.escape(result.get("message", "")) + '</p>' + "".join(rows) + '<h2>运行参数</h2>' + config_html, encoding="utf-8")
     result.setdefault("artifacts", {})["report"] = str(target)
 
 
@@ -679,7 +789,15 @@ def run_task(store, task, configured_rscript):
         config = build_config(store, task, directory)
         rscript = rscript_path(configured_rscript)
         curve = None
-        if config.get("gwr_enabled") and task["bandwidth"].get("strategy") == "搜索区间":
+        if config.get("gwr_enabled"):
+            from core.attribute_gwr import check_gwr_input, validate_adaptive_bandwidth
+            from core.validation import prepare_gwr_parameters
+
+            config = prepare_gwr_parameters(config, directory)
+            sample_count = check_gwr_input(config)
+            if config["bandwidth_mode"] == "最近邻个数" and config["bandwidth_strategy"] == "指定单值":
+                validate_adaptive_bandwidth(config["bandwidth"], sample_count)
+        if config.get("gwr_enabled") and config["bandwidth_strategy"] == "搜索区间":
             import numpy as np
             lower = positive(task["bandwidth"]["min"], "lower bandwidth")
             upper = positive(task["bandwidth"]["max"], "upper bandwidth")
@@ -687,8 +805,13 @@ def run_task(store, task, configured_rscript):
             if upper < lower or (upper - lower) / step > 100:
                 raise ValueError("带宽区间无效或超过 101 个候选值 / Invalid range or more than 101 candidates")
             candidates = np.arange(lower, upper + step * 0.001, step).tolist()
-            if config["bandwidth_mode"] == "最近邻个数" and any(value != int(value) for value in candidates):
-                raise ValueError("自适应带宽必须是整数 / Adaptive bandwidths must be integers")
+            if config["bandwidth_mode"] == "最近邻个数":
+                for value in (lower, upper, step):
+                    if not value.is_integer():
+                        raise ValueError("自适应带宽的区间与步长须为整数。")
+                for value in candidates:
+                    validate_adaptive_bandwidth(value, sample_count)
+                validate_adaptive_bandwidth(upper, sample_count)
             runner = RRunner(ROOT / "core/algorithms/scripts/attribute/gwr_bandwidth.R", rscript)
             curve = runner.run({**config, "bandwidths": candidates}, directory / "bandwidth_search.json")
             if curve.get("status") != "success":
@@ -702,6 +825,8 @@ def run_task(store, task, configured_rscript):
         result = asdict(engine.run(config))
         if result["status"] != "success":
             raise AlgorithmExecutionError(result.get("message", "Algorithm failed"), result.get("diagnostics", {}))
+        if config.get("gwr_enabled") and result["metrics"].get("bandwidth") is not None:
+            config["gwr_bandwidth_used"] = result["metrics"]["bandwidth"]
         result["configuration"] = config
         if curve:
             result["bandwidth_search"] = curve
@@ -747,6 +872,13 @@ def dispatch(operation, payload):
     store = ProjectStore(project, cleanup_on_open=False)
     if operation == "load":
         return load_project(store)
+    if operation == "dataPreviewPage":
+        sources = selected_sources(store, [payload["id"]])
+        source = sources[0]
+        if Path(source.path).suffix.lower() != ".csv" and not is_vector_source(source):
+            raise ValueError("属性表分页支持 CSV 和矢量图层。")
+        return read_attribute_page(source.path, int(payload.get("offset", 0)),
+                                   int(payload.get("pageSize", 50)))
     if operation == "vectorPreview":
         return vector_preview(store, payload.get("task", {}))
     if operation == "mapPreview":
@@ -809,47 +941,9 @@ def dispatch(operation, payload):
         return run_bandwidth_gif(store, payload["task"], payload.get("rscript", ""))
     if operation == "agent":
         request = payload.get("task", payload)
-        action = request.get("action", "plan")
-        if action in {"discover", "confirm_candidates", "cancel_candidates", "retry_download", "retry_analysis"}:
-            from core.agent.raster_discovery import discover
+        from core.agent.orchestrator import route_agent_request
 
-            return discover(store.project_dir, request)
-        from core.agent.raster_workflow import invoke_agent
-        if action in {"plan", "revise"}:
-            task = request["task"]
-            if task.get("kind") != "raster":
-                raise ValueError("当前 Agent 原型仅接入栅格交叉验证分支")
-            try:
-                import rasterio  # noqa: F401
-            except ImportError as error:
-                raise RuntimeError("当前 SAME 客户端 Python 环境缺少 rasterio。请关闭客户端，在 SAME.Client.exe 所在目录运行 setup_client.bat 安装依赖后重试。") from error
-            known_rasters = [source_payload(source) for source in store.sources if source.data_type == "栅格数据"]
-            if len(known_rasters) < 2:
-                raise ValueError("项目内至少需要两份已登记栅格数据")
-            from core.validation import GLOBAL_GROUPS, RASTER_LOCAL_METRICS
-            allowed_metrics = {"samples", *(key for group in GLOBAL_GROUPS.values() for key, _ in group[1]), *(key for key, _ in RASTER_LOCAL_METRICS)}
-            allowed_outputs = {"scatter", "difference"}
-            task_spec = {
-                "task": task,
-                "rscript": payload.get("rscript", ""),
-                "allowed_metrics": sorted(allowed_metrics),
-                "allowed_outputs": sorted(allowed_outputs),
-                "selected": task.get("selected", []),
-                "outputs": task.get("outputs", []),
-                "window_size": int(task.get("bandwidth", {}).get("window", 5)),
-                "current_data_ids": task.get("dataIds", []),
-                "current_data_names": task.get("dataNames", []),
-            }
-            return invoke_agent(str(store.project_dir), action, {
-                "request": request.get("request", ""), "threadId": request.get("threadId", ""), "task": task_spec,
-                "datasets": [{key: data[key] for key in ("id", "name", "kind", "format", "extent", "crs", "records", "fields")} for data in known_rasters],
-            })
-        if action in {"confirm", "cancel"}:
-            return invoke_agent(str(store.project_dir), action, {
-                "threadId": request.get("threadId", ""),
-                "request": request.get("request", ""),
-            })
-        raise ValueError("不支持的 Agent 操作")
+        return route_agent_request(store.project_dir, request, payload.get("rscript", ""))
     if operation == "categories":
         task = payload["task"]
         sources = selected_sources(store, task["dataIds"])
@@ -880,6 +974,8 @@ def dispatch(operation, payload):
             for item in result.processed or []:
                 derived.append(source_payload(store.import_source(item["aligned_path"])))
             return {"message": result.message, "message_en": f"Raster alignment complete: {len(derived)} datasets resampled to the reference grid.", "data": derived, "details": result.to_dict()}
+        if tool == "连接属性表与边界":
+            return preprocess_boundary_join(store, sources, task)
         if tool == "字段与空间单元匹配":
             return preprocess_attribute_match(store, sources, task)
         if tool == "表格结构整理":

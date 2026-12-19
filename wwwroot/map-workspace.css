@@ -6,3 +6,47 @@
 .map-workspace,.map-viewport{background:transparent}
 .map-backdrop{display:none}
 html[lang="en"] body,html[lang="en"] body *{font-family:"Segoe UI",Arial,sans-serif!important}html[lang="en"] .report-metric small{display:block;overflow-wrap:anywhere;line-height:1.4}html[lang="en"] .map-tool{white-space:normal;line-height:1.3;min-height:28px}html[lang="en"] .process-tool small{line-height:1.5}
+.map-layer-choice{display:flex;align-items:center;gap:inherit;flex:1;min-width:0;cursor:pointer}
+.map-style-button{padding:0 5px;flex:none}
+.map-layer-legend{display:grid;gap:5px;padding:6px 8px 9px 26px;color:var(--sub);font-size:11px;overflow-wrap:anywhere}
+.map-layer-legend p{margin:0}
+.map-legend-item{display:flex;align-items:center;gap:6px}
+.map-legend-item .map-layer-swatch{width:11px;height:11px;border-color:var(--line)}
+.map-attribute-table .table-scroll{min-height:36px;max-height:clamp(136px,28vh,290px)}
+.map-attribute-table thead th{position:sticky;top:0;z-index:1}
+.layer-style-dialog{width:min(410px,calc(100vw - 32px));padding:18px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--surface)}
+.layer-style-dialog h2{margin:0 0 6px;font-size:17px}
+.layer-style-dialog p{margin:0 0 14px;color:var(--sub);overflow-wrap:anywhere}
+.layer-style-dialog .field-label{display:grid;gap:6px;margin-bottom:10px}
+.layer-style-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+.layer-style-actions #layer-style-reset{margin-right:auto}
+.data-context-menu button[hidden]{display:none}
+
+.attribute-dock{
+  position:relative;display:flex;flex-direction:column;flex:0 0 var(--attribute-dock-height,32%);
+  min-height:112px;max-height:55%;border-top:1px solid var(--line);background:var(--surface)
+}
+.attribute-dock-resize{
+  position:absolute;z-index:2;inset:-4px 0 auto;height:8px;cursor:ns-resize;touch-action:none
+}
+.attribute-dock-resize:hover,.attribute-dock-resize:focus-visible{background:var(--accent);opacity:.65}
+.attribute-dock .map-attribute-table{
+  display:flex;flex:1;flex-direction:column;min-height:0;margin:0;padding:0;border:0;border-radius:0
+}
+.attribute-dock .card-heading{
+  display:flex;justify-content:space-between;gap:8px;align-items:center;
+  flex:none;min-height:36px;margin:0;padding:3px 12px;border-bottom:1px solid var(--line)
+}
+.attribute-dock-title{display:none}
+.attribute-dock .attribute-dock-title{display:block;flex:none;color:var(--accent);font-weight:700}
+.attribute-dock .attribute-table-caption{display:flex;gap:12px;align-items:baseline;min-width:0}
+.attribute-dock #data-preview-heading{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px
+}
+.attribute-dock #data-preview-description{display:none}
+.attribute-dock #data-table-close{min-width:30px;min-height:27px;padding:1px 7px;font-size:17px}
+.attribute-dock .table-scroll{flex:1;min-height:0;max-height:none}
+.attribute-dock .data-pagination{flex:none;padding:3px 12px}
+.main:has(.attribute-dock:not([hidden])) .map-document-page{height:100%}
+.main:has(.attribute-dock:not([hidden])) .map-workspace{flex:1 1 auto;height:auto;min-height:125px}
+.main:has(.attribute-dock:not([hidden])) .map-document-page .metadata-grid{display:none}

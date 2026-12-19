@@ -933,6 +933,51 @@ def read_attributes(path: str, limit: int = 0) -> dict[str, Any]:
     return {"fields": [], "rows": [], "row_count": 0, "truncated": False}
 
 
+def read_attribute_page(path: str | Path, offset: int = 0, page_size: int = 50) -> dict[str, Any]:
+    """Read a page of CSV or vector attributes without reading vector geometries."""
+    file_path = Path(path)
+    if offset < 0 or page_size < 1 or page_size > 500:
+        raise ValueError("属性表分页参数无效。")
+    if file_path.suffix.lower() in _VECTOR_SUFFIXES:
+        import pyogrio
+
+        info = pyogrio.read_info(file_path, force_feature_count=True)
+        total = int(info["features"])
+        attributes = pyogrio.read_dataframe(file_path, read_geometry=False, skip_features=offset,
+                                            max_features=page_size) if offset < total else None
+        return {"fields": info["fields"].tolist(),
+                "rows": _json.loads(attributes.to_json(orient="records", date_format="iso", double_precision=15))
+                if attributes is not None else [],
+                "row_count": total, "offset": offset, "page_size": page_size}
+    if file_path.suffix.lower() != ".csv":
+        data = read_attributes(str(file_path), limit=0)
+        fields = data["fields"]
+        rows = data["rows"][offset:offset + page_size]
+        return {"fields": fields,
+                "rows": [dict(zip(fields, row)) for row in rows],
+                "row_count": data["row_count"], "offset": offset, "page_size": page_size}
+
+    encoding = _detect_encoding(file_path)
+    with file_path.open("r", encoding=encoding, newline="", errors="replace") as stream:
+        reader = _csv.reader(stream)
+        header = next(reader, None)
+        if header is None:
+            return {"fields": [], "rows": [], "row_count": 0,
+                    "offset": offset, "page_size": page_size}
+        fields = [value.strip() if value is not None else "" for value in header]
+        rows = []
+        row_count = 0
+        for line in reader:
+            if not line or (len(line) == 1 and line[0] == ""):
+                continue
+            if offset <= row_count < offset + page_size:
+                values = _pad(list(line), len(fields))
+                rows.append(dict(zip(fields, values)))
+            row_count += 1
+    return {"fields": fields, "rows": rows, "row_count": row_count,
+            "offset": offset, "page_size": page_size}
+
+
 def _read_vector_attributes(path: Path, limit: int) -> dict[str, Any]:
     import pandas as pd
 

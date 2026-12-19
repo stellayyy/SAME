@@ -24,6 +24,10 @@ SAME（Spatial Assessment of Multi-source Equivalence）桌面客户端源码。
 
 项目创建和打开项目清单不依赖 Python 算法环境。导入数据、预处理和运行算法时需要配置相应依赖。
 
+本地联调可使用 Python 3.11 运行 `setup_client.bat`。属性 GWR 和 R 栅格算法使用客户端「设置 → 算法运行环境」所选的 Rscript，请用同一个 Rscript 运行 `requirements.R` 安装依赖。
+
+属性 Agent 使用本地 `.env` 中的 DeepSeek 配置。DataV 行政边界无需令牌。Agent 从数据、对话和自身默认值生成待确认的指标、图件及单次 GWR 带宽，手动工作台的指标和带宽 GIF 设置继续在任务面板管理。
+
 ## 项目数据
 
 每个 SAME 项目有独立文件夹和 `project.same.json` 清单。客户端会在项目下创建原始数据、属性数据、栅格数据、几何数据、派生数据、任务、结果和报告目录。打开项目时，直接选择包含该清单的项目根文件夹。

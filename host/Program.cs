@@ -277,6 +277,10 @@ internal sealed class ClientWindow : Form
         }
         if (method == "removeData")
             return await Python("remove", new { project = projectPath, id = StringValue(payload, "id") }, requestId);
+        if (method == "dataPreviewPage")
+            return await Python(method, new { project = projectPath, id = StringValue(payload, "id"),
+                offset = payload.TryGetProperty("offset", out var offset) ? offset.GetInt32() : 0,
+                pageSize = payload.TryGetProperty("pageSize", out var pageSize) ? pageSize.GetInt32() : 50 }, requestId);
         if (method == "createProject")
         {
             var name = StringValue(payload, "name").Trim();

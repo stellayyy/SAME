@@ -157,6 +157,7 @@ class AnalysisEngine:
             for metric in selected & local_keys:
                 if f"{metric}_median" in metrics:
                     destination[f"{metric}_median"] = metrics[f"{metric}_median"]
+            destination["bandwidth"] = metrics.get("bandwidth")
             if "gwr_r2" in selected:
                 destination["gwr_r2"] = metrics.get("r2")
             if "aicc" in selected:

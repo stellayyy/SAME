@@ -24,8 +24,9 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from client_bridge import ProjectStore, source_id, source_payload
-from .deepseek import DeepSeekClient
-from .raster_workflow import invoke_agent
+from ...deepseek import DeepSeekClient
+from ...raster_workflow import invoke_agent
+from ..datasets import build_dataset_envelope
 
 # 数据门户
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
@@ -64,7 +65,7 @@ def _earthdata_token() -> str:
     token = os.environ.get("NASA_EARTHDATA_TOKEN", "").strip()
     if token:
         return token.removeprefix("Bearer ").removeprefix("bearer ").strip()
-    env_path = Path(__file__).resolve().parents[2] / ".env"
+    env_path = Path(__file__).resolve().parents[4] / ".env"
     if env_path.is_file():
         for line in env_path.read_text(encoding="utf-8-sig").splitlines():
             entry = line.strip()
@@ -113,7 +114,8 @@ def _earthdata_opener(token: str):
 def _parse_query(raw: dict) -> dict:
     area = str(raw.get("area") or "")[:160]
     period = str(raw.get("period") or "")[:120]
-    data_kind = "unsupported" if raw.get("data_kind") == "unsupported" else "elevation"
+    theme = str(raw.get("data_theme") or "").strip()[:100]
+    data_kind = "elevation" if raw.get("data_kind") == "elevation" else "unsupported"
     bbox = raw.get("bbox")
     valid_bbox = (
         isinstance(bbox, list) and len(bbox) == 4
@@ -121,15 +123,20 @@ def _parse_query(raw: dict) -> dict:
         and -180 <= bbox[0] < bbox[2] <= 180 and -90 <= bbox[1] < bbox[3] <= 90
     )
     question = ""
-    if data_kind == "unsupported":
-        question = "当前公开数据检索支持高程栅格。请描述需要获取的高程数据和研究区。"
+    if raw.get("needs_clarification"):
+        question = str(raw.get("clarification_question") or "请补充栅格数据主题和研究区。")
+    elif data_kind == "unsupported":
+        question = "已提取栅格数据主题，但当前门户适配器仅接入高程产品。该主题的检索接口尚待接入。"
     elif not valid_bbox:
         question = "请补充明确地名，或提供研究区的西、南、东、北经纬度边界。"
     return {
         "area": area, "bbox": bbox if valid_bbox else None,
         "extent_kind": "explicit" if raw.get("extent_kind") == "explicit" else "approximate",
         "period": period, "question": question,
-        "data_kind": data_kind,
+        "data_kind": data_kind, "data_theme": theme,
+        "product_name": str(raw.get("product_name") or "")[:160],
+        "time_range": raw.get("time_range"), "resolution": raw.get("resolution"),
+        "format": raw.get("format"), "other_constraints": raw.get("other_constraints", []),
     }
 
 # copernicus的数据检索
@@ -780,6 +787,30 @@ def _download_selected(
             ),
             "raw_asset_bytes": item["file_metadata"].get("raw_asset_bytes", 0),
             "raw_asset_sha256": item["file_metadata"].get("raw_asset_sha256", ""),
+            "internal_dataset": build_dataset_envelope(
+                "raster", "raster.dem", candidate["title"], dataset_id=item["data"]["id"],
+                source={"provider_id": candidate["portal"], "provider_name": candidate["portal"],
+                        "dataset_name": candidate["title"], "source_url": candidate["source_url"],
+                        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+                temporal={"observation_start": None, "observation_end": None,
+                          "time_reference": "acquisition", "publication_date": candidate["period"]},
+                spatial={"unit_level": "栅格像元", "unit_system": None,
+                         "extent": state["query"]["bbox"], "crs": item["file_metadata"].get("crs")},
+                storage={"original_path": item.get("file_metadata", {}).get("raw_asset_path"),
+                         "normalized_path": Path(item["data"]["path"]).relative_to(project).as_posix(),
+                         "format": item["data"].get("format", "GeoTIFF"), "checksum": item["sha256"]},
+                normalization={"status": "validated", "steps": ["下载", "GeoTIFF 校验", "研究区裁剪"], "warnings": []},
+                definition={"product_type": "DEM", "surface_type": candidate.get("description", "source_defined"),
+                            "value_semantics": "高程", "horizontal_crs": item["file_metadata"].get("crs"),
+                            "vertical_datum": None, "vertical_unit": None,
+                            "grid": {"width": item["file_metadata"].get("width"),
+                                     "height": item["file_metadata"].get("height"),
+                                     "resolution_x": (item["file_metadata"].get("resolution") or [None, None])[0],
+                                     "resolution_y": (item["file_metadata"].get("resolution") or [None, None])[1],
+                                     "band_count": item["file_metadata"].get("bands")},
+                            "nodata": item["file_metadata"].get("nodata"),
+                            "acquisition_time": {"source_text": candidate["period"]}},
+            ),
             **item["file_metadata"],
         }
         by_path[record["relative_path"]] = record
@@ -942,7 +973,7 @@ def discover(project: Path, payload: dict, extractor=None) -> dict:
     previous_id = payload.get("threadId")
     previous_config = {"configurable": {"thread_id": str(UUID(previous_id))}} if previous_id else None
     with SqliteSaver.from_conn_string(str(runtime / "discovery.sqlite")) as saver:
-        graph = _build_graph(saver, extractor or DeepSeekClient().discovery_query)
+        graph = _build_graph(saver, extractor or DeepSeekClient().raster_query)
         previous = graph.get_state(previous_config) if previous_config else None
         if action == "discover":
             request = str(payload.get("request", "")).strip()

@@ -28,3 +28,9 @@ Thumbs.db
 /docs/real-data-verification/restore-round.ps1
 /docs/*实习报告*
 /docs/*开题报告*
+
+# Local task checkpoints and SQLite sidecar files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
