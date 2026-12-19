@@ -14,5 +14,5 @@ set "REQUESTS_CA_BUNDLE="
 set "SSL_CERT_FILE="
 ".venv\Scripts\python.exe" -m pip install --cert ".venv\Lib\site-packages\pip\_vendor\certifi\cacert.pem" -r requirements.txt
 if errorlevel 1 (echo Dependency installation failed.& pause& exit /b 1)
-echo Setup complete. You can now double-click run_client.bat.
+echo Setup complete. You can now double-click SAME.Client.exe.
 pause

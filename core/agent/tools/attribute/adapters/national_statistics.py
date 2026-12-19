@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from ssl import SSLCertVerificationError
+from urllib.error import HTTPError, URLError
+
 from ...providers.http import fetch_registered_url, probe_registered_url
 from ..provincial_gdp import PROVINCES
 
@@ -14,8 +17,10 @@ def find_yearbook(observation_year: int) -> dict | None:
     url = YEARBOOK_URL.format(publication_year=publication_year)
     try:
         metadata = probe_registered_url(url, ALLOWED_HOSTS)
-    except (OSError, ValueError):
-        return None
+    except HTTPError as error:
+        if error.code in (404, 410):
+            return None
+        raise
     if metadata["content_type"] != "image/jpeg" or metadata["content_length"] > 3_000_000:
         return None
     return {
@@ -42,7 +47,21 @@ def supports(query: dict) -> bool:
 
 def discover(query: dict, reader=None) -> dict:
     year = query["year"]
-    candidate = find_yearbook(year)
+    try:
+        candidate = find_yearbook(year)
+    except HTTPError as error:
+        return {"candidates": [], "notices": [f"国家统计局连接失败，服务器返回 HTTP {error.code}。"]}
+    except (OSError, ValueError) as error:
+        reason = error.reason if isinstance(error, URLError) else error
+        if isinstance(reason, SSLCertVerificationError):
+            notice = "国家统计局连接失败，HTTPS 证书验证未通过。请检查系统证书信任和网络代理。"
+        elif isinstance(reason, TimeoutError):
+            notice = "国家统计局连接超时。请检查网络后重试。"
+        elif isinstance(error, ValueError):
+            notice = "国家统计局年鉴返回的地址或文件信息未通过校验。"
+        else:
+            notice = "国家统计局连接失败。请检查网络或代理后重试。"
+        return {"candidates": [], "notices": [notice]}
     if candidate is None:
         return {"candidates": [], "notices": [f"国家统计局未找到可验证的 {year} 年省级 GDP 年鉴表。"]}
     return {"candidates": [dict(candidate, coverage_regions=list(PROVINCES))], "notices": []}
